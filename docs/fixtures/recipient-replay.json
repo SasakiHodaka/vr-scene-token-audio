@@ -1,0 +1,666 @@
+{
+  "labelProtocol": "Synthetic task-use labels v1, authored without calling RecipientSelector. B needs motor handoff for wiring; C needs readiness/rework information. Same-process requests and unchanged warnings deliberately expose missing recipients. Not human-validated.",
+  "participants": [
+    "A",
+    "B",
+    "C"
+  ],
+  "cases": [
+    {
+      "scenarioId": "motor-handoff",
+      "token": {
+        "utteranceId": "motor-handoff-u1",
+        "speakerId": "A",
+        "targetProcessId": "motors",
+        "intent": 1,
+        "hasStateChange": true,
+        "before": 1,
+        "after": 2,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 2,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "scenarioId": "unrelated-progress",
+      "token": {
+        "utteranceId": "unrelated-progress-u1",
+        "speakerId": "A",
+        "targetProcessId": "motors",
+        "intent": 0,
+        "hasStateChange": false,
+        "before": 1,
+        "after": 1,
+        "priority": 0.1
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 1,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": []
+    },
+    {
+      "scenarioId": "wiring-rework",
+      "token": {
+        "utteranceId": "wiring-rework-u1",
+        "speakerId": "B",
+        "targetProcessId": "wiring",
+        "intent": 2,
+        "hasStateChange": true,
+        "before": 2,
+        "after": 3,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 3,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "C"
+      ]
+    },
+    {
+      "scenarioId": "completed-followup",
+      "token": {
+        "utteranceId": "completed-followup-u1",
+        "speakerId": "A",
+        "targetProcessId": "motors",
+        "intent": 1,
+        "hasStateChange": true,
+        "before": 1,
+        "after": 2,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 2,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 2,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 2,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 2,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "B"
+      ]
+    },
+    {
+      "scenarioId": "before-assignment",
+      "token": {
+        "utteranceId": "before-assignment-u1",
+        "speakerId": "A",
+        "targetProcessId": "motors",
+        "intent": 1,
+        "hasStateChange": true,
+        "before": 1,
+        "after": 2,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 2,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "scenarioId": "after-assignment",
+      "token": {
+        "utteranceId": "after-assignment-u1",
+        "speakerId": "A",
+        "targetProcessId": "motors",
+        "intent": 1,
+        "hasStateChange": true,
+        "before": 1,
+        "after": 2,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 2,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "C"
+      ]
+    },
+    {
+      "scenarioId": "same-process-request",
+      "token": {
+        "utteranceId": "same-process-request-u1",
+        "speakerId": "C",
+        "targetProcessId": "wiring",
+        "intent": 3,
+        "hasStateChange": false,
+        "before": 1,
+        "after": 1,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 1,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "B"
+      ]
+    },
+    {
+      "scenarioId": "unchanged-safety-warning",
+      "token": {
+        "utteranceId": "unchanged-safety-warning-u1",
+        "speakerId": "A",
+        "targetProcessId": "safety",
+        "intent": 2,
+        "hasStateChange": false,
+        "before": 1,
+        "after": 1,
+        "priority": 0.8
+      },
+      "processes": [
+        {
+          "id": "frame",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": []
+        },
+        {
+          "id": "motors",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "controller",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "frame"
+          ]
+        },
+        {
+          "id": "wiring",
+          "assignee": "B",
+          "state": 0,
+          "prerequisites": [
+            "motors",
+            "controller"
+          ]
+        },
+        {
+          "id": "propellers",
+          "assignee": "A",
+          "state": 0,
+          "prerequisites": [
+            "motors"
+          ]
+        },
+        {
+          "id": "safety",
+          "assignee": "C",
+          "state": 1,
+          "prerequisites": [
+            "wiring",
+            "propellers"
+          ]
+        },
+        {
+          "id": "power",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "safety"
+          ]
+        },
+        {
+          "id": "operation",
+          "assignee": "C",
+          "state": 0,
+          "prerequisites": [
+            "power"
+          ]
+        }
+      ],
+      "requiredRecipients": [
+        "C"
+      ]
+    }
+  ]
+}

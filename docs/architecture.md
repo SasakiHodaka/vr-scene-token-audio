@@ -1,5 +1,7 @@
 # アーキテクチャ
 
+> この文書は従来の8項目Tokenと3方式の音響試作の記録です。新しい5方式・工程モデル・受信者選択は[dependency-audio.md](dependency-audio.md)を参照してください。
+
 SceneStateCollector → SceneTokenGenerator → LocalSceneTokenTransport → AdaptiveAudioController → SpatialAudioRendererAdapter。SceneTokenAudioManagerが同じ周期で収集・生成・制御・ログを実行する。既定20Hz、InspectorのupdateHzで1〜120Hz。遅れたtickは追いつき連打せずスキップする。Rendererの平滑化はunscaledDeltaTimeに基づくフレーム更新。
 
 ## Tokenの契約

@@ -1,0 +1,281 @@
+{
+  "labelProtocol": "Synthetic hand-authored protocol v1: entering x=1 at t=2 requires warning; stopped, departing and known turning-away tracks do not require advance warnings. Labels are not policy outputs. Not human-validated.",
+  "radiusMetres": 1,
+  "horizonSeconds": 2,
+  "warningBudgetSeconds": 0.2,
+  "samples": [
+    {
+      "scenarioId": "approach",
+      "eventId": "a0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 2
+    },
+    {
+      "scenarioId": "approach",
+      "eventId": "a1",
+      "receiverId": "A",
+      "timeSeconds": 1,
+      "operationActive": true,
+      "position": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 2
+    },
+    {
+      "scenarioId": "approach",
+      "eventId": "a2",
+      "receiverId": "A",
+      "timeSeconds": 2,
+      "operationActive": true,
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": true,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 2
+    },
+    {
+      "scenarioId": "approach",
+      "eventId": "a3",
+      "receiverId": "A",
+      "timeSeconds": 3,
+      "operationActive": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": true,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 2
+    },
+    {
+      "scenarioId": "stationary",
+      "eventId": "s0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "stationary",
+      "eventId": "s1",
+      "receiverId": "A",
+      "timeSeconds": 1,
+      "operationActive": true,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "receding",
+      "eventId": "r0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "near-miss",
+      "eventId": "m0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 3,
+        "y": 2,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "stopped",
+      "eventId": "off0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "turn-away",
+      "eventId": "t0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "turn-away",
+      "eventId": "t1",
+      "receiverId": "A",
+      "timeSeconds": 0.5,
+      "operationActive": true,
+      "position": {
+        "x": 1.5,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": false,
+      "requiredPredictive": false,
+      "hasHazardTime": false,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "already-inside",
+      "eventId": "i0",
+      "receiverId": "A",
+      "timeSeconds": 0,
+      "operationActive": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": true,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 0
+    },
+    {
+      "scenarioId": "late-observation",
+      "eventId": "l0",
+      "receiverId": "A",
+      "timeSeconds": 2.5,
+      "operationActive": true,
+      "position": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0
+      },
+      "velocity": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "requiredReactive": true,
+      "requiredPredictive": true,
+      "hasHazardTime": true,
+      "hazardAtSeconds": 2
+    }
+  ]
+}

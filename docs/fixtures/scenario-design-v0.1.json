@@ -1,0 +1,1132 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "drone-scenario-design-v0.1",
+  "source": "docs/scenario-design.md",
+  "participants": [
+    "A",
+    "B",
+    "C"
+  ],
+  "processes": [
+    {
+      "id": "frame",
+      "prerequisites": []
+    },
+    {
+      "id": "motors",
+      "prerequisites": [
+        "frame"
+      ]
+    },
+    {
+      "id": "controller",
+      "prerequisites": [
+        "frame"
+      ]
+    },
+    {
+      "id": "wiring",
+      "prerequisites": [
+        "motors",
+        "controller"
+      ]
+    },
+    {
+      "id": "propellers",
+      "prerequisites": [
+        "motors"
+      ]
+    },
+    {
+      "id": "safety",
+      "prerequisites": [
+        "wiring",
+        "propellers"
+      ]
+    },
+    {
+      "id": "power",
+      "prerequisites": [
+        "safety"
+      ]
+    },
+    {
+      "id": "operation",
+      "prerequisites": [
+        "power"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "S01 工程間の引き継ぎ",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "InProgress",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Pending",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "A",
+          "process_id": "motors",
+          "description": "frame・controller完了、motors作業中→完了、wiring未着手。A「モーターの取り付けが終わりました。配線をお願いします」",
+          "text": "モーターの取り付けが終わりました。配線をお願いします"
+        },
+        {
+          "id": "completion",
+          "at_s": 0,
+          "kind": "state_change",
+          "actor": "A",
+          "process_id": "motors",
+          "before": "InProgress",
+          "after": "Completed",
+          "description": "State update corresponding to the completion report."
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "B",
+          "process_id": "wiring",
+          "description": "台本上の配線開始時刻より前に依頼内容を伝達"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "配線の前提がそろい、依頼先は配線担当。Cに即時の行動を求めない条件でよいか確認",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "B"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "B",
+            "description": "Bが配線開始可能と把握し、開始する"
+          }
+        ],
+        "rationale": "配線の前提がそろい、依頼先は配線担当。Cに即時の行動を求めない条件でよいか確認",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "配線の前提がそろい、依頼先は配線担当。Cに即時の行動を求めない条件でよいか確認",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "S02 不要提示の対照",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "InProgress",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Pending",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Pending",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "A",
+          "process_id": "motors",
+          "description": "frame完了、motors作業中。A「モーターは取り付け中です。予定どおり進んでいます」",
+          "text": "モーターは取り付け中です。予定どおり進んでいます"
+        }
+      ],
+      "deadline": {
+        "kind": "none",
+        "rationale": "定時報告が不要な台本であることを明記。進捗共有そのものを必要情報とする実験なら正解を再検討",
+        "at_s": null
+      },
+      "label": {
+        "recipients": [],
+        "basis": "task_use",
+        "actions": [],
+        "rationale": "定時報告が不要な台本であることを明記。進捗共有そのものを必要情報とする実験なら正解を再検討",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "定時報告が不要な台本であることを明記。進捗共有そのものを必要情報とする実験なら正解を再検討",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "S03 同工程への要求",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "InProgress",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "C",
+          "process_id": "wiring",
+          "description": "frame・motors・controller完了、wiring作業中。C「配線担当の方、コネクタの向きを確認してください」",
+          "text": "配線担当の方、コネクタの向きを確認してください"
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "B",
+          "process_id": "wiring",
+          "description": "台本上のコネクタ接続より前"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "対象工程の担当と要求内容から必要者を定義。状態変化なしでも必要。工程IDとRequestラベルが既知ならルールでも解ける",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "B"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "B",
+            "description": "Bが配線を止めて向きを確認する"
+          }
+        ],
+        "rationale": "対象工程の担当と要求内容から必要者を定義。状態変化なしでも必要。工程IDとRequestラベルが既知ならルールでも解ける",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "対象工程の担当と要求内容から必要者を定義。状態変化なしでも必要。工程IDとRequestラベルが既知ならルールでも解ける",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "S04 状態変化なしの警告",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "InProgress",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "A",
+          "process_id": "safety",
+          "description": "組立・配線完了、safety作業中。A「安全確認担当の方、プロペラ固定部をもう一度確認してください」",
+          "text": "安全確認担当の方、プロペラ固定部をもう一度確認してください"
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "C",
+          "process_id": "safety",
+          "description": "安全確認の完了と通電開始より前"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "確認行動の担当者がC。緊急接近はなく通常経路。実際に緩みがある設定なら、修理担当Aへの依頼を別イベントとして扱う",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "C"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "C",
+            "description": "Cが固定部を再確認し、安全確認を継続する"
+          }
+        ],
+        "rationale": "確認行動の担当者がC。緊急接近はなく通常経路。実際に緩みがある設定なら、修理担当Aへの依頼を別イベントとして扱う",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "確認行動の担当者がC。緊急接近はなく通常経路。実際に緩みがある設定なら、修理担当Aへの依頼を別イベントとして扱う",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "S05 完了後の異常・差し戻し",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "B",
+          "process_id": "wiring",
+          "description": "組立・配線・安全確認完了、power未着手。B「配線の緩みを見つけました。通電を待ってください」。wiringをBlockedへ変更",
+          "text": "配線の緩みを見つけました。通電を待ってください"
+        },
+        {
+          "id": "rework",
+          "at_s": 0,
+          "kind": "state_change",
+          "actor": "B",
+          "process_id": "wiring",
+          "before": "Completed",
+          "after": "Blocked",
+          "invalidate": [
+            "safety"
+          ],
+          "description": "Provisional rework: invalidate completed safety check. Independent review pending."
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "C",
+          "process_id": "power",
+          "description": "台本上の通電開始より前"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "修理する話者Bは評価対象外。Cの完了済み安全確認を再検証する必要がある。後続状態の無効化規則を確定する",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "C"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "C",
+            "description": "Bが修理し、Cが通電を保留して修理後に再確認する"
+          }
+        ],
+        "rationale": "修理する話者Bは評価対象外。Cの完了済み安全確認を再検証する必要がある。後続状態の無効化規則を確定する",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "修理する話者Bは評価対象外。Cの完了済み安全確認を再検証する必要がある。後続状態の無効化規則を確定する",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "S06 担当変更",
+      "category": "rule",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "InProgress",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Pending",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "assignment",
+          "at_s": 0,
+          "kind": "assignment",
+          "actor": "B",
+          "process_id": "wiring",
+          "assignee": "C",
+          "description": "Formal assignment before speech; zero is a scene-relative time origin."
+        },
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "A",
+          "process_id": "motors",
+          "description": "S01と同じ完了報告だが、発話前にwiringの担当をBからCへ正式移管",
+          "text": "モーターの取り付けが終わりました。配線をお願いします"
+        },
+        {
+          "id": "completion",
+          "at_s": 0,
+          "kind": "state_change",
+          "actor": "A",
+          "process_id": "motors",
+          "before": "InProgress",
+          "after": "Completed",
+          "description": "State update corresponding to the completion report."
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "C",
+          "process_id": "wiring",
+          "description": "台本上の配線開始より前"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "他の条件をS01とそろえ、担当だけを変更。Bにも移管通知が必要なら、それを別イベントとして評価",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "C"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "C",
+            "description": "Cが配線を引き継いで開始する"
+          }
+        ],
+        "rationale": "他の条件をS01とそろえ、担当だけを変更。Bにも移管通知が必要なら、それを別イベントとして評価",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "他の条件をS01とそろえ、担当だけを変更。Bにも移管通知が必要なら、それを別イベントとして評価",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "S07 文脈を必要とする要求",
+      "category": "semantic",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "InProgress",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "context",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "B",
+          "process_id": "wiring",
+          "text": "このコネクタを挿します",
+          "description": "B holds the connector and speaks before the trigger. Exact interval pending."
+        },
+        {
+          "id": "trigger",
+          "at_s": null,
+          "kind": "speech",
+          "actor": "C",
+          "process_id": null,
+          "description": "wiring作業中、Bがそのコネクタを保持。直前にBが「このコネクタを挿します」と発話。C「それ、まだ挿さないで。向きが逆です」",
+          "text": "このコネクタを挿します"
+        },
+        {
+          "id": "next_action",
+          "at_s": null,
+          "kind": "action",
+          "actor": "B",
+          "process_id": "wiring",
+          "description": "台本上の接続より前"
+        }
+      ],
+      "deadline": {
+        "kind": "before_event",
+        "rationale": "発話履歴と操作対象から「それ」を解釈する候補。相手・対象の明示ラベルは入力に与えない条件を別定義。AIが必要かは文脈ルールとも比較",
+        "at_s": null,
+        "origin_event": "trigger",
+        "target_event": "next_action"
+      },
+      "label": {
+        "recipients": [
+          "B"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "B",
+            "description": "Bが接続を止めて向きを直す"
+          }
+        ],
+        "rationale": "発話履歴と操作対象から「それ」を解釈する候補。相手・対象の明示ラベルは入力に与えない条件を別定義。AIが必要かは文脈ルールとも比較",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "発話履歴と操作対象から「それ」を解釈する候補。相手・対象の明示ラベルは入力に与えない条件を別定義。AIが必要かは文脈ルールとも比較",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "S08 文脈不足・判断保留",
+      "category": "semantic",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "InProgress",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Pending",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Pending",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "speech",
+          "actor": "C",
+          "process_id": null,
+          "description": "複数の部品をA/Bが同時に操作。C「それ、待って」だけで対象を一意に特定できない",
+          "text": "それ、待って"
+        }
+      ],
+      "deadline": {
+        "kind": "unresolved",
+        "rationale": "曖昧さをAIで解消できると仮定しない。確認質問・保留・広い宛先への提示のどれを許すかを決めるまで二値正解集計から除外",
+        "at_s": null
+      },
+      "label": {
+        "recipients": null,
+        "basis": "insufficient_information",
+        "actions": [
+          {
+            "actor": "C",
+            "description": "C asks for clarification; recipient and scoring are unresolved."
+          }
+        ],
+        "rationale": "曖昧さをAIで解消できると仮定しない。確認質問・保留・広い宛先への提示のどれを許すかを決めるまで二値正解集計から除外",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "曖昧さをAIで解消できると仮定しない。確認質問・保留・広い宛先への提示のどれを許すかを決めるまで二値正解集計から除外",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "S09 危険球への接近",
+      "category": "emergency",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "InProgress",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "observation",
+          "actor": "system",
+          "process_id": "operation",
+          "description": "仮想試験中。システムがAの接近を観測。Cは試験操作位置にいる"
+        }
+      ],
+      "deadline": {
+        "kind": "budget",
+        "rationale": "独立した軌跡・動作状態から判定。Cへの試験停止指示が必要なら、受信者・内容が異なる別警告として定義",
+        "at_s": null,
+        "origin_event": "trigger"
+      },
+      "label": {
+        "recipients": [
+          "A"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "A",
+            "description": "Aが接近を止めて離れる"
+          }
+        ],
+        "rationale": "独立した軌跡・動作状態から判定。Cへの試験停止指示が必要なら、受信者・内容が異なる別警告として定義",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "独立した軌跡・動作状態から判定。Cへの試験停止指示が必要なら、受信者・内容が異なる別警告として定義",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "S10 危険球内の試験担当",
+      "category": "emergency",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "InProgress",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "observation",
+          "actor": "system",
+          "process_id": "operation",
+          "description": "仮想試験中。C自身が危険球内にいることを観測"
+        }
+      ],
+      "deadline": {
+        "kind": "budget",
+        "rationale": "試験担当でも危険領域内なら警告対象。人の発話の話者除外をシステム警告に適用しない",
+        "at_s": null,
+        "origin_event": "trigger"
+      },
+      "label": {
+        "recipients": [
+          "C"
+        ],
+        "basis": "task_use",
+        "actions": [
+          {
+            "actor": "C",
+            "description": "Cが退避する"
+          }
+        ],
+        "rationale": "試験担当でも危険領域内なら警告対象。人の発話の話者除外をシステム警告に適用しない",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "試験担当でも危険領域内なら警告対象。人の発話の話者除外をシステム警告に適用しない",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "S11 引き返し・不要警告",
+      "category": "emergency",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "InProgress",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "observation",
+          "actor": "system",
+          "process_id": "operation",
+          "description": "S09と同じ初期観測の後、Aが危険球に入る前に引き返す"
+        }
+      ],
+      "deadline": {
+        "kind": "unresolved",
+        "rationale": "未来を含む正解とオンライン入力を区別。既存turn-awayを保持し、不要警告と早期警告の交換条件を検討",
+        "at_s": null
+      },
+      "label": {
+        "recipients": [],
+        "basis": "future_trajectory",
+        "actions": [],
+        "rationale": "未来を含む正解とオンライン入力を区別。既存turn-awayを保持し、不要警告と早期警告の交換条件を検討",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "未来を含む正解とオンライン入力を区別。既存turn-awayを保持し、不要警告と早期警告の交換条件を検討",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "S12 機器停止の対照",
+      "category": "emergency",
+      "snapshot": {
+        "frame": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "motors": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "controller": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "wiring": {
+          "state": "Completed",
+          "assignee": "B"
+        },
+        "propellers": {
+          "state": "Completed",
+          "assignee": "A"
+        },
+        "safety": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "power": {
+          "state": "Completed",
+          "assignee": "C"
+        },
+        "operation": {
+          "state": "Pending",
+          "assignee": "C"
+        }
+      },
+      "events": [
+        {
+          "id": "trigger",
+          "at_s": 0,
+          "kind": "observation",
+          "actor": "system",
+          "process_id": "operation",
+          "description": "S09と同じ接近軌跡だが、機器は停止し起動予定もない"
+        }
+      ],
+      "deadline": {
+        "kind": "none",
+        "rationale": "動作状態だけを変えた対照。起動前の安全確認・起動阻止はこの正解に混ぜない",
+        "at_s": null
+      },
+      "label": {
+        "recipients": [],
+        "basis": "task_use",
+        "actions": [],
+        "rationale": "動作状態だけを変えた対照。起動前の安全確認・起動阻止はこの正解に混ぜない",
+        "evidence_events": [
+          "trigger"
+        ],
+        "source_event": "trigger"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "open_questions": [
+        "動作状態だけを変えた対照。起動前の安全確認・起動阻止はこの正解に混ぜない",
+        "Independent review of label, deadline and process setup is pending."
+      ]
+    }
+  ]
+}

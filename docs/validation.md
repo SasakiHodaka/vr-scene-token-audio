@@ -1,5 +1,43 @@
 # 実装・検証結果
 
+## 2026-10-28 P1〜P3・P4雛形
+
+ユーザーの最新指示により実装と動作検証を優先。共通入力・出力、発話解釈と受信者選択の分離、依存関係切替比較、P0→C#変換、AI未接続アダプタを追加しました。[仕様・実行方法・開発結果](communication-comparison.md)。既存C#と評価JSON、P0の12場面JSONは変更していません。
+
+|検証|結果|
+|---|---|
+|Python 3.14.5 `python -m unittest discover -s Tools/tests -v`|31/31成功|
+|Unity 6000.0.58f2 EditMode|54/54 Passed、failed=0を結果XMLで確認|
+|Unity PlayMode|6/6 Passed、failed=0を結果XMLで確認|
+|比較実行 `Tools/Run-CommunicationComparison.ps1`|終了コード0、開発8場面×2方式＝16判断・受信者32行、研究用0場面・全指標N/A|
+|既存互換性|旧5方式・警告・CSVの試験が成功、不要警告1件と見逃し2件の回帰・元データ内容固定を維持|
+|AI雛形|未接続・失敗はUnavailable。オフラインバックエンドの接続試験はactualAiInference=false|
+
+Pythonでは観測と正解の分離、将来イベントの非混入、担当・状態更新一回、未承認を研究用へ出力しないことも検証。C#ではモード切替による選択差、明示要求、文脈、確認要求、担当変更、差し戻し、入力変更の隔離、独立正解に対する誤り集計、N/A、未承認除外、CSV文化設定を検証しました。
+
+最初の制限環境のUnity実行はライセンス取得エラー。通常環境の初回EditModeで新規テスト9件が失敗し、JSONコピーで省略文字列が空文字となり選択器がNullReferenceExceptionになる原因を修正。再実行したEditMode / PlayModeの全件成功を確認しました。
+
+開発結果は依存なしTP5/FP0/FN1、ありTP5/FP1/FN1。S01の過剰選択とS07の既存JSON本文の不一致を保持し、export-info.jsonと仕様書に記録しました。未承認の候補正解による動作検証であり、研究効果・AI性能の実証ではありません。計測はCPU時間のみ。VRシーン接続・音声提示遅延・Quest・Photon・参加者実験は未検証です。
+
+## 2026-10-28 P0 シナリオJSON・Python検証器
+
+既存C#の工程モデル・受信者選択・警告判定・CSV検証・失敗例回帰を調査し、変更せず維持。12場面の設計JSON、Tools/validate_scenarios.py、Tools/tests/test_validate_scenarios.pyを追加しました。手順・検証範囲はscenario-validation.md。
+
+- Python 3.14.5、`python -m unittest discover -s Tools/tests -v`：23/23成功。参照・循環、前提工程、差し戻し、時刻、期限参照、必要行動・根拠、承認状態、未確定・将来軌跡ラベルの除外、入力非変更、CLIの入力上書き拒否、不正JSON、既存入力の内容固定を確認。
+- 12場面の実行結果：ERROR 0、WARNING 31、構造PASS 12、評価対象0。全場面draftを維持。確認済みという意味ではありません。結果はSceneTokenLogs/scenario-validation/report.json、確認済み設計データの出力はeligible.json（現在0件）。生成物はGit対象外。
+- Unity 6000.0.58f2、Tools/Run-UnityTests.ps1：EditMode 40/40、PlayMode 5/5成功。2026-10-28の両結果XMLでPassed・failed=0を確認。既知の不要警告1件・見逃し2件を含むC#回帰は維持されています。
+- 制限環境の初回Unity実行はライセンス取得エラー（終了コード198）。承認された通常環境での再実行が成功しました。
+
+Unity/C#や既存評価JSONは変更していません。新JSONは設計検証用の別形式で、既存Unity評価器への変換は未実装。人によるレビュー、期限・正解の確定、表示・聴取確認、VR統合、Quest実機検証、研究効果の実証は今回行っていません。
+
+## 2026-10-28 再開時の予備確認
+
+保存コミット `b37dc60` と変更のない作業ツリーから再開。`Tools/Run-LocalReplay.ps1` を実行し、Unityログの終了コード0、警告CSV26行・受信者CSV80行を確認しました。ReactiveDirect TP4/FP0/FN0、PredictiveDirect TP6/FP1/FN0、旧Proposed TP7/FP0/FN2で、前回の回帰値と一致しました。
+
+入力とプレビューコードを照合し、`docs/local-replay.md` に目視・聴取用チェックリストと3失敗例の分析を追記。turn-awayの初期観測がapproachの途中観測と同一であること、必要発話の本文が未収録であること、工程スナップショットが実行可能な工程進行を保証しないことを記録しました。ラベル・選択ルール・コードは変更していません。
+
+人による画面・実音確認と第三者ラベル確認は引き続き未実施。今回は文書のみの変更のためUnityテストは再実行していません。直近のテスト結果は2026-10-27のEditMode 40/40、PlayMode 5/5です。
+
 ## 研究計画変更後の検証（2026-10-21）
 
 Unity 6000.0.58f2、Windows Editor、batchmode / nographicsで`Tools/Run-UnityTests.ps1`を実行しました。結果XMLは`Logs/editmode-results.xml`と`Logs/playmode-results.xml`です（生成物のためGit対象外）。

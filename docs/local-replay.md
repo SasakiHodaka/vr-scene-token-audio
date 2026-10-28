@@ -46,6 +46,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Run-LocalReplay.ps1 
 
 ## 独立ラベルと既知の失敗
 
+### 2026-10-28 予備確認用チェックリスト
+
+Unityで `Assets/Scenes/LocalResearchPreview.unity` を開いてPlayし、Gameビューで以下を確認します。以下の期待値は入力とコードの照合結果であり、人による表示・聴取確認の結果ではありません。
+
+|操作・場面|確認する期待値|
+|---|---|
+|開始直後|`approach`、t=0、位置(3,0,0)。Predictiveオン、独立正解True、PredictedApproach。Test cueオフで無音|
+|同じサンプルでPredictiveオフ|独立正解False、Decision None。対象者の位置は変わらない|
+|PredictiveオフでNext sampleを2回|t=2、位置(1,0,0)。危険球境界上、独立正解True、InsideHazard|
+|Predictiveオンでturn-awayのt=0へ進む|独立正解False、PredictedApproach。既知の不要警告|
+|turn-awayのt=0.5へ進む|位置(1.5,0,0)、速度(1,0,0)、独立正解False、Decision None|
+|Test cueをオンにしてapproachのt=0を選ぶ|Predictiveオンなら短い合成音。オフならDecision Noneとなり音を停止。最後にTest cueをオフへ戻す|
+|Next caseでsame-process-requestへ進む|必要受信者B、TaskAwareはB、Proposedは(none)|
+|Next caseでunchanged-safety-warningへ進む|必要受信者C、TaskAwareはC、Proposedは(none)|
+|Auto step、Pause、Previous/Next sample|Auto stepは約1秒ごとの記録切替。Pauseと手動切替で自動送りが止まる|
+
+確認後は `docs/validation.md` に確認者・日付・画面サイズ・音声出力先・不具合の場面を記録します。確認音が聞こえたことから、音声開始時刻や警告期限達成を推定しません。
+
+### 3事例の入力・実装レビュー（2026-10-28）
+
+- `turn-away` のt=0は、`approach` のt=1と位置・速度・機器状態が同一です。現在の入力だけを使う決定的な判定器は両者を区別できません。将来の引き返しを含む軌跡に基づく不要警告ラベルとして保持し、オンライン時点で不合理な判定だったとは断定しません。単に待って再観測する対策は警告の遅れとの交換条件があります。
+- `same-process-request` はCから配線担当Bへの要求、`unchanged-safety-warning` はAから安全確認担当Cへの警告です。両者とも対象工程はInProgressで、状態変化はありません。必要受信者の指定には用途上の説明が付いていますが、発話本文や具体的な行動指示は未収録です。第三者のラベル検証前に、何を依頼・警告し、誰が何をするかを入力に補う必要があります。
+- 旧Proposedの仕様を変更して失敗例だけに適合させず、次の通常時4方式の設計では「対象工程の担当者への要求」「状態変化なしの警告」を明示的な評価条件にします。警告の緊急経路への振り分けには、SpeechIntent.Warningだけでなく危険条件・期限の定義が必要です。
+
+現入力には、前提工程がPendingのまま後続工程がInProgress/Completedとなるスナップショットもあります。選択器の単体比較用の合成状態として扱い、実行可能な組立手順・作業シーンの検証には流用しません。
+
 入力は `docs/fixtures/` のJSONです。ラベルは作業上の利用者・軌跡上の接触時刻を考えて手で設定し、選択器や警告判定器から生成していません。ただし、実装者による合成ラベルであり、第三者や複数評価者による検証は未実施です。
 
 警告の正解は2条件で異なります。Reactiveは現在の危険領域内滞在、Predictiveは領域内滞在に加えて予告が必要な接近を含みます。Recallを同一課題として単純比較しないでください。共通の危険侵入時刻に対する判定の早さを別途確認します。

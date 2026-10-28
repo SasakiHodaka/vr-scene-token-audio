@@ -11,10 +11,14 @@ VR遠隔協調作業において、作業状態の変化と工程間の依存関
 距離・方向だけでは、離れた後続工程の担当者に必要な発話を判断できません。発話対象工程の状態変化を依存グラフ上で追跡し、影響する工程の担当者を選択します。その他の作業者には通常の空間音声を提示します。
 
 - [研究計画書](docs/research-plan.md)：背景・目的・手法・実験・評価・予定。
+- [これまでのおさらいと今後の作業](docs/research-overview.md)：最新方針、現在地、残る研究課題、作業の優先順。
+- [進捗報告](docs/progress-report.md)：実装済みの内容、8場面の実行結果、これから取り組むこと。
 - [研究仕様と操作方法](docs/dependency-audio.md)：8工程、5方式、初期ルール、Unity接続。
 - [比較実験計画](docs/experiment-plan.md)：正解ラベル、シナリオ、指標。
 - [実装計画](docs/implementation-plan.md)：実装範囲と残作業。
 - [検証記録](docs/validation.md)。
+- [シナリオJSONの品質検証](docs/scenario-validation.md)：12場面の参照・工程順序・時刻・根拠・確認状態をPythonで検査。
+- [共通処理と依存関係の比較](docs/communication-comparison.md)：P1〜P3の実行、開発／本評価の分離、P4の未接続AIアダプタ。
 
 ## 開発環境・実行
 

@@ -1,0 +1,311 @@
+--- a/Assets/SceneTokenResearchIntegration/Runtime/Research/DroneCaptureRuntimeBinder.cs
++++ b/Assets/SceneTokenResearchIntegration/Runtime/Research/DroneCaptureRuntimeBinder.cs
+@@ -20,6 +20,11 @@
+         private readonly HashSet<Component> bound = new HashSet<Component>();
+         private string lastDiagnostic;
+         private readonly HashSet<Component> detected = new HashSet<Component>();
++        private static readonly Dictionary<(Type, string), bool> typeMatches = new Dictionary<(Type, string), bool>();
++        private static readonly Unity.Profiling.ProfilerMarker scanMarker = new Unity.Profiling.ProfilerMarker("SceneToken.Capture.Scan");
++        public double LastScanMs { get; private set; }
++        public double TotalScanMs { get; private set; }
++        public int ScansCompleted { get; private set; }
+ 
+         private void Awake()
+         {
+@@ -35,7 +40,11 @@
+         public static bool IsType(Component component, string name)
+         {
+             if (!component) return false;
+-            for (Type t = component.GetType(); t != null; t = t.BaseType) if (t.FullName == name) return true;
++            var key = (component.GetType(), name);
++            if (typeMatches.TryGetValue(key, out bool matches)) return matches;
++            for (Type t = key.Item1; t != null; t = t.BaseType)
++                if (t.FullName == name) { typeMatches[key] = true; return true; }
++            typeMatches[key] = false;
+             return false;
+         }
+ 
+@@ -63,26 +72,73 @@
+ 
+         public void Scan()
+         {
++            long tick = System.Diagnostics.Stopwatch.GetTimestamp();
++            using (scanMarker.Auto())
++            {
++                try { ScanCore(); }
++                finally
++                {
++                    LastScanMs = (System.Diagnostics.Stopwatch.GetTimestamp() - tick) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
++                    TotalScanMs += LastScanMs;
++                    ScansCompleted++;
++                }
++            }
++        }
++
++        private void ScanCore()
++        {
+             if (!recorder) return;
+             BindingFailures = 0; LastError = null;
+-            var components = FindObjectsByType<Component>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(c => c).ToArray();
+-            DetectedParts = components.Count(c => IsType(c, "Fusion.XR.Shared.Grabbing.NetworkGrabbable"));
+-            PendingParts = components.Count(c => IsType(c, "Fusion.XR.Shared.Grabbing.NetworkGrabbable") && !Spawned(c));
++            // All observed SDK types are MonoBehaviours. Classify once, not once per part/point.
++            var components = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
++            var parts = new List<Component>();
++            var activities = new List<Component>();
++            var points = new List<Component>();
++            var rigs = new List<Component>();
++            var headsets = new List<Component>();
++            var owners = new Dictionary<Transform, Component>();
++            Component head = null;
++            PendingParts = 0;
++            foreach (var component in components)
++            {
++                if (!component) continue;
++                if (IsType(component, "Fusion.XR.Shared.Grabbing.NetworkGrabbable"))
++                {
++                    parts.Add(component);
++                    if (!owners.ContainsKey(component.transform)) owners.Add(component.transform, component);
++                    if (!Spawned(component)) PendingParts++;
++                }
++                else if (IsType(component, "Fusion.Addons.Learning.LearnerActivityTracker")) activities.Add(component);
++                else if (IsType(component, "Fusion.Addons.StructureCohesion.AttachmentPoint") && Spawned(component)) points.Add(component);
++                else if (IsType(component, "Fusion.XR.Shared.Rig.NetworkRig") && Spawned(component)) rigs.Add(component);
++                else if (IsType(component, "Fusion.XR.Shared.Rig.NetworkHeadset")) headsets.Add(component);
++                else if (!head && IsType(component, "Fusion.XR.Shared.Rig.HardwareHeadset")) head = component;
++            }
++            DetectedParts = parts.Count;
++            // Resolve each point's nearest owning part once. Avoid parts x all components x parent-component queries.
++            var pointsByOwner = new Dictionary<Component, List<Component>>();
++            foreach (var point in points)
++                for (var parent = point.transform; parent; parent = parent.parent)
++                    if (owners.TryGetValue(parent, out var owner))
++                    {
++                        if (!pointsByOwner.TryGetValue(owner, out var owned)) pointsByOwner[owner] = owned = new List<Component>();
++                        owned.Add(point);
++                        break;
++                    }
+             detected.RemoveWhere(c => !c || !c.gameObject.activeInHierarchy);
+-            foreach (var part in components.Where(c => IsType(c, "Fusion.XR.Shared.Grabbing.NetworkGrabbable")))
+-                if (detected.Add(part)) Debug.Log("[Capture] DETECT " + DroneAssemblyEventBridge.DescribeTarget(part), part);
+-            var head = components.FirstOrDefault(c => IsType(c, "Fusion.XR.Shared.Rig.HardwareHeadset"));
++            foreach (var part in parts)
++                if (detected.Add(part) && recorder.verboseDiagnostics) Debug.Log("[Capture] DETECT " + DroneAssemblyEventBridge.DescribeTarget(part), part);
+             // Replace the lobby camera when the tracked local rig appears.
+             if (head) recorder.audioListener = head.transform;
+             else if (!recorder.audioListener || !recorder.audioListener.gameObject.activeInHierarchy)
+                 recorder.audioListener = Camera.main ? Camera.main.transform : null;
+             var participants = new HashSet<string>();
+-            foreach (var rig in components.Where(c => IsType(c, "Fusion.XR.Shared.Rig.NetworkRig") && Spawned(c)))
++            foreach (var rig in rigs)
+             {
+                 object owner = DroneAssemblyEventBridge.Read(DroneAssemblyEventBridge.Read(rig, "Object"), "StateAuthority");
+                 if (!(DroneAssemblyEventBridge.Read(owner, "IsRealPlayer") is bool real) || !real) continue;
+                 string actor = "fusion-player/" + owner;
+-                var headset = components.FirstOrDefault(c => IsType(c, "Fusion.XR.Shared.Rig.NetworkHeadset") && c.transform.IsChildOf(rig.transform));
++                var headset = headsets.FirstOrDefault(c => c.transform.IsChildOf(rig.transform));
+                 if (!headset) continue;
+                 participants.Add(actor);
+                 var identity = rig.GetComponent<ResearchEntityIdentity>();
+@@ -92,19 +148,17 @@
+                 identity.actorAudioSourceId = recorder.RegisterActorPose(identity.entityId, headset.transform);
+             }
+             ParticipantCount = participants.Count;
+-            foreach (var point in components.Where(c => IsType(c, "Fusion.Addons.StructureCohesion.AttachmentPoint") && Spawned(c)))
++            foreach (var point in points)
+                 Identity(point, "attachment-point");
+-            bound.RemoveWhere(c => !c || !Spawned(c));
+-            foreach (var component in components)
++            bound.RemoveWhere(c => !c || !c.gameObject.activeInHierarchy || !Spawned(c));
++            foreach (var component in parts.Concat(activities))
+             {
+                 bool part = IsType(component, "Fusion.XR.Shared.Grabbing.NetworkGrabbable");
+                 bool activity = IsType(component, "Fusion.Addons.Learning.LearnerActivityTracker");
+                 if ((!part && !activity) || !Spawned(component)) continue;
+                 var bridge = component.GetComponents<DroneAssemblyEventBridge>().FirstOrDefault(b =>
+                     part ? b.networkGrabbable == component : b.activityTracker == component);
+-                var points = part ? components.Where(p => IsType(p, "Fusion.Addons.StructureCohesion.AttachmentPoint") && Spawned(p) &&
+-                    p.GetComponentsInParent<Component>().FirstOrDefault(owner => IsType(owner, "Fusion.XR.Shared.Grabbing.NetworkGrabbable")) == component).ToArray()
+-                    : Array.Empty<Component>();
++                var ownedPoints = part && pointsByOwner.TryGetValue(component, out var owned) ? owned.ToArray() : Array.Empty<Component>();
+                 if (bridge && (!bridge.isActiveAndEnabled || bridge.recorder != recorder))
+                 {
+                     bound.Remove(component);
+@@ -114,7 +168,7 @@
+                 }
+                 if (bound.Contains(component) && bridge && bridge.IsBoundTo(recorder))
+                 {
+-                    if (part) bridge.RefreshAttachmentPoints(points);
++                    if (part) bridge.RefreshAttachmentPoints(ownedPoints);
+                     if (!string.IsNullOrEmpty(bridge.LastError)) { BindingFailures++; LastError = bridge.LastError; }
+                     continue;
+                 }
+@@ -125,14 +179,14 @@
+                     if (part)
+                     {
+                         bridge.networkGrabbable = component;
+-                        bridge.attachmentPoints = points;
++                        bridge.attachmentPoints = ownedPoints;
+                     }
+                     else bridge.activityTracker = component;
+                 }
+                 bridge.Bind();
+                 if (!string.IsNullOrEmpty(bridge.LastError) || !bridge.IsBoundTo(recorder))
+                 { BindingFailures++; LastError = bridge.LastError ?? "Bridge subscriptions inactive"; bound.Remove(component); continue; }
+-                if (part) bridge.RefreshAttachmentPoints(points);
++                if (part) bridge.RefreshAttachmentPoints(ownedPoints);
+                 bridge.CaptureInitialState();
+                 bound.Add(component);
+             }
+--- a/Assets/SceneTokenResearchIntegration/Runtime/Research/DroneAssemblyEventBridge.cs
++++ b/Assets/SceneTokenResearchIntegration/Runtime/Research/DroneAssemblyEventBridge.cs
+@@ -16,6 +16,9 @@
+         public ResearchEntityIdentity partIdentity;
+         public string LastError { get; private set; }
+         public int Subscriptions { get; private set; }
++        // Keep complete provenance in the files; repeated Console traces are opt-in.
++        public bool verboseDiagnostics;
++        private static readonly Dictionary<(Type, string), MemberInfo> members = new Dictionary<(Type, string), MemberInfo>();
+         private Component boundGrabSource;
+         public bool IsBoundTo(AssemblyCaptureRecorder destination) => isActiveAndEnabled && recorder &&
+             recorder == destination && (!networkGrabbable || boundGrabSource == networkGrabbable);
+@@ -52,7 +55,7 @@
+                 {
+                     if (point && uniquePoints.Add(point)) ListenPoint(point);
+                 }
+-                Debug.Log("[Capture] BIND " + Diagnostic(), this);
++                if (verboseDiagnostics) Debug.Log("[Capture] BIND " + Diagnostic(), this);
+             }
+             catch (Exception e) { LastError = e.Message; Unbind(); Debug.LogWarning("[Capture] BIND failed object=" + name + " error=" + LastError, this); }
+         }
+@@ -94,9 +97,13 @@
+         {
+             if (source == null) return null;
+             const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
+-            var type = source.GetType();
+-            var property = type.GetProperty(member, flags);
+-            return property != null ? property.GetValue(source) : type.GetField(member, flags)?.GetValue(source);
++            var key = (source.GetType(), member);
++            if (!members.TryGetValue(key, out var cached))
++            {
++                cached = (MemberInfo)key.Item1.GetProperty(member, flags) ?? key.Item1.GetField(member, flags);
++                members[key] = cached;
++            }
++            return cached is PropertyInfo property ? property.GetValue(source) : (cached as FieldInfo)?.GetValue(source);
+         }
+ 
+         // Diagnostic reads must not turn an unavailable network property into a capture failure.
+@@ -168,7 +175,7 @@
+ 
+         private void OnGrab(object grabber)
+         {
+-            Debug.Log("[Capture] GRAB callback=onDidGrab " + Diagnostic(), this);
++            if (verboseDiagnostics) Debug.Log("[Capture] GRAB callback=onDidGrab " + Diagnostic(), this);
+             CaptureGrab(grabber, false);
+         }
+ 
+@@ -204,13 +211,13 @@
+ 
+         private void OnRelease()
+         {
+-            Debug.Log("[Capture] RELEASE callback=onDidUngrab " + Diagnostic(), this);
++            if (verboseDiagnostics) Debug.Log("[Capture] RELEASE callback=onDidUngrab " + Diagnostic(), this);
+             Emit("release_observed", lastActor, releaseActorEvidence, "not_applicable", "network_grabbable.onDidUngrab");
+         }
+ 
+         private void OnAttachment(Component point, bool register, bool snapshot = false)
+         {
+-            Debug.Log("[Capture] " + (snapshot ? "ATTACH_SNAPSHOT" : register ? "ATTACH" : "DETACH") + " object=" + name, this);
++            if (verboseDiagnostics) Debug.Log("[Capture] " + (snapshot ? "ATTACH_SNAPSHOT" : register ? "ATTACH" : "DETACH") + " object=" + name, this);
+             string local = Identity(point);
+             string target;
+             if (register)
+@@ -251,7 +258,7 @@
+         private void Emit(string kind, string actor, string evidence, string target, string origin, string detail = "")
+         {
+             string diagnostic = Diagnostic();
+-            Debug.Log("[Capture] EMIT kind=" + kind + " " + diagnostic, this);
++            if (verboseDiagnostics) Debug.Log("[Capture] EMIT kind=" + kind + " " + diagnostic, this);
+             if (!recorder)
+             {
+                 LastError = "Recorder reference missing at event delivery";
+@@ -264,7 +271,7 @@
+ 
+         public void Unbind()
+         {
+-            if (Subscriptions > 0) Debug.Log("[Capture] UNBIND " + Diagnostic(), this);
++            if (verboseDiagnostics && Subscriptions > 0) Debug.Log("[Capture] UNBIND " + Diagnostic(), this);
+             foreach (var remove in unsubscribe) remove(); unsubscribe.Clear(); Subscriptions = 0;
+             boundGrabSource = null;
+         }
+--- a/Assets/SceneTokenResearchIntegration/Runtime/Research/AssemblyCaptureRecorder.cs
++++ b/Assets/SceneTokenResearchIntegration/Runtime/Research/AssemblyCaptureRecorder.cs
+@@ -41,6 +41,7 @@
+         public RelationUdpEndpoint udpSender;
+         public Representation representation;
+         public bool record = true;
++        public bool verboseDiagnostics;
+         public string DirectoryPath { get; private set; }
+         public string LastError { get; private set; }
+         public int RecordsWritten { get; private set; }
+@@ -176,8 +177,8 @@
+         {
+             ReceivedEvents++;
+             LastReceivedObjectId = Known(objectId);
+-            string trace = DroneAssemblyEventBridge.DescribeTarget(objectTransform);
+-            Debug.Log("[Capture] RECEIVE kind=" + eventKind + " received=" + ReceivedEvents + " object_id=" + objectId +
++            string trace = verboseDiagnostics ? DroneAssemblyEventBridge.DescribeTarget(objectTransform) : "";
++            if (verboseDiagnostics) Debug.Log("[Capture] RECEIVE kind=" + eventKind + " received=" + ReceivedEvents + " object_id=" + objectId +
+                 " recorder_instance=" + GetInstanceID() + " enabled=" + isActiveAndEnabled + " record=" + record + " " + trace, this);
+             if (!record || !isActiveAndEnabled)
+             {
+@@ -215,7 +216,7 @@
+                 csv.Flush();
+                 WrittenEvents++;
+                 LastWrittenObjectId = observation.objectId;
+-                Debug.Log("[Capture] CSV_FLUSH kind=" + observation.eventKind + " event=" + observation.eventId +
++                if (verboseDiagnostics) Debug.Log("[Capture] CSV_FLUSH kind=" + observation.eventKind + " event=" + observation.eventId +
+                     " object_id=" + observation.objectId + " csv_written=" + WrittenEvents +
+                     " recorder_instance=" + GetInstanceID() + " " + trace +
+                     " csv=" + Path.Combine(DirectoryPath, "events-audio.csv"), this);
+--- a/Assets/SceneTokenResearchIntegration/Runtime/Research/PerformanceCapture.cs
++++ b/Assets/SceneTokenResearchIntegration/Runtime/Research/PerformanceCapture.cs
+@@ -80,7 +80,7 @@
+                 markerInbox = Path.Combine(DirectoryPath, "marker-inbox"); Directory.CreateDirectory(markerInbox);
+                 samples = new StreamWriter(Path.Combine(DirectoryPath, "performance.csv"), false, new System.Text.UTF8Encoding(false));
+                 markers = new StreamWriter(Path.Combine(DirectoryPath, "markers.csv"), false, new System.Text.UTF8Encoding(false));
+-                samples.WriteLine("session_id,research_clock_id,observed_at_s,utc,kind,interval_s,frames,fps,cpu_frame_ms,gpu_frame_ms,unity_allocated_bytes,unity_reserved_bytes,managed_heap_bytes,gc0_delta,gc1_delta,gc2_delta,gc_allocated_bytes_observed,gc_allocation_frames,unity_object_count,observer_update_ms,previous_sample_write_ms");
++                samples.WriteLine("session_id,research_clock_id,observed_at_s,utc,kind,interval_s,frames,fps,cpu_frame_ms,gpu_frame_ms,unity_allocated_bytes,unity_reserved_bytes,managed_heap_bytes,gc0_delta,gc1_delta,gc2_delta,gc_allocated_bytes_observed,gc_allocation_frames,unity_object_count,observer_update_ms,previous_sample_write_ms,binder_scan_last_ms,binder_scans_completed,binder_scan_total_ms");
+                 markers.WriteLine("session_id,research_clock_id,observed_at_s,utc,label,source,request_utc");
+                 allocation = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame", 1);
+                 objectCount = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Object Count", 1);
+@@ -141,13 +141,16 @@
+             string cpu = count > 0 ? Timing(timings[0].cpuFrameTime) : "";
+             string gpu = count > 0 ? Timing(timings[0].gpuFrameTime) : "";
+             int c0 = GC.CollectionCount(0), c1 = GC.CollectionCount(1), c2 = GC.CollectionCount(2);
++            var binder = researchRecorder ? researchRecorder.GetComponent<DroneCaptureRuntimeBinder>() : null;
+             samples.WriteLine(string.Join(",", new [] { Q(SessionId), Q(ResearchClockId), N(now), Q(DateTime.UtcNow.ToString("O")), kind,
+                 N(elapsed), frames.ToString(Invariant), elapsed > 0 ? N(frames / elapsed) : "", cpu, gpu,
+                 Profiler.GetTotalAllocatedMemoryLong().ToString(Invariant), Profiler.GetTotalReservedMemoryLong().ToString(Invariant),
+                 GC.GetTotalMemory(false).ToString(Invariant), (c0-gc0).ToString(Invariant), (c1-gc1).ToString(Invariant), (c2-gc2).ToString(Invariant),
+                 allocationFrames > 0 ? allocatedBytes.ToString(Invariant) : "", allocationFrames.ToString(Invariant),
+                 objectCount.Valid && objectCount.Count > 0 ? objectCount.LastValue.ToString(Invariant) : "",
+-                N(selfTicks * 1000 / Stopwatch.Frequency), N(previousWriteMs) }));
++                N(selfTicks * 1000 / Stopwatch.Frequency), N(previousWriteMs),
++                binder ? N(binder.LastScanMs) : "", binder ? binder.ScansCompleted.ToString(Invariant) : "",
++                binder ? N(binder.TotalScanMs) : "" }));
+             samples.Flush(); SamplesWritten++;
+             gc0=c0; gc1=c1; gc2=c2; frames=0; allocatedBytes=0; allocationFrames=0; selfTicks=0; lastSample=now;
+             previousWriteMs = (Stopwatch.GetTimestamp()-tick)*1000.0/Stopwatch.Frequency;
+--- a/Assets/SceneTokenResearchIntegration/Tests/PlayMode/PerformanceCaptureTests.cs
++++ b/Assets/SceneTokenResearchIntegration/Tests/PlayMode/PerformanceCaptureTests.cs
+@@ -32,7 +32,8 @@
+                 var lines=File.ReadAllLines(Path.Combine(path,"performance.csv"));
+                 Assert.IsTrue(lines.Any(l=>l.Contains(",sample,")));
+                 Assert.IsTrue(lines.Last().Contains(",end,"));
+-                Assert.IsTrue(lines.All(l=>l.Split(',').Length==21));
++                Assert.IsTrue(lines.All(l=>l.Split(',').Length==24));
++                StringAssert.EndsWith("binder_scan_last_ms,binder_scans_completed,binder_scan_total_ms", lines[0]);
+                 string markers=File.ReadAllText(Path.Combine(path,"markers.csv"));
+                 StringAssert.Contains("\"test,noise\"",markers);
+                 StringAssert.Contains("pc_file_request",markers);

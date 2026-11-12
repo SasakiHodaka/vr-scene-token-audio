@@ -1,0 +1,65 @@
+{
+  "capture": "C:\\Users\\acd-pc67\\AppData\\LocalLow\\Photon\\FusionTraining Unity6\\SceneTokenAssemblyCaptures\\c4155f6a103c46b18c14b3f1d3195c67",
+  "performance": "C:\\Users\\acd-pc67\\AppData\\LocalLow\\Photon\\FusionTraining Unity6\\Logs\\performance\\2669f2a601604c5da96883f5dea11c28",
+  "info": {
+    "sessionId": "341ef7456986420ea2ebf27e2a90f9d9",
+    "recorderId": "observer-1",
+    "clockId": "341ef7456986420ea2ebf27e2a90f9d9/observer-1/8a555d5812ee4f2d849d0c9ea3b61cb6",
+    "unityVersion": "6000.0.58f2",
+    "createdUtc": "2026-11-12T04:07:08.5551088Z",
+    "note": "Unity callback capture; not independent ground truth. Local monotonic callback times, not synchronized event times.",
+    "state": "closed",
+    "updatedUtc": "2026-11-12T04:08:40.4978604Z",
+    "lastError": "",
+    "bindingError": "",
+    "recordsWritten": 24,
+    "receivedEvents": 24,
+    "writtenEvents": 24,
+    "recorderInstance": 90772,
+    "detectedParts": 51,
+    "registeredActors": 1,
+    "boundParts": 51,
+    "boundActivities": 3,
+    "bindingFailures": 0,
+    "lastReceivedObjectId": "task/fusion/[Object:[Id:525318], Behaviour:14]",
+    "lastWrittenObjectId": "task/fusion/[Object:[Id:525318], Behaviour:14]",
+    "listenerAvailable": true
+  },
+  "event_counts": {
+    "attachment_snapshot": 14,
+    "activity_snapshot": 3,
+    "grab_confirmed": 2,
+    "release_observed": 2,
+    "attachment_registered": 2,
+    "activity_status_changed": 1
+  },
+  "csv_rows": 24,
+  "unknown_actors": 20,
+  "unknown_utterances": 24,
+  "initial_snapshots": 17,
+  "callback_to_frame_available_ms": {
+    "median": 0.2477000000027374,
+    "maximum": 3.5372000000108983
+  },
+  "before_parts": {
+    "samples": 4,
+    "fps": 50.86431181857721,
+    "median_cpu_ms": 20.10165,
+    "median_gpu_ms": 2.46848,
+    "median_gc_bytes_per_sample": 8972709.0,
+    "gc_bytes_per_observed_frame": 308841.1971153846,
+    "median_observer_ms": 0.3091,
+    "median_previous_write_ms": 0.05405
+  },
+  "after_parts": {
+    "samples": 78,
+    "fps": 4.7261094955423495,
+    "median_cpu_ms": 208.46635,
+    "median_gpu_ms": 2.697984,
+    "median_gc_bytes_per_sample": 13993410.0,
+    "gc_bytes_per_observed_frame": 2850572.8688946017,
+    "median_observer_ms": 0.23320000000000002,
+    "median_previous_write_ms": 0.057550000000000004
+  },
+  "note": "Intervals include boundary frames. Latest CPU/GPU counters are not interval averages. Callback times cannot measure input-to-callback latency or Quest Link delay."
+}

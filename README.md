@@ -6,6 +6,10 @@ VR遠隔協調作業において、作業状態の変化と工程間の依存関
 
 ## 研究の中心
 
+参考文献は[支援学習とScene Tokenの論文一覧](docs/references-support-learning.md)を参照してください。
+
+2026-11-16追記：[支援結果から次回支援を調整する循環](docs/support-learning.md)を追加。Scene Tokenに対応付けた永続履歴、明示的な結果評価、ルールによる履歴適応、固定方式との比較器、版付き方針の更新／ロールバックAPIを用意しました。機械学習モデル・強化学習・実初心者への改善効果は未実装／未検証です。
+
 作業を再開する場合は[引き継ぎ・次の実装手順](docs/handoff.md)から確認してください。
 
 距離・方向だけでは、離れた後続工程の担当者に必要な発話を判断できません。発話対象工程の状態変化を依存グラフ上で追跡し、影響する工程の担当者を選択します。その他の作業者には通常の空間音声を提示します。
@@ -39,3 +43,5 @@ Assets/Scenes/AdaptiveAudioTest.unityは旧音響試作です。距離・遮蔽�
 未実施：3人で実際に組み立てるVRタスクシーン、ネットワーク同期、発話認識、通常時AI、配信4方式の比較、参加者実験、Questでの聴取実験。音声強調の実装や合成データの再生だけでは聞き逃しの減少を実証できません。
 
 旧試作の設計は[architecture](docs/architecture.md)、移植情報は[migration](docs/migration.md)、通信設計の参考は[photon-integration](docs/photon-integration.md)に残しています。
+
+2026-11-16：[初心者VR・熟練者PCの低遅延支援と操作マニュアル](docs/low-latency-assistance.md)。工程・履歴、根拠付き知識、習熟度別判断、字幕・期限付き録音をローカル接続。UnityのScene Token Audio > Create Training Support Previewから確認できます。画像・ASR・TTS・外部AI・Photon・Quest実機は未接続／未検証です。

@@ -1,4 +1,36 @@
-﻿# 2026-11-12 構成変更と一次調査
+﻿# 2026-11-16 保存チェックポイント（次回の入口）
+
+ユーザーの「進捗を保存して」により、低遅延のローカル支援、永続履歴・結果評価・履歴適応・比較器、テスト、マニュアル、参考論文8件をローカルGitへコミット保存する。以前の「commit/pushなし」は当時の記録。今回はcommitを承認済み、GitHubへのpushは行わない。保存コミットはgit log -1 --onelineで確認する。
+
+入口はlow-latency-assistance.md、support-learning.md、references-support-learning.md。直近の検証済み結果はPython39/39、Unity EditMode63/63・PlayMode11/11。保存作業は文書追加のみなのでテストを再実行しない。XMLはLogsに保持しGitへ含めない。コードとテスト・入力仕様から再検証できる。
+
+次は実VR操作と実測Scene Tokenの対応付け、実工程定義、熟練者レビュー済みQ＆A／録音／結果判定の接続。その後、学習履歴を凍結した固定方式との比較を行う。ローカル機能実装、実シーン接続、Quest実機性能、人の学習効果を区別する。実操作側Fusionとscene-token-papersは今回の保存対象外で変更しない。
+
+# 2026-11-16 支援結果の記録・履歴適応（最新）
+
+ユーザー指定により、Scene Tokenによる状況表現→履歴蓄積→支援結果評価→次回支援調整を追加。研究中心はToken構成・妥当性に維持し、学習は応用とする。詳細と利用APIは[ support-learning.md ](support-learning.md)。
+
+SupportAttemptに前後Tokenと外部ID・形式版、工程スナップショット、仮名初心者ID、習熟度、直近操作、支援内容と知識版、成功／失敗／未判定、再試行・質問・実介入、方針版・履歴根拠IDを保存。SupportAttemptJournalは開始チェックポイント＋終了結果をJSONLへ非同期保存し、満杯・重複・破損・書込失敗を明示。Recorderは明示的なBegin/End/Closeで記録し、操作成功やToken IDを捏造しない。プレビュー生成時にRecorderも配置するが、自動収録は開始しない。
+
+履歴適応は同じ初心者・工程・課題／Token形式版・習熟度・実／合成区分の学習データのみ参照。判定済みの失敗継続で自発ヒント、自立成功継続で見守り。明示質問や前提確認等は維持。閾値は開発用ルール。評価時は学習履歴を凍結し、評価結果を調整へ混ぜない。履歴参照は一致した直近件数だけコピーして負荷を抑える。
+
+Tools/evaluate_support_learning.pyは固定／履歴適応の同じ条件別に成功率・自立成功率・支援回数・再試行・時間・未判定を集計。片方なしはN/A、未来／評価試行を学習根拠に使うログは拒否。改善の因果性やランダム割付は未検証として自動採用しない。新しい方針をLoadPolicyで反映するには独立評価のレビュー情報を要求し、RollbackPolicyで元に戻せる。レビュー自体を代行するものではない。
+
+最終検証：Python 39/39、Unity EditMode 63/63・PlayMode 11/11 Passed、両XMLを確認。テストは合成の機能検証で人の学習効果ではない。元データ・正解ラベル・既知の失敗例を保持。実操作側Fusionや研究正本は変更せず、commit/pushなし。
+
+次は実測Token・実VRイベントとの対応付け、熟練者の結果判定、同条件の固定／履歴適応試行を収録する。機械学習・強化学習・AI同士の自動実験、実機性能、学習効果実証は未実施。終了時のEnd/Close待機と再起動後の採用方針設定は呼出元が管理する。アプリ強制終了で未保存の詳細が失われる可能性は残る。
+
+# 2026-11-16 初心者VR・熟練者PCのローカル支援（最新）
+
+構成と接続手順は [low-latency-assistance.md](low-latency-assistance.md)。今回のユーザー指定に沿い、TrainingSession（工程状態のコピー所有、前提検証、revision、直近64履歴、直近256イベント重複排除）、SupportKnowledge（根拠・版・熟練者確認付きJSON）、習熟度別支援、連続つまずきの引継ぎを追加。TrainingSupportControllerで字幕・録音・古いセッション／状態版の認識結果拒否を接続。BoundedHintPlaybackに上限・期限・停止制御、AsyncObservationGateに同時1件・期限・キャンセルと非協力バックエンドの増殖防止を実装。Unityアセットの.metaを保存。
+
+中断前の54/54・8/8成功をXMLで確認後、最終コードでTools/Run-UnityTests.ps1を実行しEditMode 58/58・PlayMode 9/9 Passed。Logs/editmode-results.xml、Logs/playmode-results.xml。独立正解・既知の失敗例は変更しない。閾値は開発ルールで、研究正解や効果の証明ではない。
+
+EditorのScene Token Audio > Create Training Support Previewで現在のシーンにプレビューを追加する。保存済みシーンの追加や自動上書きは行わない。サンプル知識は未レビューとして回答に使わない。視聴の人による確認は未実施。旧8工程・A/B/Cは初期定義のままで、実作業3工程や初心者／熟練者との対応を確定済みと扱わない。
+
+次は実作業工程・イベントをStartSession／ApplyTransitionへ接続し、熟練者レビュー済みQ＆Aと録音を準備する。画像・ASR・TTS・外部AIの実サービス、PC同期、VR字幕、ノードグラフ、永続履歴、Quest実機、学習効果は残作業。非同期アダプタはGateとsession/revision検証へ接続する。実操作側Fusionと研究正本scene-token-papersは今回変更せず、前回の探索最適化を保持。commit/pushなし。
+
+# 2026-11-12 構成変更と一次調査
 
 今回のユーザー指定を優先し、主題を対話中心のScene Tokenの構成・評価、利用場面をQuest 3初心者1人＋PC熟練者1人、基盤を既存ドローン組立シーンとする。習熟度別支援は応用機能。詳細・調査根拠・次の手順は [dialogue-scene-token-plan.md](dialogue-scene-token-plan.md)。調査用ソースでは生成・工程進捗にFusion依存があるため単純削除しない。実行中プロジェクトとの一致、セッション不一致と描画異常の原因は未確認。今回の変更は文書のみ、テスト再実行なし。コード・シーン変更、実機検証、commit/pushは行っていない。既存試作は保持する。
 

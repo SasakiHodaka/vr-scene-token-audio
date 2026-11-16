@@ -110,3 +110,13 @@ Unity 6000.0.58f2、Tools/Run-UnityTests.ps1を通常環境で実行。EditMode 
 ## 2026-10-27 再生評価・ローカルプレビュー
 
 Tools/Run-LocalReplay.ps1 -CreatePreviewをUnity 6000.0.58f2で実行、終了コード0。警告26行・受信者80行と方式別集計、入力コピー、説明ファイルを生成。LocalResearchPreview.unityと.metaを生成。EditMode 40/40、PlayMode 5/5 Passed。警告の既知FP、既存Proposedの既知FN、入力不変性、更新後状態の検証、CSVエスケープと小数点ロケール、不正・重複・時系列入力拒否、プレビューの位置・判定切替を検証。画面表示・実音の人による確認、通信・提示遅延、参加者実験は未実施です。
+
+## 2026-11-16 初心者支援ローカル経路
+
+Unity 6000.0.58f2、Tools/Run-UnityTests.ps1の最終結果はEditMode 58/58・PlayMode 9/9 Passed。両結果XMLを確認。前提工程拒否、再送冪等性、コピー隔離、未確認／競合知識、習熟度別見守り、履歴ベース引継ぎと64件上限、非協力バックエンドの期限と増殖防止、工程変更の音声取消・古い認識結果拒否を検証。人による聴取・理解、実サービス接続、Photon同期、Quest実機遅延、学習効果は未検証。詳細はlow-latency-assistance.md。
+
+## 2026-11-16 支援履歴と適応の検証
+
+最終Python 39/39、Unity EditMode 63/63・PlayMode 11/11 Passed。Tools/Run-UnityTests.ps1でLogs/editmode-results.xml・Logs/playmode-results.xmlを確認。前回63/63・10/10後、方針レビュー／ロールバック、Token形式別履歴、評価前の凍結、元ログ上書き防止を含む最終コードで再検証した。
+
+新規試験は学習用／評価用・実／合成・初心者の分離、支援付き成功と自立成功の区別、明示質問や前提工程の維持、JSONLの再読込とコピー隔離・重複・破損・書込失敗、過去の失敗による次回の支援変更、レビューなし更新拒否とロールバック、未判定・未完了・比較対象欠損の集計、未来の履歴／評価データ混入拒否、不正な数値を扱う。実作業効果・人の上達・ランダム割付・実機遅延の実証ではない。手順と制約はsupport-learning.md。

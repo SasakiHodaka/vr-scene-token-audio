@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene Token collaboration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "metadata", "state", "events", "relations", "references"],
+  "properties": {
+    "schema": {"const": "scene-token-collaboration/1"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "clock_id", "coordinate_frame", "execution_mode", "catalog_version", "catalog_complete", "catalog_basis", "effective_catalog_version", "effective_catalog_complete", "rule_version", "physical_event_times_available", "index", "at_s", "last_sequence", "observation_gap", "evidence"],
+      "properties": {
+        "session_id": {"$ref": "#/$defs/id"},
+        "clock_id": {"$ref": "#/$defs/id"},
+        "coordinate_frame": {"$ref": "#/$defs/id"},
+        "execution_mode": {"$ref": "#/$defs/id"},
+        "catalog_version": {"$ref": "#/$defs/id"},
+        "catalog_complete": {"type": "boolean"},
+        "catalog_basis": {"type": "string"},
+        "effective_catalog_version": {"$ref": "#/$defs/id"},
+        "effective_catalog_complete": {"type": "boolean"},
+        "rule_version": {"$ref": "#/$defs/id"},
+        "physical_event_times_available": {"type": "boolean"},
+        "index": {"type": "integer", "minimum": 0},
+        "at_s": {"$ref": "#/$defs/time"},
+        "last_sequence": {"type": "integer", "minimum": 0},
+        "observation_gap": {"type": "boolean"},
+        "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/observation"}}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "processes"],
+      "properties": {
+        "entities": {"type": "object", "additionalProperties": {"$ref": "#/$defs/cell"}},
+        "processes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/cell"}}
+      }
+    },
+    "events": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "relations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/relation"}},
+    "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "time": {"type": "number", "minimum": 0},
+    "observation": {
+      "type": "object",
+      "required": ["event_id", "kind", "sequence", "observed_at_s", "session_id", "clock_id", "source"],
+      "properties": {
+        "event_id": {"$ref": "#/$defs/id"},
+        "kind": {"$ref": "#/$defs/id"},
+        "sequence": {"type": "integer", "minimum": 1},
+        "observed_at_s": {"$ref": "#/$defs/time"},
+        "session_id": {"$ref": "#/$defs/id"},
+        "clock_id": {"$ref": "#/$defs/id"},
+        "source": {"$ref": "#/$defs/id"}
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "observed_at_s", "evidence_id"],
+      "properties": {
+        "value": {},
+        "observation_status": {"enum": ["not_applicable", "conflict"]},
+        "conflicting_evidence_id": {"$ref": "#/$defs/id"},
+        "observed_at_s": {"$ref": "#/$defs/time"},
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "valid_until_s": {"$ref": "#/$defs/time"}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "source", "target", "observed_at_s", "valid_until_s", "retracted", "evidence_id"],
+      "properties": {
+        "kind": {"$ref": "#/$defs/id"},
+        "source": {"$ref": "#/$defs/id"},
+        "target": {"$ref": "#/$defs/id"},
+        "observed_at_s": {"$ref": "#/$defs/time"},
+        "valid_until_s": {"anyOf": [{"$ref": "#/$defs/time"}, {"type": "null"}]},
+        "retracted": {"type": "boolean"},
+        "evidence_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "version", "sha256", "observed_at_s"],
+      "properties": {
+        "kind": {"enum": ["support_history", "prior_observations", "work_catalog"]},
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "observed_at_s": {"$ref": "#/$defs/time"}
+      }
+    }
+  }
+}

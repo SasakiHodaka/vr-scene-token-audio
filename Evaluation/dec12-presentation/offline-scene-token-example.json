@@ -1,0 +1,100 @@
+{
+  "source_sha256": "fea5cff2ff7f6090dceb5c8d801e0b4589a865e23bafcd382125b0ae34628ba8",
+  "session_id": "98de0270a472432eb8c0dc04f60b7b83",
+  "excerpt": true,
+  "utterance": {
+    "actor_id": "learner",
+    "utterance_id": "speech-8bb6075fe2614953bf93a8345fdbef41",
+    "source": "manual_speech_marker",
+    "closed": true,
+    "clips": [
+      {
+        "file": "e1eccd3196ff47ee95ac9294c2e7304c.wav",
+        "status": "signal",
+        "seconds": 12.0,
+        "rms_dbfs": -45.6,
+        "peak_dbfs": -22.1,
+        "sha256": "1c883ec4efad21bead9694b47c0729fe867576d83afb1c706a331d328db19c64",
+        "strongest_half_second_from_wav_start_s": 2.5,
+        "windows_asr": {
+          "status": "unverified_text",
+          "text": "を通"
+        }
+      }
+    ],
+    "asr": "no_token_transcript",
+    "transcript_source": null,
+    "target_at_session_end": {
+      "status": "unknown",
+      "value": null,
+      "reason": "withdrawn-or-unobserved",
+      "evidence_ids": [],
+      "rule_version": "workflow-relevance/1"
+    },
+    "markers": [
+      {
+        "event_id": "98de0270a472432eb8c0dc04f60b7b83/6858",
+        "action": "start",
+        "observed_at_s": 20.0336595,
+        "source": "manual_speech_marker"
+      },
+      {
+        "event_id": "98de0270a472432eb8c0dc04f60b7b83/13204",
+        "action": "end",
+        "observed_at_s": 33.1634441,
+        "source": "manual_speech_marker"
+      }
+    ],
+    "work_context": {
+      "alignment": "manual_marker_interval",
+      "operation_or_process_events_in_interval": []
+    },
+    "direct_semantics": {
+      "status": "unmeasured",
+      "reason": "no_local_audio_semantic_model",
+      "intent": null,
+      "target": null
+    }
+  },
+  "work_frames": [
+    {
+      "index": 65,
+      "at_s": 65,
+      "events": [
+        {
+          "event_id": "98de0270a472432eb8c0dc04f60b7b83/30019",
+          "observed_at_s": 64.75539669999999,
+          "kind": "operation",
+          "action": "attach",
+          "object_id": "part/fusion/[Object:[Id:525368], Behaviour:1]",
+          "target_id": "attachment-point/fusion/[Object:[Id:525369], Behaviour:5]",
+          "process_id": "",
+          "process_state": "",
+          "source": "assembly_callback"
+        },
+        {
+          "event_id": "98de0270a472432eb8c0dc04f60b7b83/30024",
+          "observed_at_s": 64.756271,
+          "kind": "operation",
+          "action": "attach",
+          "object_id": "part/fusion/[Object:[Id:525369], Behaviour:1]",
+          "target_id": "attachment-point/fusion/[Object:[Id:525368], Behaviour:7]",
+          "process_id": "",
+          "process_state": "",
+          "source": "assembly_callback"
+        },
+        {
+          "event_id": "98de0270a472432eb8c0dc04f60b7b83/30029",
+          "observed_at_s": 64.7964279,
+          "kind": "process",
+          "action": "",
+          "object_id": "",
+          "target_id": "",
+          "process_id": "task/fusion/[Object:[Id:525318], Behaviour:14]",
+          "process_state": "started",
+          "source": "learner_activity_tracker"
+        }
+      ]
+    }
+  ]
+}

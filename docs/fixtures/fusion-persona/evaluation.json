@@ -1,0 +1,7 @@
+{
+  "goal": "見えている部品を使って組立を進め、取付結果を確認する",
+  "selection_rank": 5,
+  "placement_limit": 2,
+  "alignment_error_m": 0.25,
+  "question": "この部品を固定する位置を教えてください。"
+}

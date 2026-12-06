@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="69" result="Passed" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.4150912">
+  <test-suite type="TestSuite" id="1000" name="VR Scene Token Audio" fullname="VR Scene Token Audio" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.415091" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1083" name="SceneTokenAudio.EditModeTests.dll" fullname="C:/Users/acd-pc67/vr-scene-token-audio/Library/ScriptAssemblies/SceneTokenAudio.EditModeTests.dll" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.407703" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7704" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1084" name="SceneTokenAudio" fullname="SceneTokenAudio" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.407243" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1085" name="Tests" fullname="SceneTokenAudio.Tests" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.406925" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CommunicationPipelineTests" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.052136" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="AmbiguousSpeechRequestsClarification" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.AmbiguousSpeechRequestsClarification" methodname="AmbiguousSpeechRequestsClarification" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="578366292" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.017577" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="AssignmentChangesUseLatestCommittedAssignee" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.AssignmentChangesUseLatestCommittedAssignee" methodname="AssignmentChangesUseLatestCommittedAssignee" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1266991259" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.002167" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="ContextUsesObservedHistoryRatherThanLabels" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.ContextUsesObservedHistoryRatherThanLabels" methodname="ContextUsesObservedHistoryRatherThanLabels" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="162355313" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000481" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="CsvComputesIndependentErrorsAndNaRatios" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.CsvComputesIndependentErrorsAndNaRatios" methodname="CsvComputesIndependentErrorsAndNaRatios" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="193717340" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.005819" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="CsvRejectsBadInputBeforeWritingAndEscapesCultureAndIds" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.CsvRejectsBadInputBeforeWritingAndEscapesCultureAndIds" methodname="CsvRejectsBadInputBeforeWritingAndEscapesCultureAndIds" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="449504758" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.004955" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="DependencyToggleChangesOnlySelectionAndNeverMutatesInput" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.DependencyToggleChangesOnlySelectionAndNeverMutatesInput" methodname="DependencyToggleChangesOnlySelectionAndNeverMutatesInput" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1384103209" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001922" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="DevelopmentUnlabelledCasesAreDecidedButNotScored" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.DevelopmentUnlabelledCasesAreDecidedButNotScored" methodname="DevelopmentUnlabelledCasesAreDecidedButNotScored" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1125492214" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001105" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="ExplicitRequestWorksWithoutStateChange" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.ExplicitRequestWorksWithoutStateChange" methodname="ExplicitRequestWorksWithoutStateChange" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="999657189" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000500" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="InformationSuppressesAndMultipleAddressesClarify" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.InformationSuppressesAndMultipleAddressesClarify" methodname="InformationSuppressesAndMultipleAddressesClarify" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1801936057" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000530" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="InterpreterMutationCannotChangeSelectionSnapshot" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.InterpreterMutationCannotChangeSelectionSnapshot" methodname="InterpreterMutationCannotChangeSelectionSnapshot" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="411857570" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000674" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="InvalidChangesAndUnknownParticipantsAreRejected" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.InvalidChangesAndUnknownParticipantsAreRejected" methodname="InvalidChangesAndUnknownParticipantsAreRejected" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1600429760" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000320" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="RegressionUsesLegacyDownstreamSelection" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.RegressionUsesLegacyDownstreamSelection" methodname="RegressionUsesLegacyDownstreamSelection" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="79159220" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000738" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="ResearchExcludesDraftAndUnlabelledEvenIfApprovalFlagIsSet" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.ResearchExcludesDraftAndUnlabelledEvenIfApprovalFlagIsSet" methodname="ResearchExcludesDraftAndUnlabelledEvenIfApprovalFlagIsSet" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="1033632581" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001774" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="UnconnectedFailedAndOfflineAiAreNeverReportedAsActualAi" fullname="SceneTokenAudio.Tests.CommunicationPipelineTests.UnconnectedFailedAndOfflineAiAreNeverReportedAsActualAi" methodname="UnconnectedFailedAndOfflineAiAreNeverReportedAsActualAi" classname="SceneTokenAudio.Tests.CommunicationPipelineTests" runstate="Runnable" seed="133445950" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001676" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1016" name="EmergencyWarningPolicyTests" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.005598" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1019" name="ApproachAtHorizonWarnsButOutsideHorizonDoesNot" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.ApproachAtHorizonWarnsButOutsideHorizonDoesNot" methodname="ApproachAtHorizonWarnsButOutsideHorizonDoesNot" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="1379179747" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001119" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="InactiveRotorDoesNotWarnEvenInside" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.InactiveRotorDoesNotWarnEvenInside" methodname="InactiveRotorDoesNotWarnEvenInside" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="1599292508" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000135" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="InsideAndBoundaryWarnWithoutPredictionOrMotion" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.InsideAndBoundaryWarnWithoutPredictionOrMotion" methodname="InsideAndBoundaryWarnWithoutPredictionOrMotion" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="35923081" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000335" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="InvalidGeometryAndTimeAreRejectedEvenWhenInactive" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.InvalidGeometryAndTimeAreRejectedEvenWhenInactive" methodname="InvalidGeometryAndTimeAreRejectedEvenWhenInactive" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="1658126395" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000677" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="StationaryRecedingAndMissingTrajectoriesDoNotWarn" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.StationaryRecedingAndMissingTrajectoriesDoNotWarn" methodname="StationaryRecedingAndMissingTrajectoriesDoNotWarn" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="1817072189" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000205" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="TangentialContactIsIncluded" fullname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests.TangentialContactIsIncluded" methodname="TangentialContactIsIncluded" classname="SceneTokenAudio.Tests.EmergencyWarningPolicyTests" runstate="Runnable" seed="1586847655" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001915" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1023" name="LocalReplayEvaluationTests" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.014237" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1028" name="CsvEscapesLabelsAndUsesInvariantDecimalSeparator" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests.CsvEscapesLabelsAndUsesInvariantDecimalSeparator" methodname="CsvEscapesLabelsAndUsesInvariantDecimalSeparator" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" seed="1347227845" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.005731" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="DuplicateOrUnorderedWarningSamplesFailBeforeOutput" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests.DuplicateOrUnorderedWarningSamplesFailBeforeOutput" methodname="DuplicateOrUnorderedWarningSamplesFailBeforeOutput" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" seed="864668430" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000933" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="InvalidLabelsAndSnapshotsFailBeforeWritingRows" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests.InvalidLabelsAndSnapshotsFailBeforeWritingRows" methodname="InvalidLabelsAndSnapshotsFailBeforeWritingRows" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" seed="997056202" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.002390" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="RecipientReplayRetainsKnownMissesAndDoesNotMutateInput" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests.RecipientReplayRetainsKnownMissesAndDoesNotMutateInput" methodname="RecipientReplayRetainsKnownMissesAndDoesNotMutateInput" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" seed="809246825" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.003582" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="WarningReplayIncludesIndependentFalsePositiveAndNegativeLead" fullname="SceneTokenAudio.Tests.LocalReplayEvaluationTests.WarningReplayIncludesIndependentFalsePositiveAndNegativeLead" methodname="WarningReplayIncludesIndependentFalsePositiveAndNegativeLead" classname="SceneTokenAudio.Tests.LocalReplayEvaluationTests" runstate="Runnable" seed="1676171939" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000671" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1029" name="PolicyTests" fullname="SceneTokenAudio.Tests.PolicyTests" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.005629" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1034" name="AlwaysClearIgnoresTaskAndPriority" fullname="SceneTokenAudio.Tests.PolicyTests.AlwaysClearIgnoresTaskAndPriority" methodname="AlwaysClearIgnoresTaskAndPriority" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="663782717" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1033" name="BaselineReflectsObstruction" fullname="SceneTokenAudio.Tests.PolicyTests.BaselineReflectsObstruction" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000921" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1030" name="BaselineReflectsObstruction(0.0f,1.0f,22000.0f)" fullname="SceneTokenAudio.Tests.PolicyTests.BaselineReflectsObstruction(0.0f,1.0f,22000.0f)" methodname="BaselineReflectsObstruction" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1124965154" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000285" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="BaselineReflectsObstruction(0.5f,0.6f,12000.0f)" fullname="SceneTokenAudio.Tests.PolicyTests.BaselineReflectsObstruction(0.5f,0.6f,12000.0f)" methodname="BaselineReflectsObstruction" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="72717044" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="BaselineReflectsObstruction(1.0f,0.2f,2000.0f)" fullname="SceneTokenAudio.Tests.PolicyTests.BaselineReflectsObstruction(1.0f,0.2f,2000.0f)" methodname="BaselineReflectsObstruction" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="2109616670" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000041" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1043" name="DistanceIsOwnedByRendererNotMultipliedAgain" fullname="SceneTokenAudio.Tests.PolicyTests.DistanceIsOwnedByRendererNotMultipliedAgain" methodname="DistanceIsOwnedByRendererNotMultipliedAgain" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1272174074" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000571" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="EmergencyPrioritizesClarity" fullname="SceneTokenAudio.Tests.PolicyTests.EmergencyPrioritizesClarity" methodname="EmergencyPrioritizesClarity" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="465503958" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="ImportantInstructionGetsReliefAndDeadlineRaisesIt" fullname="SceneTokenAudio.Tests.PolicyTests.ImportantInstructionGetsReliefAndDeadlineRaisesIt" methodname="ImportantInstructionGetsReliefAndDeadlineRaisesIt" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1529683029" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000385" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="OrdinarySpeechMatchesBaseline" fullname="SceneTokenAudio.Tests.PolicyTests.OrdinarySpeechMatchesBaseline" methodname="OrdinarySpeechMatchesBaseline" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1091740231" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="UnknownOcclusionUsesDocumentedFallback" fullname="SceneTokenAudio.Tests.PolicyTests.UnknownOcclusionUsesDocumentedFallback" methodname="UnknownOcclusionUsesDocumentedFallback" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1511335919" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000122" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1042" name="UnobstructedSignalAndDirectionArePreserved" fullname="SceneTokenAudio.Tests.PolicyTests.UnobstructedSignalAndDirectionArePreserved" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000849" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1039" name="UnobstructedSignalAndDirectionArePreserved(Baseline)" fullname="SceneTokenAudio.Tests.PolicyTests.UnobstructedSignalAndDirectionArePreserved(Baseline)" methodname="UnobstructedSignalAndDirectionArePreserved" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1191775154" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000255" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="UnobstructedSignalAndDirectionArePreserved(AlwaysClear)" fullname="SceneTokenAudio.Tests.PolicyTests.UnobstructedSignalAndDirectionArePreserved(AlwaysClear)" methodname="UnobstructedSignalAndDirectionArePreserved" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="578319576" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000057" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="UnobstructedSignalAndDirectionArePreserved(Adaptive)" fullname="SceneTokenAudio.Tests.PolicyTests.UnobstructedSignalAndDirectionArePreserved(Adaptive)" methodname="UnobstructedSignalAndDirectionArePreserved" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1425080844" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000051" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1037" name="VerificationRaisesInstructionPriority" fullname="SceneTokenAudio.Tests.PolicyTests.VerificationRaisesInstructionPriority" methodname="VerificationRaisesInstructionPriority" classname="SceneTokenAudio.Tests.PolicyTests" runstate="Runnable" seed="1396348431" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1045" name="RecipientSelectorTests" fullname="SceneTokenAudio.Tests.RecipientSelectorTests" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.003523" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1048" name="AssignmentChangesAreReflectedAndSpeakerIsExcluded" fullname="SceneTokenAudio.Tests.RecipientSelectorTests.AssignmentChangesAreReflectedAndSpeakerIsExcluded" methodname="AssignmentChangesAreReflectedAndSpeakerIsExcluded" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" seed="110247151" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.001084" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="FiveMethodsHaveExplicitControls" fullname="SceneTokenAudio.Tests.RecipientSelectorTests.FiveMethodsHaveExplicitControls" methodname="FiveMethodsHaveExplicitControls" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" seed="1890356500" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000356" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="InvalidGraphAndLabelsAreRejected" fullname="SceneTokenAudio.Tests.RecipientSelectorTests.InvalidGraphAndLabelsAreRejected" methodname="InvalidGraphAndLabelsAreRejected" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" seed="1886047844" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000571" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="MetricsUseIndependentRequiredRecipientsAndDeduplicate" fullname="SceneTokenAudio.Tests.RecipientSelectorTests.MetricsUseIndependentRequiredRecipientsAndDeduplicate" methodname="MetricsUseIndependentRequiredRecipientsAndDeduplicate" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" seed="1761917872" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000345" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="NoChangeIsNotEmphasizedAndCompletedWorkIsPruned" fullname="SceneTokenAudio.Tests.RecipientSelectorTests.NoChangeIsNotEmphasizedAndCompletedWorkIsPruned" methodname="NoChangeIsNotEmphasizedAndCompletedWorkIsPruned" classname="SceneTokenAudio.Tests.RecipientSelectorTests" runstate="Runnable" seed="980126346" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000299" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1051" name="SemanticSpatialPolicyTests" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.002422" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1058" name="AblationsSeparateGeometryFromSemanticSelection" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.AblationsSeparateGeometryFromSemanticSelection" methodname="AblationsSeparateGeometryFromSemanticSelection" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="1839867396" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000556" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1056" name="FutureAndExpiredMetadataDoNotChangeAudio" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.FutureAndExpiredMetadataDoNotChangeAudio" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000787" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1053" name="FutureAndExpiredMetadataDoNotChangeAudio(9)" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.FutureAndExpiredMetadataDoNotChangeAudio(9)" methodname="FutureAndExpiredMetadataDoNotChangeAudio" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="801853533" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000230" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="FutureAndExpiredMetadataDoNotChangeAudio(12)" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.FutureAndExpiredMetadataDoNotChangeAudio(12)" methodname="FutureAndExpiredMetadataDoNotChangeAudio" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="1241153090" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="FutureAndExpiredMetadataDoNotChangeAudio(13)" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.FutureAndExpiredMetadataDoNotChangeAudio(13)" methodname="FutureAndExpiredMetadataDoNotChangeAudio" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="1062496874" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000043" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1057" name="MissingEvidenceAndUnknownContextFallBack" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.MissingEvidenceAndUnknownContextFallBack" methodname="MissingEvidenceAndUnknownContextFallBack" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="619591099" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000140" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="SameGeometryOnlyRelevantListenerReceivesClarity" fullname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests.SameGeometryOnlyRelevantListenerReceivesClarity" methodname="SameGeometryOnlyRelevantListenerReceivesClarity" classname="SceneTokenAudio.Tests.SemanticSpatialPolicyTests" runstate="Runnable" seed="348876861" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1059" name="SupportLearningTests" fullname="SceneTokenAudio.Tests.SupportLearningTests" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.227802" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1064" name="JournalReportsWriteFailureInsteadOfClaimingSuccess" fullname="SceneTokenAudio.Tests.SupportLearningTests.JournalReportsWriteFailureInsteadOfClaimingSuccess" methodname="JournalReportsWriteFailureInsteadOfClaimingSuccess" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" seed="696053361" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:02Z" duration="0.067582" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="JournalRoundTripsSnapshotsRejectsDuplicatesAndShowsCorruption" fullname="SceneTokenAudio.Tests.SupportLearningTests.JournalRoundTripsSnapshotsRejectsDuplicatesAndShowsCorruption" methodname="JournalRoundTripsSnapshotsRejectsDuplicatesAndShowsCorruption" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" seed="1669209140" result="Passed" start-time="2026-11-17 06:15:02Z" end-time="2026-11-17 06:15:03Z" duration="0.154586" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="OnlyMatchingTrainingHistoryInfluencesAdaptation" fullname="SceneTokenAudio.Tests.SupportLearningTests.OnlyMatchingTrainingHistoryInfluencesAdaptation" methodname="OnlyMatchingTrainingHistoryInfluencesAdaptation" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" seed="1724547770" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.001191" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="ReducedProactiveSupportPreservesExplicitQuestionsAndPrerequisiteChecks" fullname="SceneTokenAudio.Tests.SupportLearningTests.ReducedProactiveSupportPreservesExplicitQuestionsAndPrerequisiteChecks" methodname="ReducedProactiveSupportPreservesExplicitQuestionsAndPrerequisiteChecks" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" seed="1218482271" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.001413" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="SuccessWithHelpDoesNotCountAsIndependentLearning" fullname="SceneTokenAudio.Tests.SupportLearningTests.SuccessWithHelpDoesNotCountAsIndependentLearning" methodname="SuccessWithHelpDoesNotCountAsIndependentLearning" classname="SceneTokenAudio.Tests.SupportLearningTests" runstate="Runnable" seed="1842177948" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000316" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1065" name="TokenAndSensingTests" fullname="SceneTokenAudio.Tests.TokenAndSensingTests" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.016935" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1069" name="CoincidentSourceHasZeroDirection" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.CoincidentSourceHasZeroDirection" methodname="CoincidentSourceHasZeroDirection" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="2102859266" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.007526" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="CsvUsesInvariantNumbersAndEscapesIdentifiers" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.CsvUsesInvariantNumbersAndEscapesIdentifiers" methodname="CsvUsesInvariantNumbersAndEscapesIdentifiers" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1174249216" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.002415" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="DirectionIsListenerRelativeAndIndependentOfScale" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.DirectionIsListenerRelativeAndIndependentOfScale" methodname="DirectionIsListenerRelativeAndIndependentOfScale" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1266736109" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000840" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1075" name="InvalidJsonIsRejected" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.InvalidJsonIsRejected" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.001639" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1072" name="InvalidJsonIsRejected(&quot;{}&quot;)" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.InvalidJsonIsRejected(&quot;{}&quot;)" methodname="InvalidJsonIsRejected" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1986171962" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="InvalidJsonIsRejected(&quot;&quot;)" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.InvalidJsonIsRejected(&quot;&quot;)" methodname="InvalidJsonIsRejected" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1759903805" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000220" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="InvalidJsonIsRejected(&quot;null&quot;)" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.InvalidJsonIsRejected(&quot;null&quot;)" methodname="InvalidJsonIsRejected" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1251808450" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000209" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1067" name="ListenerInsideWallIsOccluded" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.ListenerInsideWallIsOccluded" methodname="ListenerInsideWallIsOccluded" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="311761906" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000613" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="MovingWallChangesOcclusion" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.MovingWallChangesOcclusion" methodname="MovingWallChangesOcclusion" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="78801832" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000404" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="NonFiniteObservationIsRejected" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.NonFiniteObservationIsRejected" methodname="NonFiniteObservationIsRejected" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="791076128" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000476" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="SerializationRoundTripsAndTransportDeliversOnce" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.SerializationRoundTripsAndTransportDeliversOnce" methodname="SerializationRoundTripsAndTransportDeliversOnce" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="1159479625" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000795" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="VeryCloseSourceUsesZeroDirectionConvention" fullname="SceneTokenAudio.Tests.TokenAndSensingTests.VeryCloseSourceUsesZeroDirectionConvention" methodname="VeryCloseSourceUsesZeroDirectionConvention" classname="SceneTokenAudio.Tests.TokenAndSensingTests" runstate="Runnable" seed="869568180" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000424" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1078" name="TrainingSupportTests" fullname="SceneTokenAudio.Tests.TrainingSupportTests" classname="SceneTokenAudio.Tests.TrainingSupportTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.075223" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1082" name="AmbiguousKnowledgeClarifiesAndHistoryStaysBounded" fullname="SceneTokenAudio.Tests.TrainingSupportTests.AmbiguousKnowledgeClarifiesAndHistoryStaysBounded" methodname="AmbiguousKnowledgeClarifiesAndHistoryStaysBounded" classname="SceneTokenAudio.Tests.TrainingSupportTests" runstate="Runnable" seed="1151519513" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000836" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="LevelsQuestionsEvidenceAndHistoryControlSupport" fullname="SceneTokenAudio.Tests.TrainingSupportTests.LevelsQuestionsEvidenceAndHistoryControlSupport" methodname="LevelsQuestionsEvidenceAndHistoryControlSupport" classname="SceneTokenAudio.Tests.TrainingSupportTests" runstate="Runnable" seed="863659487" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000489" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="TimeoutDoesNotAllowUncooperativeBackendToMultiply" fullname="SceneTokenAudio.Tests.TrainingSupportTests.TimeoutDoesNotAllowUncooperativeBackendToMultiply" methodname="TimeoutDoesNotAllowUncooperativeBackendToMultiply" classname="SceneTokenAudio.Tests.TrainingSupportTests" runstate="Runnable" seed="533910981" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.072037" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="TransitionsAreIdempotentValidatePrerequisitesAndIsolateSnapshots" fullname="SceneTokenAudio.Tests.TrainingSupportTests.TransitionsAreIdempotentValidatePrerequisitesAndIsolateSnapshots" methodname="TransitionsAreIdempotentValidatePrerequisitesAndIsolateSnapshots" classname="SceneTokenAudio.Tests.TrainingSupportTests" runstate="Runnable" seed="1385937140" result="Passed" start-time="2026-11-17 06:15:03Z" end-time="2026-11-17 06:15:03Z" duration="0.000596" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\Users\acd-pc67\vr-scene-token-audio\Logs\editmode-results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

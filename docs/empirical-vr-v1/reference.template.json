@@ -1,0 +1,300 @@
+{
+  "schema": "empirical-vr-reference/1",
+  "review_status": "draft",
+  "reference_level": "",
+  "annotator": "",
+  "annotator_role": "",
+  "blinded_to_token_outputs": false,
+  "questions": [
+    {
+      "id": "phase-state",
+      "family": "state",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "state",
+        "domain": "process",
+        "entity": "<phase-id>",
+        "field": "state"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Use the actual SDK phase identity and review state; speech alone does not establish completion."
+    },
+    {
+      "id": "object-position",
+      "family": "state",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "state",
+        "domain": "object",
+        "entity": "<object-id>",
+        "field": "position"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Numeric Unity world values need an independent aligned SDK snapshot or source-consistency reference; choose a justified tolerance."
+    },
+    {
+      "id": "recorded-grab-count",
+      "family": "event",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "count",
+        "action": "grab",
+        "object": "<object-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Count recorded confirmed grabs separately from unobserved real-world attempts and initial snapshots."
+    },
+    {
+      "id": "recorded-attach-count",
+      "family": "event",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "count",
+        "action": "attach",
+        "object": "<object-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "A registration notification is not by itself independent proof of a correct physical assembly."
+    },
+    {
+      "id": "recorded-operation-order",
+      "family": "history",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "history",
+        "object": "<object-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Observation sequence is not necessarily physical occurrence order."
+    },
+    {
+      "id": "attachment-target",
+      "family": "state",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "state",
+        "domain": "operation",
+        "entity": "<object-id>",
+        "field": "target_id"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "If target is in raw observations, keep the receiver reference known even if the current query cannot restore it; do not hide a decoder limitation."
+    },
+    {
+      "id": "release-actor",
+      "family": "state",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "state",
+        "domain": "operation",
+        "entity": "<object-id>",
+        "field": "actor_id"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "The previous confirmed grabber is not a directly observed release actor. World actor and observable actor may differ."
+    },
+    {
+      "id": "failed-attempt-count",
+      "family": "state",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "state",
+        "domain": "operation",
+        "entity": "<object-id>",
+        "field": "failed_attempt_count"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "No callback is not proof of zero failures; independent notes/video may establish a world count while the receiver must abstain."
+    },
+    {
+      "id": "speech-target",
+      "family": "relation",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "target",
+        "speech": "<utterance-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Review explicit target declarations independently of operation timing."
+    },
+    {
+      "id": "assignment-after-change",
+      "family": "relation",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "assigned",
+        "worker": "<worker-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Choose the evaluation boundary after the actual declaration change."
+    },
+    {
+      "id": "assignment-after-withdrawal",
+      "family": "relation",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "assigned",
+        "worker": "<worker-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "Verify the actual withdrawal; do not copy planned changes as observed facts."
+    },
+    {
+      "id": "workflow-relevance",
+      "family": "relation",
+      "review_status": "pending",
+      "at_s": null,
+      "query": {
+        "kind": "relevant",
+        "speech": "<utterance-id>",
+        "worker": "<worker-id>"
+      },
+      "expected_world": {
+        "status": null,
+        "value": null
+      },
+      "expected_receiver": {
+        "status": null,
+        "value": null
+      },
+      "observability": "pending",
+      "observability_basis": "",
+      "numeric_abs_tolerance": 0,
+      "evidence_refs": [],
+      "notes": "This is the declared workflow rule applied to independently reviewed relations, not proof of human usefulness."
+    }
+  ],
+  "exclusions": []
+}

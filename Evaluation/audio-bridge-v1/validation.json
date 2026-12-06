@@ -1,0 +1,27 @@
+{
+    "provenance":  "synthetic",
+    "python_tests_passed":  92,
+    "editmode_passed":  69,
+    "playmode_passed":  15,
+    "python":  {
+                   "decode_ms":  1.4044,
+                   "decode_restore_median_ms":  1.48325,
+                   "frame_count":  8,
+                   "generation_ms":  1.3507,
+                   "note":  "Local whole-session Python replay; no network or perceptual measurement",
+                   "provenance":  "synthetic",
+                   "repeats":  30,
+                   "restore_all_ms":  0.1815,
+                   "source_sha256":  "e2e5659abdaad820210f47df9996ec43907cc1ce62a685400641ef204ab195f2",
+                   "token_bytes":  15102,
+                   "view_bytes":  3783
+               },
+    "unity_single_run":  {
+                             "source_sha256":  "e2e5659abdaad820210f47df9996ec43907cc1ce62a685400641ef204ab195f2",
+                             "load_ms":  2.2427,
+                             "last_apply_ms":  0.0001
+                         },
+    "preview_scene":  "Assets/Scenes/TokenConnectedAudioPreview.unity",
+    "human_listening_test":  false,
+    "network_test":  false
+}

@@ -1,0 +1,227 @@
+{
+  "basis": "New author-designed synthetic cases. No case used to change the frozen table. Not independently labelled.",
+  "defaults": {
+    "role": "novice",
+    "phase": "during",
+    "version": 2,
+    "root_required": false,
+    "joining": false,
+    "deadline": 3,
+    "reference_budget": 1
+  },
+  "cases": [
+    {
+      "id": "fan-balance-precision",
+      "request": {
+        "work": "precision_inspection",
+        "purpose": "locate"
+      },
+      "facts": {
+        "relative_x": 0.6,
+        "spoken_target": "hub",
+        "target_relation": "hub",
+        "operation": "attach"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "right",
+        "B": "right",
+        "C": "within_tolerance"
+      }
+    },
+    {
+      "id": "valve-centering",
+      "request": {
+        "work": "valve_alignment",
+        "purpose": "locate"
+      },
+      "facts": {
+        "relative_x": -0.4,
+        "spoken_target": "stem",
+        "target_relation": "stem",
+        "operation": "release"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "left",
+        "B": "left",
+        "C": "within_tolerance"
+      }
+    },
+    {
+      "id": "foreign-tool-reference",
+      "request": {
+        "work": "pump_service",
+        "purpose": "locate"
+      },
+      "facts": {
+        "relative_x": 2.3,
+        "spoken_target": "shim",
+        "target_relation": "seal"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "right",
+        "B": "clarify_target",
+        "C": "clarify_target"
+      }
+    },
+    {
+      "id": "restore-filter-seal",
+      "request": {
+        "work": "filter_replacement",
+        "purpose": "recover"
+      },
+      "facts": {
+        "operation": "release",
+        "process_state": "started",
+        "assignee": "operator"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "align",
+        "B": "align",
+        "C": "align"
+      }
+    },
+    {
+      "id": "tight-turnaround",
+      "request": {
+        "work": "actuator_service",
+        "purpose": "recover",
+        "deadline": 0
+      },
+      "facts": {
+        "operation": "attach",
+        "process_state": "completed"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "inspect",
+        "B": "verify",
+        "C": "verify"
+      }
+    },
+    {
+      "id": "reference-not-found",
+      "request": {
+        "work": "bearing_service",
+        "purpose": "recover"
+      },
+      "facts": {
+        "operation": "attach",
+        "process_state": "started"
+      },
+      "fetch": {
+        "available": false,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "inspect",
+        "B": "inspect",
+        "C": "inspect"
+      }
+    },
+    {
+      "id": "inspection-handoff",
+      "request": {
+        "work": "sensor_calibration",
+        "purpose": "handoff",
+        "joining": true
+      },
+      "facts": {
+        "assignee": "calibrator",
+        "process_state": "not_started",
+        "operation": "release"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "calibrator",
+        "B": "wait",
+        "C": "wait"
+      }
+    },
+    {
+      "id": "audit-after-handoff",
+      "request": {
+        "work": "safety_interlock",
+        "purpose": "handoff",
+        "audit_later": true
+      },
+      "facts": {
+        "assignee": "inspector",
+        "process_state": "started"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "inspector",
+        "B": "inspector",
+        "C": "inspector"
+      }
+    },
+    {
+      "id": "autonomous-assisted",
+      "request": {
+        "work": "cable_diagnostics",
+        "purpose": "support"
+      },
+      "facts": {
+        "process_state": "started",
+        "recent_independent": true,
+        "operation": "release"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "watch",
+        "B": "watch",
+        "C": "watch"
+      }
+    },
+    {
+      "id": "start-first-time",
+      "request": {
+        "work": "instrument_zeroing",
+        "purpose": "support",
+        "phase": "start",
+        "root_required": true
+      },
+      "facts": {
+        "process_state": "not_started",
+        "recent_independent": false
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "demonstrate",
+        "B": "demonstrate",
+        "C": "demonstrate"
+      }
+    }
+  ]
+}

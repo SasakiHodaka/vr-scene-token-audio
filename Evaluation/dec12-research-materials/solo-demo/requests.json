@@ -1,0 +1,1 @@
+{"cases":[{"at":1,"id":"before-confirmation","request":{"question":"speech-target","utterance":"question"}},{"at":2,"id":"after-confirmation","request":{"question":"speech-target","utterance":"question"}}],"session_id":"unit-fixture"}

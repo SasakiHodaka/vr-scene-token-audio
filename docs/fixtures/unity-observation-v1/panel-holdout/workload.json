@@ -1,0 +1,152 @@
+{
+  "provenance": "Author-written synthetic electrical-panel sequence and independent expected answers, not measured in Unity.",
+  "requests": [
+    {
+      "id": "position",
+      "at_s": 1,
+      "recipient": "operator",
+      "query": {
+        "kind": "state",
+        "domain": "object",
+        "entity": "rail",
+        "field": "position"
+      }
+    },
+    {
+      "id": "orientation",
+      "at_s": 1,
+      "recipient": "operator",
+      "query": {
+        "kind": "state",
+        "domain": "object",
+        "entity": "rail",
+        "field": "rotation"
+      }
+    },
+    {
+      "id": "parallel-grabs",
+      "at_s": 1,
+      "recipient": "operator",
+      "query": {
+        "kind": "count",
+        "action": "grab"
+      }
+    },
+    {
+      "id": "ambiguous-directive",
+      "at_s": 1,
+      "recipient": "operator",
+      "query": {
+        "kind": "speech_part",
+        "speech": "q1"
+      }
+    },
+    {
+      "id": "dependent-step",
+      "at_s": 1,
+      "recipient": "reviewer",
+      "query": {
+        "kind": "relevant",
+        "speech": "q2",
+        "worker": "reviewer"
+      }
+    },
+    {
+      "id": "previous-rail-port",
+      "at_s": 2,
+      "recipient": "reviewer",
+      "query": {
+        "kind": "state",
+        "domain": "attachment",
+        "entity": "rail",
+        "field": "target_id"
+      }
+    },
+    {
+      "id": "new-rail-port",
+      "at_s": 3,
+      "recipient": "reviewer",
+      "query": {
+        "kind": "state",
+        "domain": "attachment",
+        "entity": "rail",
+        "field": "target_id"
+      }
+    },
+    {
+      "id": "reattachment",
+      "at_s": 3,
+      "recipient": "operator",
+      "query": {
+        "kind": "reattachments",
+        "object": "rail"
+      }
+    },
+    {
+      "id": "gap-rail-port",
+      "at_s": 4,
+      "recipient": "reviewer",
+      "query": {
+        "kind": "state",
+        "domain": "attachment",
+        "entity": "rail",
+        "field": "target_id"
+      }
+    }
+  ],
+  "expected": {
+    "position": {
+      "status": "known",
+      "value": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      }
+    },
+    "orientation": {
+      "status": "known",
+      "value": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      }
+    },
+    "parallel-grabs": {
+      "status": "known",
+      "value": 2
+    },
+    "ambiguous-directive": {
+      "status": "ambiguous",
+      "value": null
+    },
+    "dependent-step": {
+      "status": "known",
+      "value": true
+    },
+    "previous-rail-port": {
+      "status": "known",
+      "value": "panel-upper"
+    },
+    "new-rail-port": {
+      "status": "known",
+      "value": "panel-lower"
+    },
+    "reattachment": {
+      "status": "known",
+      "value": [
+        {
+          "object_id": "rail",
+          "detach_id": "panel/19",
+          "attach_id": "panel/20",
+          "previous_target_id": "panel-upper",
+          "target_id": "panel-lower"
+        }
+      ]
+    },
+    "gap-rail-port": {
+      "status": "unavailable",
+      "value": null
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "session_id": "unknown-dependencies",
+  "scope": {
+    "speech": [
+      "S01"
+    ],
+    "workers": [
+      "B"
+    ],
+    "processes": [
+      "P01",
+      "P02",
+      "P03"
+    ]
+  },
+  "catalog_complete": false,
+  "catalog_version": "workflow/1",
+  "frames": [
+    {
+      "at_s": 0,
+      "updates": [
+        {
+          "event_id": "target-0",
+          "action": "add",
+          "basis": "Author-declared synthetic observation",
+          "relation_id": "target",
+          "kind": "refers_to",
+          "source": "S01",
+          "target": "P01"
+        },
+        {
+          "event_id": "assignment-0",
+          "action": "add",
+          "basis": "Author-declared synthetic observation",
+          "relation_id": "assignment",
+          "kind": "assigned_to",
+          "source": "B",
+          "target": "P02"
+        },
+        {
+          "event_id": "state-0",
+          "action": "state",
+          "basis": "Author-declared synthetic observation",
+          "process": "P02",
+          "value": "started"
+        },
+        {
+          "event_id": "state-3",
+          "action": "state",
+          "basis": "Author-declared synthetic observation",
+          "process": "P03",
+          "value": "started"
+        }
+      ]
+    },
+    {
+      "at_s": 1,
+      "updates": []
+    },
+    {
+      "at_s": 2,
+      "updates": []
+    },
+    {
+      "at_s": 3,
+      "updates": []
+    },
+    {
+      "at_s": 4,
+      "updates": []
+    }
+  ]
+}

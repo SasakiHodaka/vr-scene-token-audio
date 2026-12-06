@@ -1,0 +1,18 @@
+{
+  "defaults":{"work":"panel_replacement","role":"novice","phase":"during","version":2,"root_required":false,"joining":false,"deadline":3,"reference_budget":1},
+  "cases":[
+    {"id":"position-right","request":{"purpose":"locate"},"facts":{"relative_x":2,"spoken_target":"cover","target_relation":"cover","operation":"attach","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"right","B":"right"},"ablate":["relative_x","spoken_target","target_relation","operation","process_state"],"ablation_expected":{"A":{"relative_x":"hold"},"B":{"relative_x":"hold","spoken_target":"hold","target_relation":"hold"}}},
+    {"id":"position-left","request":{"purpose":"locate"},"facts":{"relative_x":-2,"spoken_target":"cover","target_relation":"cover","operation":"attach","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"left","B":"left"}},
+    {"id":"spoken-name-changes","request":{"purpose":"locate"},"facts":{"relative_x":2,"spoken_target":"latch","target_relation":"cover","operation":"attach","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"right","B":"clarify_target"}},
+    {"id":"target-link-changes","request":{"purpose":"locate"},"facts":{"relative_x":2,"spoken_target":"cover","target_relation":"latch","operation":"attach","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"right","B":"clarify_target"}},
+    {"id":"attach-action","request":{"purpose":"recover","work":"label_inspection"},"facts":{"relative_x":2,"operation":"attach","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"inspect","B":"inspect"},"ablate":["operation","process_state"],"ablation_expected":{"A":{"operation":"hold"},"B":{"operation":"hold","process_state":"hold"}}},
+    {"id":"release-action","request":{"purpose":"recover","work":"label_inspection"},"facts":{"relative_x":2,"operation":"release","process_state":"started"},"fetch":{"available":true,"ticks":1},"expected":{"A":"align","B":"align"}},
+    {"id":"phase-completes","request":{"purpose":"recover","work":"label_inspection"},"facts":{"relative_x":2,"operation":"attach","process_state":"completed"},"fetch":{"available":true,"ticks":1},"expected":{"A":"inspect","B":"verify"}},
+    {"id":"audit-on-join","request":{"purpose":"handoff","root_required":true,"joining":true,"deadline":0},"facts":{"assignee":"reviewer-2","process_state":"started","operation":"attach"},"fetch":{"available":false,"ticks":2},"expected":{"A":"reviewer-2","B":"reviewer-2"}},
+    {"id":"late-return","request":{"purpose":"recover","deadline":1},"facts":{"operation":"release","process_state":"started"},"fetch":{"available":true,"ticks":2},"expected":{"A":"align","B":"align"},"reference_fault":true},
+    {"id":"obsolete-return","request":{"purpose":"recover"},"facts":{"operation":"attach","process_state":"completed"},"fetch":{"available":true,"ticks":1,"old":true},"expected":{"A":"inspect","B":"verify"},"reference_fault":true},
+    {"id":"support-start","request":{"purpose":"support","phase":"start","work":"training_panel"},"facts":{"process_state":"started","recent_independent":false},"fetch":{"available":true,"ticks":1},"expected":{"A":"demonstrate","B":"demonstrate"}},
+    {"id":"support-practice","request":{"purpose":"support","work":"training_panel"},"facts":{"process_state":"started","recent_independent":false},"fetch":{"available":true,"ticks":1},"expected":{"A":"hint","B":"hint"}},
+    {"id":"support-skilled","request":{"purpose":"support","role":"experienced","work":"training_panel"},"facts":{"process_state":"started","recent_independent":false},"fetch":{"available":true,"ticks":1},"expected":{"A":"watch","B":"watch"}}
+  ]
+}

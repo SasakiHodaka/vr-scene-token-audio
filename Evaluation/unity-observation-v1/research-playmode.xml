@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:18Z" duration="5.5088277">
+  <test-suite type="TestSuite" id="1036" name="VR Scene Token Audio" fullname="VR Scene Token Audio" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:18Z" duration="5.508828" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1031" name="SceneTokenAudio.PlayModeTests.dll" fullname="C:/Users/acd-pc67/vr-scene-token-audio/Library/ScriptAssemblies/SceneTokenAudio.PlayModeTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:18Z" duration="5.501428" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9636" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1032" name="SceneTokenAudio" fullname="SceneTokenAudio" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:18Z" duration="5.500886" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1033" name="Tests" fullname="SceneTokenAudio.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:18Z" duration="5.500491" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="AudioPipelineTests" fullname="SceneTokenAudio.Tests.AudioPipelineTests" classname="SceneTokenAudio.Tests.AudioPipelineTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:13Z" duration="0.609320" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="AdaptiveSceneRespondsToWallAndPolicySwitches" fullname="SceneTokenAudio.Tests.AudioPipelineTests.AdaptiveSceneRespondsToWallAndPolicySwitches" methodname="AdaptiveSceneRespondsToWallAndPolicySwitches" classname="SceneTokenAudio.Tests.AudioPipelineTests" runstate="Runnable" seed="1935012801" result="Passed" start-time="2026-11-17 06:15:12Z" end-time="2026-11-17 06:15:13Z" duration="0.188510" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="PipelineLogsAndStopRestoresAudio" fullname="SceneTokenAudio.Tests.AudioPipelineTests.PipelineLogsAndStopRestoresAudio" methodname="PipelineLogsAndStopRestoresAudio" classname="SceneTokenAudio.Tests.AudioPipelineTests" runstate="Runnable" seed="488827211" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.258286" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1003" name="RendererSmoothsAndRestoresExistingSettings" fullname="SceneTokenAudio.Tests.AudioPipelineTests.RendererSmoothsAndRestoresExistingSettings" methodname="RendererSmoothsAndRestoresExistingSettings" classname="SceneTokenAudio.Tests.AudioPipelineTests" runstate="Runnable" seed="676824201" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.152662" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Only custom filters can be played. Please add a custom filter or an audioclip to the audiosource (Audio).
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="BoundedHintPlaybackTests" fullname="SceneTokenAudio.Tests.BoundedHintPlaybackTests" classname="SceneTokenAudio.Tests.BoundedHintPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.007462" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="ExpiredQueuedHintNeverStarts" fullname="SceneTokenAudio.Tests.BoundedHintPlaybackTests.ExpiredQueuedHintNeverStarts" methodname="ExpiredQueuedHintNeverStarts" classname="SceneTokenAudio.Tests.BoundedHintPlaybackTests" runstate="Runnable" seed="1195745800" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.003708" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1006" name="QueueRejectsOverflowDuplicatesAndStaleStateAndCancelsOnDisable" fullname="SceneTokenAudio.Tests.BoundedHintPlaybackTests.QueueRejectsOverflowDuplicatesAndStaleStateAndCancelsOnDisable" methodname="QueueRejectsOverflowDuplicatesAndStaleStateAndCancelsOnDisable" classname="SceneTokenAudio.Tests.BoundedHintPlaybackTests" runstate="Runnable" seed="1208545654" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.003047" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="CommunicationPipelinePlayTests" fullname="SceneTokenAudio.Tests.CommunicationPipelinePlayTests" classname="SceneTokenAudio.Tests.CommunicationPipelinePlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.009367" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="LiveAssignmentAndClarificationDoNotRetainRecipients" fullname="SceneTokenAudio.Tests.CommunicationPipelinePlayTests.LiveAssignmentAndClarificationDoNotRetainRecipients" methodname="LiveAssignmentAndClarificationDoNotRetainRecipients" classname="SceneTokenAudio.Tests.CommunicationPipelinePlayTests" runstate="Runnable" seed="2039038880" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.008788" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="DependencyAudioTests" fullname="SceneTokenAudio.Tests.DependencyAudioTests" classname="SceneTokenAudio.Tests.DependencyAudioTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.006495" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="OverlappingSpeechReassignmentAndDisableRestoreVolumes" fullname="SceneTokenAudio.Tests.DependencyAudioTests.OverlappingSpeechReassignmentAndDisableRestoreVolumes" methodname="OverlappingSpeechReassignmentAndDisableRestoreVolumes" classname="SceneTokenAudio.Tests.DependencyAudioTests" runstate="Runnable" seed="1471475424" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.005456" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="LocalResearchPreviewTests" fullname="SceneTokenAudio.Tests.LocalResearchPreviewTests" classname="SceneTokenAudio.Tests.LocalResearchPreviewTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.004608" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="PreviewMovesMarkerAndSwitchesPredictiveModeWithoutStaleDecision" fullname="SceneTokenAudio.Tests.LocalResearchPreviewTests.PreviewMovesMarkerAndSwitchesPredictiveModeWithoutStaleDecision" methodname="PreviewMovesMarkerAndSwitchesPredictiveModeWithoutStaleDecision" classname="SceneTokenAudio.Tests.LocalResearchPreviewTests" runstate="Runnable" seed="1293754971" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.004058" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1014" name="SceneObservationCaptureTests" fullname="SceneTokenAudio.Tests.SceneObservationCaptureTests" classname="SceneTokenAudio.Tests.SceneObservationCaptureTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:17Z" duration="4.459147" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="CaptureNeverOverwritesAnExistingObservationFile" fullname="SceneTokenAudio.Tests.SceneObservationCaptureTests.CaptureNeverOverwritesAnExistingObservationFile" methodname="CaptureNeverOverwritesAnExistingObservationFile" classname="SceneTokenAudio.Tests.SceneObservationCaptureTests" runstate="Runnable" seed="1439141448" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.005285" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="RelationIdentityAndMarkerLifecycleAreValidated" fullname="SceneTokenAudio.Tests.SceneObservationCaptureTests.RelationIdentityAndMarkerLifecycleAreValidated" methodname="RelationIdentityAndMarkerLifecycleAreValidated" classname="SceneTokenAudio.Tests.SceneObservationCaptureTests" runstate="Runnable" seed="807516109" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:13Z" duration="0.002446" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="UnityTransformCaptureProducesLabeledAutomationSession" fullname="SceneTokenAudio.Tests.SceneObservationCaptureTests.UnityTransformCaptureProducesLabeledAutomationSession" methodname="UnityTransformCaptureProducesLabeledAutomationSession" classname="SceneTokenAudio.Tests.SceneObservationCaptureTests" runstate="Runnable" seed="33781197" result="Passed" start-time="2026-11-17 06:15:13Z" end-time="2026-11-17 06:15:17Z" duration="4.450417" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="SceneTokenBridgeTests" fullname="SceneTokenAudio.Tests.SceneTokenBridgeTests" classname="SceneTokenAudio.Tests.SceneTokenBridgeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:15:17Z" end-time="2026-11-17 06:15:18Z" duration="0.114775" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1019" name="PythonTokenRestorationDrivesActualRendererAndMissingDataClearsIt" fullname="SceneTokenAudio.Tests.SceneTokenBridgeTests.PythonTokenRestorationDrivesActualRendererAndMissingDataClearsIt" methodname="PythonTokenRestorationDrivesActualRendererAndMissingDataClearsIt" classname="SceneTokenAudio.Tests.SceneTokenBridgeTests" runstate="Runnable" seed="126511701" result="Passed" start-time="2026-11-17 06:15:17Z" end-time="2026-11-17 06:15:18Z" duration="0.110164" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1020" name="SourceHashAndMissingTokenAreRejectedAndPreviousControlCleared" fullname="SceneTokenAudio.Tests.SceneTokenBridgeTests.SourceHashAndMissingTokenAreRejectedAndPreviousControlCleared" methodname="SourceHashAndMissingTokenAreRejectedAndPreviousControlCleared" classname="SceneTokenAudio.Tests.SceneTokenBridgeTests" runstate="Runnable" seed="492014686" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.001549" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="WrongRouteReorderMissingEvidenceAndMalformedViewAreRejected" fullname="SceneTokenAudio.Tests.SceneTokenBridgeTests.WrongRouteReorderMissingEvidenceAndMalformedViewAreRejected" methodname="WrongRouteReorderMissingEvidenceAndMalformedViewAreRejected" classname="SceneTokenAudio.Tests.SceneTokenBridgeTests" runstate="Runnable" seed="456420762" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.001600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1022" name="SemanticSpatialAudioTests" fullname="SceneTokenAudio.Tests.SemanticSpatialAudioTests" classname="SceneTokenAudio.Tests.SemanticSpatialAudioTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.103152" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="TaskEvidenceChangesClarityWithoutMovingVoiceAndEndRestoresBaseline" fullname="SceneTokenAudio.Tests.SemanticSpatialAudioTests.TaskEvidenceChangesClarityWithoutMovingVoiceAndEndRestoresBaseline" methodname="TaskEvidenceChangesClarityWithoutMovingVoiceAndEndRestoresBaseline" classname="SceneTokenAudio.Tests.SemanticSpatialAudioTests" runstate="Runnable" seed="2041713070" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.102498" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Only custom filters can be played. Please add a custom filter or an audioclip to the audiosource (Semantic speaker).
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1024" name="TrainingLearningRecorderTests" fullname="SceneTokenAudio.Tests.TrainingLearningRecorderTests" classname="SceneTokenAudio.Tests.TrainingLearningRecorderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.077365" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1026" name="CompletedResultSurvivesNewSessionAndAdaptsNextAttempt" fullname="SceneTokenAudio.Tests.TrainingLearningRecorderTests.CompletedResultSurvivesNewSessionAndAdaptsNextAttempt" methodname="CompletedResultSurvivesNewSessionAndAdaptsNextAttempt" classname="SceneTokenAudio.Tests.TrainingLearningRecorderTests" runstate="Runnable" seed="826170986" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.074403" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="PolicyUpdateRequiresReviewedHoldoutEvidenceAndCanRollback" fullname="SceneTokenAudio.Tests.TrainingLearningRecorderTests.PolicyUpdateRequiresReviewedHoldoutEvidenceAndCanRollback" methodname="PolicyUpdateRequiresReviewedHoldoutEvidenceAndCanRollback" classname="SceneTokenAudio.Tests.TrainingLearningRecorderTests" runstate="Runnable" seed="1545020026" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.002271" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1027" name="TrainingSupportControllerTests" fullname="SceneTokenAudio.Tests.TrainingSupportControllerTests" classname="SceneTokenAudio.Tests.TrainingSupportControllerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.003028" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1028" name="StateChangeCancelsHintAndRejectsLateRecognition" fullname="SceneTokenAudio.Tests.TrainingSupportControllerTests.StateChangeCancelsHintAndRejectsLateRecognition" methodname="StateChangeCancelsHintAndRejectsLateRecognition" classname="SceneTokenAudio.Tests.TrainingSupportControllerTests" runstate="Runnable" seed="480450140" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.002309" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1029" name="UnityObservationAudioTests" fullname="SceneTokenAudio.Tests.UnityObservationAudioTests" classname="SceneTokenAudio.Tests.UnityObservationAudioTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.104239" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1030" name="IndependentRelationsFromUnityCaptureDriveExistingAudioAndWithdrawalClearsIt" fullname="SceneTokenAudio.Tests.UnityObservationAudioTests.IndependentRelationsFromUnityCaptureDriveExistingAudioAndWithdrawalClearsIt" methodname="IndependentRelationsFromUnityCaptureDriveExistingAudioAndWithdrawalClearsIt" classname="SceneTokenAudio.Tests.UnityObservationAudioTests" runstate="Runnable" seed="1788556710" result="Passed" start-time="2026-11-17 06:15:18Z" end-time="2026-11-17 06:15:18Z" duration="0.103619" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Only custom filters can be played. Please add a custom filter or an audioclip to the audiosource (A).
+Saving results to: C:\Users\acd-pc67\vr-scene-token-audio\Logs\playmode-results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

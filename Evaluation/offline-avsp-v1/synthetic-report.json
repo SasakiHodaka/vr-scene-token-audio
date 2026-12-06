@@ -1,0 +1,1197 @@
+{
+  "schema": "scene-token-avsp/1",
+  "provenance": "synthetic",
+  "input_sha256_canonical": "275a8d4b8a5e195760b6c9bbcb4f4eecc889a08f86567d612aa06fc4134a42ff",
+  "queries_sha256_canonical": "d28bfa46fb3522f0d17c0c049c932ba1fea123cb5e0f9d5d398a5e52554260db",
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repeats": 30,
+  "warmups": 3,
+  "conditions": {
+    "C3": {
+      "payload_bytes_utf8": 2144,
+      "events": 11,
+      "projected_roundtrip_exact": true,
+      "known_facts_retained": 38,
+      "known_facts_total": 38,
+      "known_fact_retention": 1.0,
+      "required_correct": 16,
+      "required_total": 16,
+      "required_information_retention": 1.0,
+      "state_accuracy_by_domain": {
+        "audio": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "spatial": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "operation": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "process": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        }
+      },
+      "unknown_expected_queries": 2,
+      "unexpected_known_for_unknown": 0,
+      "answers": [
+        {
+          "query_id": "speech-start",
+          "actual": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "query_id": "speech-end",
+          "actual": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "query_id": "speaker",
+          "actual": "novice",
+          "expected": "novice",
+          "correct": true
+        },
+        {
+          "query_id": "distance",
+          "actual": 2,
+          "expected": 2,
+          "correct": true
+        },
+        {
+          "query_id": "direction",
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": true
+        },
+        {
+          "query_id": "occlusion",
+          "actual": 0,
+          "expected": 0,
+          "correct": true
+        },
+        {
+          "query_id": "grab",
+          "actual": "grab",
+          "expected": "grab",
+          "correct": true
+        },
+        {
+          "query_id": "move",
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": true
+        },
+        {
+          "query_id": "attach",
+          "actual": "attach",
+          "expected": "attach",
+          "correct": true
+        },
+        {
+          "query_id": "attach-target",
+          "actual": "body",
+          "expected": "body",
+          "correct": true
+        },
+        {
+          "query_id": "release",
+          "actual": "release",
+          "expected": "release",
+          "correct": true
+        },
+        {
+          "query_id": "not-started",
+          "actual": "not_started",
+          "expected": "not_started",
+          "correct": true
+        },
+        {
+          "query_id": "started",
+          "actual": "started",
+          "expected": "started",
+          "correct": true
+        },
+        {
+          "query_id": "attach-is-not-completion",
+          "actual": "started",
+          "expected": "started",
+          "correct": true
+        },
+        {
+          "query_id": "completed",
+          "actual": "completed",
+          "expected": "completed",
+          "correct": true
+        },
+        {
+          "query_id": "progress",
+          "actual": 1,
+          "expected": 1,
+          "correct": true
+        },
+        {
+          "query_id": "occlusion-missing",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        },
+        {
+          "query_id": "unobserved-part",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        }
+      ],
+      "timing_ms": {
+        "generate_validate": {
+          "median": 0.10565,
+          "p95": 0.1253
+        },
+        "encode": {
+          "median": 0.04075,
+          "p95": 0.0419
+        },
+        "decode_validate": {
+          "median": 0.1073,
+          "p95": 0.1118
+        },
+        "query": {
+          "median": 0.03365,
+          "p95": 0.034
+        },
+        "total": {
+          "median": 0.2875,
+          "p95": 0.3084
+        }
+      },
+      "timing_samples_ms": [
+        [
+          0.1059,
+          0.0409,
+          0.1063,
+          0.0337,
+          0.2868
+        ],
+        [
+          0.1075,
+          0.0412,
+          0.1113,
+          0.0336,
+          0.2936
+        ],
+        [
+          0.1047,
+          0.0415,
+          0.1064,
+          0.0339,
+          0.2865
+        ],
+        [
+          0.1253,
+          0.0419,
+          0.1074,
+          0.0338,
+          0.3084
+        ],
+        [
+          0.1043,
+          0.0404,
+          0.1073,
+          0.0332,
+          0.2852
+        ],
+        [
+          0.1046,
+          0.0407,
+          0.1064,
+          0.0333,
+          0.285
+        ],
+        [
+          0.106,
+          0.0401,
+          0.1065,
+          0.0338,
+          0.2864
+        ],
+        [
+          0.1043,
+          0.0406,
+          0.1061,
+          0.0336,
+          0.2846
+        ],
+        [
+          0.106,
+          0.0402,
+          0.1066,
+          0.0335,
+          0.2863
+        ],
+        [
+          0.1045,
+          0.0406,
+          0.1061,
+          0.0332,
+          0.2844
+        ],
+        [
+          0.1067,
+          0.0409,
+          0.1064,
+          0.0337,
+          0.2877
+        ],
+        [
+          0.1068,
+          0.0407,
+          0.1072,
+          0.0334,
+          0.2881
+        ],
+        [
+          0.1033,
+          0.0402,
+          0.1073,
+          0.034,
+          0.2848
+        ],
+        [
+          0.1052,
+          0.0414,
+          0.1083,
+          0.0338,
+          0.2887
+        ],
+        [
+          0.1042,
+          0.0408,
+          0.1059,
+          0.0338,
+          0.2847
+        ],
+        [
+          0.1292,
+          0.0585,
+          0.114,
+          0.0339,
+          0.3356
+        ],
+        [
+          0.1044,
+          0.0406,
+          0.1118,
+          0.0339,
+          0.2907
+        ],
+        [
+          0.1063,
+          0.0416,
+          0.1098,
+          0.0334,
+          0.2911
+        ],
+        [
+          0.1048,
+          0.0404,
+          0.107,
+          0.0335,
+          0.2857
+        ],
+        [
+          0.1056,
+          0.0408,
+          0.1086,
+          0.0336,
+          0.2886
+        ],
+        [
+          0.105,
+          0.0408,
+          0.1081,
+          0.0334,
+          0.2873
+        ],
+        [
+          0.1057,
+          0.0415,
+          0.1088,
+          0.0339,
+          0.2899
+        ],
+        [
+          0.104,
+          0.0405,
+          0.1061,
+          0.0333,
+          0.2839
+        ],
+        [
+          0.1063,
+          0.0402,
+          0.1102,
+          0.0337,
+          0.2904
+        ],
+        [
+          0.1043,
+          0.0407,
+          0.1061,
+          0.034,
+          0.2851
+        ],
+        [
+          0.1083,
+          0.0405,
+          0.1087,
+          0.0335,
+          0.291
+        ],
+        [
+          0.1046,
+          0.0408,
+          0.1067,
+          0.0336,
+          0.2857
+        ],
+        [
+          0.1075,
+          0.0406,
+          0.1085,
+          0.0333,
+          0.2899
+        ],
+        [
+          0.1057,
+          0.0413,
+          0.1099,
+          0.0338,
+          0.2907
+        ],
+        [
+          0.108,
+          0.0418,
+          0.1088,
+          0.0337,
+          0.2923
+        ]
+      ]
+    },
+    "C2": {
+      "payload_bytes_utf8": 1588,
+      "events": 8,
+      "projected_roundtrip_exact": true,
+      "known_facts_retained": 27,
+      "known_facts_total": 38,
+      "known_fact_retention": 0.7105263157894737,
+      "required_correct": 11,
+      "required_total": 16,
+      "required_information_retention": 0.6875,
+      "state_accuracy_by_domain": {
+        "audio": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "spatial": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "operation": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "process": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        }
+      },
+      "unknown_expected_queries": 2,
+      "unexpected_known_for_unknown": 0,
+      "answers": [
+        {
+          "query_id": "speech-start",
+          "actual": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "query_id": "speech-end",
+          "actual": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "query_id": "speaker",
+          "actual": "novice",
+          "expected": "novice",
+          "correct": true
+        },
+        {
+          "query_id": "distance",
+          "actual": 2,
+          "expected": 2,
+          "correct": true
+        },
+        {
+          "query_id": "direction",
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": true
+        },
+        {
+          "query_id": "occlusion",
+          "actual": 0,
+          "expected": 0,
+          "correct": true
+        },
+        {
+          "query_id": "grab",
+          "actual": "grab",
+          "expected": "grab",
+          "correct": true
+        },
+        {
+          "query_id": "move",
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": true
+        },
+        {
+          "query_id": "attach",
+          "actual": "attach",
+          "expected": "attach",
+          "correct": true
+        },
+        {
+          "query_id": "attach-target",
+          "actual": "body",
+          "expected": "body",
+          "correct": true
+        },
+        {
+          "query_id": "release",
+          "actual": "release",
+          "expected": "release",
+          "correct": true
+        },
+        {
+          "query_id": "not-started",
+          "actual": null,
+          "expected": "not_started",
+          "correct": false
+        },
+        {
+          "query_id": "started",
+          "actual": null,
+          "expected": "started",
+          "correct": false
+        },
+        {
+          "query_id": "attach-is-not-completion",
+          "actual": null,
+          "expected": "started",
+          "correct": false
+        },
+        {
+          "query_id": "completed",
+          "actual": null,
+          "expected": "completed",
+          "correct": false
+        },
+        {
+          "query_id": "progress",
+          "actual": null,
+          "expected": 1,
+          "correct": false
+        },
+        {
+          "query_id": "occlusion-missing",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        },
+        {
+          "query_id": "unobserved-part",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        }
+      ],
+      "timing_ms": {
+        "generate_validate": {
+          "median": 0.0955,
+          "p95": 0.0977
+        },
+        "encode": {
+          "median": 0.03325,
+          "p95": 0.0339
+        },
+        "decode_validate": {
+          "median": 0.086,
+          "p95": 0.0876
+        },
+        "query": {
+          "median": 0.0256,
+          "p95": 0.0261
+        },
+        "total": {
+          "median": 0.24054999999999999,
+          "p95": 0.2444
+        }
+      },
+      "timing_samples_ms": [
+        [
+          0.0944,
+          0.0323,
+          0.0913,
+          0.0261,
+          0.2441
+        ],
+        [
+          0.0952,
+          0.0335,
+          0.0858,
+          0.0253,
+          0.2398
+        ],
+        [
+          0.0951,
+          0.0326,
+          0.0854,
+          0.0258,
+          0.2389
+        ],
+        [
+          0.0966,
+          0.0339,
+          0.0851,
+          0.0253,
+          0.2409
+        ],
+        [
+          0.0944,
+          0.0327,
+          0.0849,
+          0.0257,
+          0.2377
+        ],
+        [
+          0.096,
+          0.0338,
+          0.0856,
+          0.0255,
+          0.2409
+        ],
+        [
+          0.0939,
+          0.0321,
+          0.0853,
+          0.0256,
+          0.2369
+        ],
+        [
+          0.0958,
+          0.0328,
+          0.0868,
+          0.0254,
+          0.2408
+        ],
+        [
+          0.0942,
+          0.0324,
+          0.0859,
+          0.0254,
+          0.2379
+        ],
+        [
+          0.0976,
+          0.0333,
+          0.087,
+          0.0258,
+          0.2437
+        ],
+        [
+          0.0936,
+          0.0324,
+          0.0851,
+          0.0257,
+          0.2368
+        ],
+        [
+          0.0964,
+          0.0327,
+          0.0857,
+          0.0255,
+          0.2403
+        ],
+        [
+          0.0951,
+          0.0332,
+          0.0853,
+          0.0256,
+          0.2392
+        ],
+        [
+          0.0967,
+          0.0334,
+          0.0861,
+          0.0261,
+          0.2423
+        ],
+        [
+          0.093,
+          0.0324,
+          0.0855,
+          0.0252,
+          0.2361
+        ],
+        [
+          0.0977,
+          0.0337,
+          0.0872,
+          0.0258,
+          0.2444
+        ],
+        [
+          0.0943,
+          0.0331,
+          0.0861,
+          0.0253,
+          0.2388
+        ],
+        [
+          0.0968,
+          0.0339,
+          0.0872,
+          0.026,
+          0.2439
+        ],
+        [
+          0.0933,
+          0.0333,
+          0.0864,
+          0.0254,
+          0.2384
+        ],
+        [
+          0.0969,
+          0.0334,
+          0.0862,
+          0.0255,
+          0.242
+        ],
+        [
+          0.0941,
+          0.0331,
+          0.0876,
+          0.0254,
+          0.2402
+        ],
+        [
+          0.0973,
+          0.0334,
+          0.0861,
+          0.0259,
+          0.2427
+        ],
+        [
+          0.094,
+          0.0324,
+          0.0849,
+          0.0254,
+          0.2367
+        ],
+        [
+          0.0974,
+          0.0335,
+          0.0861,
+          0.0261,
+          0.2431
+        ],
+        [
+          0.0951,
+          0.0333,
+          0.0859,
+          0.0256,
+          0.2399
+        ],
+        [
+          0.097,
+          0.0344,
+          0.087,
+          0.0261,
+          0.2445
+        ],
+        [
+          0.0943,
+          0.0329,
+          0.0851,
+          0.0258,
+          0.2381
+        ],
+        [
+          0.0979,
+          0.033,
+          0.0857,
+          0.0256,
+          0.2422
+        ],
+        [
+          0.0965,
+          0.0336,
+          0.0873,
+          0.0255,
+          0.2429
+        ],
+        [
+          0.0971,
+          0.0335,
+          0.0861,
+          0.0259,
+          0.2426
+        ]
+      ]
+    },
+    "C1": {
+      "payload_bytes_utf8": 910,
+      "events": 4,
+      "projected_roundtrip_exact": true,
+      "known_facts_retained": 13,
+      "known_facts_total": 38,
+      "known_fact_retention": 0.34210526315789475,
+      "required_correct": 6,
+      "required_total": 16,
+      "required_information_retention": 0.375,
+      "state_accuracy_by_domain": {
+        "audio": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "spatial": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "operation": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "process": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        }
+      },
+      "unknown_expected_queries": 2,
+      "unexpected_known_for_unknown": 0,
+      "answers": [
+        {
+          "query_id": "speech-start",
+          "actual": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "query_id": "speech-end",
+          "actual": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "query_id": "speaker",
+          "actual": "novice",
+          "expected": "novice",
+          "correct": true
+        },
+        {
+          "query_id": "distance",
+          "actual": 2,
+          "expected": 2,
+          "correct": true
+        },
+        {
+          "query_id": "direction",
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": true
+        },
+        {
+          "query_id": "occlusion",
+          "actual": 0,
+          "expected": 0,
+          "correct": true
+        },
+        {
+          "query_id": "grab",
+          "actual": null,
+          "expected": "grab",
+          "correct": false
+        },
+        {
+          "query_id": "move",
+          "actual": null,
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "correct": false
+        },
+        {
+          "query_id": "attach",
+          "actual": null,
+          "expected": "attach",
+          "correct": false
+        },
+        {
+          "query_id": "attach-target",
+          "actual": null,
+          "expected": "body",
+          "correct": false
+        },
+        {
+          "query_id": "release",
+          "actual": null,
+          "expected": "release",
+          "correct": false
+        },
+        {
+          "query_id": "not-started",
+          "actual": null,
+          "expected": "not_started",
+          "correct": false
+        },
+        {
+          "query_id": "started",
+          "actual": null,
+          "expected": "started",
+          "correct": false
+        },
+        {
+          "query_id": "attach-is-not-completion",
+          "actual": null,
+          "expected": "started",
+          "correct": false
+        },
+        {
+          "query_id": "completed",
+          "actual": null,
+          "expected": "completed",
+          "correct": false
+        },
+        {
+          "query_id": "progress",
+          "actual": null,
+          "expected": 1,
+          "correct": false
+        },
+        {
+          "query_id": "occlusion-missing",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        },
+        {
+          "query_id": "unobserved-part",
+          "actual": null,
+          "expected": null,
+          "correct": null
+        }
+      ],
+      "timing_ms": {
+        "generate_validate": {
+          "median": 0.08135,
+          "p95": 0.0836
+        },
+        "encode": {
+          "median": 0.0232,
+          "p95": 0.0239
+        },
+        "decode_validate": {
+          "median": 0.05815,
+          "p95": 0.0594
+        },
+        "query": {
+          "median": 0.0156,
+          "p95": 0.016
+        },
+        "total": {
+          "median": 0.17804999999999999,
+          "p95": 0.1814
+        }
+      },
+      "timing_samples_ms": [
+        [
+          0.0795,
+          0.0231,
+          0.0574,
+          0.0156,
+          0.1756
+        ],
+        [
+          0.0813,
+          0.023,
+          0.0584,
+          0.0157,
+          0.1784
+        ],
+        [
+          0.0817,
+          0.0225,
+          0.0569,
+          0.0156,
+          0.1767
+        ],
+        [
+          0.0829,
+          0.0235,
+          0.0587,
+          0.0156,
+          0.1807
+        ],
+        [
+          0.0799,
+          0.0233,
+          0.058,
+          0.0154,
+          0.1766
+        ],
+        [
+          0.0812,
+          0.0237,
+          0.0581,
+          0.0158,
+          0.1788
+        ],
+        [
+          0.0793,
+          0.0229,
+          0.0571,
+          0.0155,
+          0.1748
+        ],
+        [
+          0.0814,
+          0.0231,
+          0.0582,
+          0.0157,
+          0.1784
+        ],
+        [
+          0.0793,
+          0.0228,
+          0.058,
+          0.0157,
+          0.1758
+        ],
+        [
+          0.081,
+          0.0229,
+          0.0583,
+          0.0158,
+          0.178
+        ],
+        [
+          0.0797,
+          0.0226,
+          0.057,
+          0.0153,
+          0.1746
+        ],
+        [
+          0.0816,
+          0.0227,
+          0.0579,
+          0.0158,
+          0.178
+        ],
+        [
+          0.0794,
+          0.0227,
+          0.0578,
+          0.0171,
+          0.177
+        ],
+        [
+          0.0814,
+          0.0235,
+          0.0576,
+          0.0156,
+          0.1781
+        ],
+        [
+          0.0799,
+          0.0229,
+          0.057,
+          0.0157,
+          0.1755
+        ],
+        [
+          0.0828,
+          0.0236,
+          0.0594,
+          0.0156,
+          0.1814
+        ],
+        [
+          0.08,
+          0.0239,
+          0.0585,
+          0.0154,
+          0.1778
+        ],
+        [
+          0.0836,
+          0.0235,
+          0.0587,
+          0.0154,
+          0.1812
+        ],
+        [
+          0.0799,
+          0.0231,
+          0.0573,
+          0.0153,
+          0.1756
+        ],
+        [
+          0.0817,
+          0.0238,
+          0.0584,
+          0.0159,
+          0.1798
+        ],
+        [
+          0.0794,
+          0.0232,
+          0.0585,
+          0.0155,
+          0.1766
+        ],
+        [
+          0.0814,
+          0.0234,
+          0.0584,
+          0.0159,
+          0.1791
+        ],
+        [
+          0.0795,
+          0.0235,
+          0.0572,
+          0.0154,
+          0.1756
+        ],
+        [
+          0.1013,
+          0.0248,
+          0.0596,
+          0.016,
+          0.2017
+        ],
+        [
+          0.0802,
+          0.0232,
+          0.0581,
+          0.0157,
+          0.1772
+        ],
+        [
+          0.0818,
+          0.0233,
+          0.0591,
+          0.0154,
+          0.1796
+        ],
+        [
+          0.0824,
+          0.0231,
+          0.0577,
+          0.0156,
+          0.1788
+        ],
+        [
+          0.083,
+          0.0233,
+          0.0589,
+          0.0156,
+          0.1808
+        ],
+        [
+          0.0816,
+          0.0233,
+          0.0583,
+          0.0155,
+          0.1787
+        ],
+        [
+          0.0816,
+          0.0232,
+          0.0592,
+          0.0156,
+          0.1796
+        ]
+      ]
+    }
+  },
+  "source_files_sha256": {
+    "offline-avsp-observations-v1.json": "24f699d8972718f0936b6b9c145ed4b9250e7ddda614a7ab27befdbd8c242b2a",
+    "offline-avsp-queries-v1.json": "9bfc4e0d6f1f0dddfe88efc9009d76cf75c2acd866c075b0fbed9b6afd6532c8"
+  }
+}

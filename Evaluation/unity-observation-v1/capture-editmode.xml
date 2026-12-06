@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:18:40Z" end-time="2026-11-17 06:18:41Z" duration="0.0374698">
+  <test-suite type="TestSuite" id="1000" name="scene-token-performance-validation" fullname="scene-token-performance-validation" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:18:40Z" end-time="2026-11-17 06:18:41Z" duration="0.037470" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="CaptureScan.EditModeTests.dll" fullname="C:/Users/acd-pc67/scene-token-performance-validation/Library/ScriptAssemblies/CaptureScan.EditModeTests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:18:40Z" end-time="2026-11-17 06:18:41Z" duration="0.029924" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10048" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CaptureReflectionTests" fullname="CaptureReflectionTests" classname="CaptureReflectionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:18:40Z" end-time="2026-11-17 06:18:41Z" duration="0.028828" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="CachedMembersReadCurrentInheritedValuesAndMissingMembers" fullname="CaptureReflectionTests.CachedMembersReadCurrentInheritedValuesAndMissingMembers" methodname="CachedMembersReadCurrentInheritedValuesAndMissingMembers" classname="CaptureReflectionTests" runstate="Runnable" seed="774586155" result="Passed" start-time="2026-11-17 06:18:41Z" end-time="2026-11-17 06:18:41Z" duration="0.015454" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="TypeCachePreservesBaseTypesAndNegativeResults" fullname="CaptureReflectionTests.TypeCachePreservesBaseTypesAndNegativeResults" methodname="TypeCachePreservesBaseTypesAndNegativeResults" classname="CaptureReflectionTests" runstate="Runnable" seed="1531854295" result="Passed" start-time="2026-11-17 06:18:41Z" end-time="2026-11-17 06:18:41Z" duration="0.003159" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:\Users\acd-pc67\scene-token-performance-validation\Logs\optimized-editmode-ed3ac49356fa46048464ad7af53eefd7.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

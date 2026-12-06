@@ -1,0 +1,17 @@
+{
+  "version": "synthetic-drone-assembly/1",
+  "parts": {
+    "magnetic-leg": {
+      "aliases": ["磁石付き脚"],
+      "phase": "landing-leg",
+      "mount": "leg-socket",
+      "basis": "authored assembly procedure for the synthetic workbench"
+    },
+    "upper-board": {
+      "aliases": ["上部基板"],
+      "phase": "upper-board",
+      "mount": "board-slot",
+      "basis": "authored assembly procedure for the synthetic workbench"
+    }
+  }
+}

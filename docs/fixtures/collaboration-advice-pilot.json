@@ -1,0 +1,10 @@
+{
+  "expert_advice": "P01の完了状態を先に確認してください。",
+  "cases": [
+    {"id": "direct", "frame": 1, "mode": "direct", "utterance_id": "S01", "max_age_s": 5, "expected": "review"},
+    {"id": "hint", "frame": 1, "mode": "hint", "utterance_id": "S01", "max_age_s": 5, "expected": "review"},
+    {"id": "question", "frame": 3, "mode": "question", "utterance_id": "S01", "max_age_s": 5, "expected": "review"},
+    {"id": "unknown", "frame": 1, "mode": "hint", "utterance_id": "S99", "max_age_s": 5, "expected": "clarify"},
+    {"id": "stale", "frame": 5, "mode": "hint", "utterance_id": "S01", "max_age_s": 1, "expected": "hold"}
+  ]
+}

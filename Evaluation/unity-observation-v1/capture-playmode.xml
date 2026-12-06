@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.5512672">
+  <test-suite type="TestSuite" id="1028" name="scene-token-performance-validation" fullname="scene-token-performance-validation" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.551267" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1023" name="SceneTokenAssemblyCapture.Tests.dll" fullname="C:/Users/acd-pc67/scene-token-performance-validation/Library/ScriptAssemblies/SceneTokenAssemblyCapture.Tests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.543915" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20988" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="ScanBenchmarkTests" fullname="ScanBenchmarkTests" classname="ScanBenchmarkTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.121885" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="MeasureSteadyScanAndVerifyLatePointsAndReactivation" fullname="ScanBenchmarkTests.MeasureSteadyScanAndVerifyLatePointsAndReactivation" methodname="MeasureSteadyScanAndVerifyLatePointsAndReactivation" classname="ScanBenchmarkTests" runstate="Runnable" seed="1994179171" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.112933" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-1386 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.3596237062358281
+[Capture] SCAN detected=51 pending_spawn=0 bound=51 activities=0 actors=0 listener=missing failures=0 error=
+SCAN_BENCHMARK median_ms=0.651 allocated_bytes_per_scan=0 parts=51 points=204 fillers=1500
+[Capture] SCAN detected=50 pending_spawn=0 bound=50 activities=0 actors=0 listener=missing failures=0 error=
+[Capture] SCAN detected=51 pending_spawn=0 bound=51 activities=0 actors=0 listener=missing failures=0 error=
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c24ea30d36d3428faa9f64de4bc80455\events-audio.csv
+[Capture] RECORDER_DISABLED recorder_instance=-1386 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c24ea30d36d3428faa9f64de4bc80455 observed_at=1.4580692062358267
+[Capture] RECORDER_DESTROYED recorder_instance=-1386 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c24ea30d36d3428faa9f64de4bc80455 observed_at=1.4585364062358277
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestSuite" id="1024" name="SceneTokenAudio" fullname="SceneTokenAudio" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.420913" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1025" name="Tests" fullname="SceneTokenAudio.Tests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.420135" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1003" name="AssemblyCaptureTests" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.162269" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="BinderRecoversLocalRecorderAndGrabFlushesBeforeCloseWithoutAudio" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.BinderRecoversLocalRecorderAndGrabFlushesBeforeCloseWithoutAudio" methodname="BinderRecoversLocalRecorderAndGrabFlushesBeforeCloseWithoutAudio" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1127898503" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.012804" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12552 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.4735852062358266
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\cf05818800574e6280bce957497f5022\events-audio.csv
+[Capture] RECORDER_DISABLED recorder_instance=-12552 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\cf05818800574e6280bce957497f5022 observed_at=1.4840115062358272
+[Capture] RECORDER_DESTROYED recorder_instance=-12552 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\cf05818800574e6280bce957497f5022 observed_at=1.484475406235827
+]]></output>
+            </test-case>
+            <test-case id="1013" name="CallbacksWriteCsvWithAudioAndNeverInferFailedInstall" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.CallbacksWriteCsvWithAudioAndNeverInferFailedInstall" methodname="CallbacksWriteCsvWithAudioAndNeverInferFailedInstall" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="133777268" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.028193" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12584 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.4917236062358281
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\3309d48f90324fbba2417fe729f445b6\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12584 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=4 csv_written=4 complete=4 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\3309d48f90324fbba2417fe729f445b6 observed_at=1.5120070062358266
+[Capture] RECORDER_DESTROYED recorder_instance=-12584 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=4 csv_written=4 complete=4 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\3309d48f90324fbba2417fe729f445b6 observed_at=1.5123143062358277
+]]></output>
+            </test-case>
+            <test-case id="1012" name="InitialGrabSnapshotDoesNotClaimAConfirmedGrabCallback" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.InitialGrabSnapshotDoesNotClaimAConfirmedGrabCallback" methodname="InitialGrabSnapshotDoesNotClaimAConfirmedGrabCallback" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="238910367" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.015108" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12614 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5144490062358269
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\926f1bd4e09740afa073c603ea2d34c5\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12614 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\926f1bd4e09740afa073c603ea2d34c5 observed_at=1.5276088062358273
+[Capture] RECORDER_DESTROYED recorder_instance=-12614 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\926f1bd4e09740afa073c603ea2d34c5 observed_at=1.528078106235828
+]]></output>
+            </test-case>
+            <test-case id="1011" name="InvalidLatePointRollsBackItsSubscriptionsAndKeepsExistingGrabBinding" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.InvalidLatePointRollsBackItsSubscriptionsAndKeepsExistingGrabBinding" methodname="InvalidLatePointRollsBackItsSubscriptionsAndKeepsExistingGrabBinding" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1953448304" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.010647" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12628 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5297457062358273
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b23c5ca12a1949f69aa4f7caaa768e17\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12628 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b23c5ca12a1949f69aa4f7caaa768e17 observed_at=1.535313206235827
+[Capture] RECORDER_DESTROYED recorder_instance=-12628 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b23c5ca12a1949f69aa4f7caaa768e17 observed_at=1.5387669062358267
+]]></output>
+            </test-case>
+            <test-case id="1010" name="LateAttachmentPointsAreSubscribedOnceWithoutInterruptingGrabEvents" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.LateAttachmentPointsAreSubscribedOnceWithoutInterruptingGrabEvents" methodname="LateAttachmentPointsAreSubscribedOnceWithoutInterruptingGrabEvents" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1215144090" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.014634" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12646 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5407745062358273
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c5733e61cff14fe59bd626f306055479\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12646 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=4 csv_written=4 complete=4 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c5733e61cff14fe59bd626f306055479 observed_at=1.5530966062358278
+[Capture] RECORDER_DESTROYED recorder_instance=-12646 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=4 csv_written=4 complete=4 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c5733e61cff14fe59bd626f306055479 observed_at=1.5535483062358271
+]]></output>
+            </test-case>
+            <test-case id="1014" name="MissingAudioHasEmptyColumnsAndCsvEscapesText" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.MissingAudioHasEmptyColumnsAndCsvEscapesText" methodname="MissingAudioHasEmptyColumnsAndCsvEscapesText" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="2113003157" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.000301" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="SceneUnloadUnsubscribesOldPartAndReplacementHasDistinctTrace" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.SceneUnloadUnsubscribesOldPartAndReplacementHasDistinctTrace" methodname="SceneUnloadUnsubscribesOldPartAndReplacementHasDistinctTrace" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1301325417" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.022009" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12676 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5572703062358269
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c237e24035654d69bf7f60d78f2d1d17\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_SCENE_UNLOADED path= recorder_instance=-12676 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c237e24035654d69bf7f60d78f2d1d17 observed_at=1.5665565062358269
+[Capture] RECORDER_DISABLED recorder_instance=-12676 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c237e24035654d69bf7f60d78f2d1d17 observed_at=1.5755906062358278
+[Capture] RECORDER_DESTROYED recorder_instance=-12676 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\c237e24035654d69bf7f60d78f2d1d17 observed_at=1.5759159062358279
+]]></output>
+            </test-case>
+            <test-case id="1008" name="StartupCreatesAnEmptyCaptureAndClosedHealthWithoutInventingOperations" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.StartupCreatesAnEmptyCaptureAndClosedHealthWithoutInventingOperations" methodname="StartupCreatesAnEmptyCaptureAndClosedHealthWithoutInventingOperations" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1363049387" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.014687" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12698 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5782683062358274
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\ff62af11e5354d458b67f66c3eec31da\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12698 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\ff62af11e5354d458b67f66c3eec31da observed_at=1.5906914062358268
+[Capture] RECORDER_DESTROYED recorder_instance=-12698 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\ff62af11e5354d458b67f66c3eec31da observed_at=1.5909839062358273
+]]></output>
+            </test-case>
+            <test-case id="1005" name="StoppedRecorderCountsDeliveryWithoutClaimingAWrittenEvent" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.StoppedRecorderCountsDeliveryWithoutClaimingAWrittenEvent" methodname="StoppedRecorderCountsDeliveryWithoutClaimingAWrittenEvent" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="652138285" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.005096" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12704 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5922393062358271
+[Capture] REJECT kind=grab_confirmed recorder is stopped or disabled
+[Capture] RECORDER_DISABLED recorder_instance=-12704 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=0 complete=0 output=not_open observed_at=1.5934709062358277
+[Capture] RECORDER_DESTROYED recorder_instance=-12704 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=0 complete=0 output=not_open observed_at=1.5938783062358279
+]]></output>
+            </test-case>
+            <test-case id="1009" name="TwoWorkersKeepDistinctAudioLinksAndDepartedWorkerIsNotSampled" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.TwoWorkersKeepDistinctAudioLinksAndDepartedWorkerIsNotSampled" methodname="TwoWorkersKeepDistinctAudioLinksAndDepartedWorkerIsNotSampled" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="1875229975" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.017820" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12722 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.5980017062358272
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\af0f913eec50443ba6b6bc2cb60d586b\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12722 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=3 csv_written=3 complete=3 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\af0f913eec50443ba6b6bc2cb60d586b observed_at=1.6133750062358274
+[Capture] RECORDER_DESTROYED recorder_instance=-12722 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=3 csv_written=3 complete=3 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\af0f913eec50443ba6b6bc2cb60d586b observed_at=1.6138222062358274
+]]></output>
+            </test-case>
+            <test-case id="1007" name="UnloadingRecorderSceneClosesCaptureAndReportsDestruction" fullname="SceneTokenAudio.Tests.AssemblyCaptureTests.UnloadingRecorderSceneClosesCaptureAndReportsDestruction" methodname="UnloadingRecorderSceneClosesCaptureAndReportsDestruction" classname="SceneTokenAudio.Tests.AssemblyCaptureTests" runstate="Runnable" seed="971346529" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:50Z" duration="0.018923" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12750 scene= received=0 csv_written=0 complete=0 output=not_open observed_at=1.6162947062358271
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4be5e88550c440599d230ff2218d721f\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12750 scene= received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4be5e88550c440599d230ff2218d721f observed_at=1.623755306235827
+[Capture] RECORDER_DESTROYED recorder_instance=-12750 scene= received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4be5e88550c440599d230ff2218d721f observed_at=1.6283835062358278
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="PerformanceCaptureTests" fullname="SceneTokenAudio.Tests.PerformanceCaptureTests" classname="SceneTokenAudio.Tests.PerformanceCaptureTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.186801" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="CsvMarkersAndEndShareResearchClockWithoutAddingResearchEvents" fullname="SceneTokenAudio.Tests.PerformanceCaptureTests.CsvMarkersAndEndShareResearchClockWithoutAddingResearchEvents" methodname="CsvMarkersAndEndShareResearchClockWithoutAddingResearchEvents" classname="SceneTokenAudio.Tests.PerformanceCaptureTests" runstate="Runnable" seed="889299034" result="Passed" start-time="2026-11-17 06:18:50Z" end-time="2026-11-17 06:18:51Z" duration="1.172664" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12756 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=1.6380662062358269
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4563985e7792442f8e7507b434651ae4\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Performance] output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\Logs\performance\7635a0fe9eaf490caf487d88fd31b097
+[Capture] RECORDER_DISABLED recorder_instance=-12756 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4563985e7792442f8e7507b434651ae4 observed_at=2.8077811062358276
+[Capture] RECORDER_DESTROYED recorder_instance=-12756 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\4563985e7792442f8e7507b434651ae4 observed_at=2.8087034062358267
+]]></output>
+            </test-case>
+            <test-case id="1018" name="DisablingObserverLeavesResearchRecorderAndSampleEventsWorking" fullname="SceneTokenAudio.Tests.PerformanceCaptureTests.DisablingObserverLeavesResearchRecorderAndSampleEventsWorking" methodname="DisablingObserverLeavesResearchRecorderAndSampleEventsWorking" classname="SceneTokenAudio.Tests.PerformanceCaptureTests" runstate="Runnable" seed="6686050" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.010910" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12764 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=2.8096847062358279
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\d2abd50c45c54512a3d1a923bfda1e78\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Performance] output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\Logs\performance\c022b1bd29c64d84a0ef9eb50f9b88eb
+[Capture] RECORDER_DISABLED recorder_instance=-12764 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\d2abd50c45c54512a3d1a923bfda1e78 observed_at=2.8189318062358275
+[Capture] RECORDER_DESTROYED recorder_instance=-12764 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=1 csv_written=1 complete=1 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\d2abd50c45c54512a3d1a923bfda1e78 observed_at=2.8198308062358279
+]]></output>
+            </test-case>
+            <test-case id="1017" name="NoResearchClockMeansNoMislabelledPerformanceFile" fullname="SceneTokenAudio.Tests.PerformanceCaptureTests.NoResearchClockMeansNoMislabelledPerformanceFile" methodname="NoResearchClockMeansNoMislabelledPerformanceFile" classname="SceneTokenAudio.Tests.PerformanceCaptureTests" runstate="Runnable" seed="237593106" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.000456" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1019" name="SceneTokenCaptureAdapterTests" fullname="SceneTokenAudio.Tests.SceneTokenCaptureAdapterTests" classname="SceneTokenAudio.Tests.SceneTokenCaptureAdapterTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.018350" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1020" name="NativeCallbackIsRecordedWithoutInventingAnActor" fullname="SceneTokenAudio.Tests.SceneTokenCaptureAdapterTests.NativeCallbackIsRecordedWithoutInventingAnActor" methodname="NativeCallbackIsRecordedWithoutInventingAnActor" classname="SceneTokenAudio.Tests.SceneTokenCaptureAdapterTests" runstate="Runnable" seed="1862246491" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.017483" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Capture] RECORDER_ENABLED recorder_instance=-12782 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=0 csv_written=0 complete=0 output=not_open observed_at=2.8225943062358283
+[Capture] OPEN persistentDataPath=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation csv=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b96af1b886e941e2a8420e17053923e6\events-audio.csv
+[Capture] BINDER missing on recorder; dynamic drone parts will not be discovered
+[Capture] RECORDER_DISABLED recorder_instance=-12782 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b96af1b886e941e2a8420e17053923e6 observed_at=2.8358481062358276
+[Capture] RECORDER_DESTROYED recorder_instance=-12782 scene=Assets/InitTestScene64001b91-a4e2-4dde-a2ac-7747dfc08726.unity received=2 csv_written=2 complete=2 output=C:/Users/acd-pc67/AppData/LocalLow/DefaultCompany/scene-token-performance-validation\SceneTokenAssemblyCaptures\b96af1b886e941e2a8420e17053923e6 observed_at=2.8366384062358279
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="VrWorkCaptureTests" fullname="SceneTokenAudio.Tests.VrWorkCaptureTests" classname="SceneTokenAudio.Tests.VrWorkCaptureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.052006" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1022" name="ReportingDoesNotCompleteTaskAndPlacementRemainsIndependent" fullname="SceneTokenAudio.Tests.VrWorkCaptureTests.ReportingDoesNotCompleteTaskAndPlacementRemainsIndependent" methodname="ReportingDoesNotCompleteTaskAndPlacementRemainsIndependent" classname="SceneTokenAudio.Tests.VrWorkCaptureTests" runstate="Runnable" seed="1663236761" result="Passed" start-time="2026-11-17 06:18:51Z" end-time="2026-11-17 06:18:51Z" duration="0.051078" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\Users\acd-pc67\scene-token-performance-validation\Logs\optimized-playmode-526a7a13df514012bc6363cbdb13c2e2.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

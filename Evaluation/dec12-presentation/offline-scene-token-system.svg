@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="408" viewBox="0 0 1100 408" role="img" aria-labelledby="title desc">
+<title id="title">既存作業ログを用いたScene Tokenの構成・復元</title>
+<desc id="desc">Unity作業ログとWAVを保存し、終了後に生ログ、構造化Token、軽量Tokenで復元を比較する。WAV意味解析と収録負荷は未測定。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#36556b"/></marker></defs>
+<rect width="1100" height="408" fill="#fff"/>
+<g font-family="Yu Gothic, Noto Sans CJK JP, sans-serif" fill="#193349">
+<text x="38" y="51" font-size="26" font-weight="bold">既存作業ログを用いた Scene Token の構成・復元</text>
+<g fill="#edf4fa" stroke="#809aaf">
+<rect x="38" y="105" width="200" height="132" rx="8"/><rect x="278" y="105" width="226" height="132" rx="8"/>
+<rect x="544" y="105" width="244" height="132" rx="8"/><rect x="828" y="105" width="234" height="132" rx="8"/>
+</g>
+<g stroke="#36556b" stroke-width="2" marker-end="url(#arrow)"><path d="M241 171H272"/><path d="M507 171H538"/><path d="M791 171H822"/></g>
+<g font-size="20" font-weight="bold"><text x="53" y="140">Unity 作業シーン</text><text x="293" y="140">保存ログと WAV</text><text x="559" y="140">終了後の情報構成</text><text x="843" y="140">復元・照合</text></g>
+<g font-size="16">
+<text x="53" y="174">部品位置・操作・工程</text><text x="53" y="203">手動の発話マーカー</text>
+<text x="293" y="174">セッション時刻・観測ID</text><text x="293" y="203">発話ID・録音の参照</text>
+<text x="559" y="174">A 生ログ　B 構造化 Token</text><text x="559" y="203">C 選択・可逆符号化 Token</text>
+<text x="843" y="174">位置・操作・工程・根拠</text><text x="843" y="203">一致・保留・容量・時間</text>
+</g>
+<g fill="#fff8e9" stroke="#b98a3c"><rect x="278" y="276" width="510" height="64" rx="8"/></g>
+<path d="M391 240V270" stroke="#b98a3c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="294" y="303" font-size="17">WAV の信号を直接確認。発話の意味・対象は未測定</text>
+<text x="294" y="326" font-size="15">ASR は比較用。根拠不足の照会は保留</text>
+<text x="38" y="380" font-size="15">収録中のフレーム時間・実通信・独立正解との精度は未測定</text>
+</g></svg>

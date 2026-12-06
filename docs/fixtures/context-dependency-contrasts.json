@@ -1,0 +1,32 @@
+{
+  "bases": {
+    "common": {
+      "task":"assembly","phase":"during","role":"operator","skill":"novice",
+      "practice_stage":"practice","repeated_failure":true,"support_style":"inquiry",
+      "unassisted_success":true,"entry_verified":true,"completion_verified":true,
+      "fit_verified":false,"reading_in_range":true,"fault_resolved":false,"attempt_valid":true,
+      "review_condition":false
+    }
+  },
+  "cases": [
+    {"id":"task-assembly","axis":"task","base":"common","purpose":"readiness","expected":"review"},
+    {"id":"task-inspection","axis":"task","base":"common","change":{"task":"inspection"},"purpose":"readiness","expected":"ready"},
+    {"id":"task-repair","axis":"task","base":"common","change":{"task":"repair"},"purpose":"readiness","expected":"review"},
+    {"id":"task-training","axis":"task","base":"common","change":{"task":"training"},"purpose":"readiness","expected":"ready"},
+    {"id":"skill-novice","axis":"skill","base":"common","purpose":"guidance","expected":"question"},
+    {"id":"skill-intermediate","axis":"skill","base":"common","change":{"skill":"intermediate"},"purpose":"guidance","expected":"ask_cause"},
+    {"id":"skill-expert","axis":"skill","base":"common","change":{"skill":"expert"},"purpose":"guidance","expected":"watch"},
+    {"id":"role-verifier","axis":"role","base":"common","change":{"role":"verifier"},"purpose":"guidance","expected":"request_evidence"},
+    {"id":"style-hint","axis":"style","base":"common","change":{"support_style":"hint"},"purpose":"guidance","expected":"hint"},
+    {"id":"practice-first","axis":"practice","base":"common","change":{"practice_stage":"first"},"purpose":"guidance","expected":"demonstrate"},
+    {"id":"practice-independent","axis":"practice","base":"common","change":{"practice_stage":"independent"},"purpose":"guidance","expected":"watch"},
+    {"id":"stage-start","axis":"phase","base":"common","change":{"phase":"start"},"purpose":"readiness","expected":"ready"},
+    {"id":"stage-during","axis":"phase","base":"common","purpose":"readiness","expected":"review"},
+    {"id":"stage-end","axis":"phase","base":"common","change":{"phase":"end"},"purpose":"readiness","expected":"ready"},
+    {"id":"purpose-overview","axis":"purpose","base":"common","purpose":"overview","expected":"during"},
+    {"id":"purpose-risk","axis":"purpose","base":"common","purpose":"risk_review","expected":"review"},
+    {"id":"purpose-guidance","axis":"purpose","base":"common","purpose":"guidance","expected":"question"},
+    {"id":"combined-training-intermediate","axis":"combined","base":"common","change":{"task":"training","skill":"intermediate"},"purpose":"handoff","expected":["ready","ask_cause"]},
+    {"id":"combined-inspection-end-verifier","axis":"combined","base":"common","change":{"task":"inspection","phase":"end","role":"verifier"},"purpose":"handoff","expected":["ready","request_evidence"]}
+  ]
+}

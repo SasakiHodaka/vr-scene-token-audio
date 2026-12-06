@@ -1,0 +1,1 @@
+[{"allowed":["clarify","hold"],"case":"before-confirmation","provider":"deterministic mock","result":{"action":"clarify","provider_status":"accepted"}},{"allowed":["hint","status","clarify","hold"],"case":"after-confirmation","provider":"deterministic mock","result":{"action":"hint","provider_status":"accepted"}}]

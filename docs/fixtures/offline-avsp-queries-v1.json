@@ -1,0 +1,20 @@
+[
+  {"query_id":"speech-start","at_sequence":3,"domain":"audio","entity":"novice/u1","field":"speaking","expected":true},
+  {"query_id":"speech-end","at_sequence":4,"domain":"audio","entity":"novice/u1","field":"speaking","expected":false},
+  {"query_id":"speaker","at_sequence":4,"domain":"audio","entity":"novice/u1","field":"speaker_id","expected":"novice"},
+  {"query_id":"distance","at_sequence":3,"domain":"spatial","entity":"pair","field":"distance_m","expected":2},
+  {"query_id":"direction","at_sequence":3,"domain":"spatial","entity":"pair","field":"direction_listener","expected":[0,0,1]},
+  {"query_id":"occlusion","at_sequence":3,"domain":"spatial","entity":"pair","field":"occlusion","expected":0},
+  {"query_id":"grab","at_sequence":6,"domain":"operation","entity":"leg","field":"event","expected":"grab"},
+  {"query_id":"move","at_sequence":7,"domain":"operation","entity":"leg","field":"position_m","expected":[0,0,1]},
+  {"query_id":"attach","at_sequence":8,"domain":"operation","entity":"leg","field":"event","expected":"attach"},
+  {"query_id":"attach-target","at_sequence":8,"domain":"operation","entity":"leg","field":"target_id","expected":"body"},
+  {"query_id":"release","at_sequence":9,"domain":"operation","entity":"leg","field":"event","expected":"release"},
+  {"query_id":"not-started","at_sequence":1,"domain":"process","entity":"assembly","field":"state","expected":"not_started"},
+  {"query_id":"started","at_sequence":5,"domain":"process","entity":"assembly","field":"state","expected":"started"},
+  {"query_id":"attach-is-not-completion","at_sequence":8,"domain":"process","entity":"assembly","field":"state","expected":"started"},
+  {"query_id":"completed","at_sequence":10,"domain":"process","entity":"assembly","field":"state","expected":"completed"},
+  {"query_id":"progress","at_sequence":10,"domain":"process","entity":"assembly","field":"progress","expected":1},
+  {"query_id":"occlusion-missing","at_sequence":11,"domain":"spatial","entity":"pair","field":"occlusion","expected":null},
+  {"query_id":"unobserved-part","at_sequence":11,"domain":"operation","entity":"motor","field":"event","expected":null}
+]

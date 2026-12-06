@@ -1,0 +1,93 @@
+{
+  "annotation_status": "author_draft",
+  "provenance": "synthetic",
+  "window_s": 1,
+  "contracts": [
+    "F",
+    "W",
+    "R"
+  ],
+  "snapshot_policy": "complete every boundary; no retransmission",
+  "cases": [
+    {
+      "id": "clear",
+      "input": "clear-source.json",
+      "queries": "clear-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "unknown-target",
+      "input": "unknown-target-source.json",
+      "queries": "unknown-target-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "assignment-change",
+      "input": "assignment-change-source.json",
+      "queries": "assignment-change-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "assignment-retract",
+      "input": "assignment-retract-source.json",
+      "queries": "assignment-retract-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "unknown-dependencies",
+      "input": "unknown-dependencies-source.json",
+      "queries": "unknown-dependencies-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "missing-evidence",
+      "input": "missing-evidence-source.json",
+      "queries": "missing-evidence-queries.json",
+      "missing_evidence_ids": [
+        "target-0"
+      ]
+    },
+    {
+      "id": "target-change",
+      "input": "target-change-source.json",
+      "queries": "target-change-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "target-retract",
+      "input": "target-retract-source.json",
+      "queries": "target-retract-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "ambiguous-target",
+      "input": "ambiguous-target-source.json",
+      "queries": "ambiguous-target-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "expired-target",
+      "input": "expired-target-source.json",
+      "queries": "expired-target-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "dependency-change",
+      "input": "dependency-change-source.json",
+      "queries": "dependency-change-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "process-complete",
+      "input": "process-complete-source.json",
+      "queries": "process-complete-queries.json",
+      "missing_evidence_ids": []
+    },
+    {
+      "id": "dependency-retract",
+      "input": "dependency-retract-source.json",
+      "queries": "dependency-retract-queries.json",
+      "missing_evidence_ids": []
+    }
+  ]
+}

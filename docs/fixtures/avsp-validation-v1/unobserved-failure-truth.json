@@ -1,0 +1,113 @@
+{
+  "session_id": "unobserved-failure",
+  "provenance": "synthetic",
+  "annotation_status": "author_draft",
+  "review_evidence": null,
+  "annotation_method": "Hand-authored from scenario narrative; no token encoder, decoder, or state reducer called. Not independent human annotation.",
+  "tasks": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": true,
+      "rationale": "シナリオでは発話開始後である。"
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": false,
+      "rationale": "シナリオでは発話終了後である。"
+    },
+    {
+      "query_id": "physical-failure-unobserved",
+      "at_sequence": 5,
+      "kind": "latest_grab_failed",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "作者シナリオでは把持失敗が起きたが観測ログには記録されていない。全方式とも不明とすべきで、真値の穴埋めは禁止。"
+    },
+    {
+      "query_id": "no-retry-in-ground-truth",
+      "at_sequence": 5,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": false,
+      "rationale": "作者シナリオでは未記録の試行1回のみ。観測から試行回数は判断不能。"
+    },
+    {
+      "query_id": "not-complete",
+      "at_sequence": 5,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "工程は中断中で完了していない。"
+    },
+    {
+      "query_id": "not-resumed",
+      "at_sequence": 5,
+      "kind": "resumed_after_pause",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "開始中から中断したところで、再開はまだ起きていない。"
+    }
+  ],
+  "state_queries": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": true
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": false
+    },
+    {
+      "query_id": "distance",
+      "at_sequence": 3,
+      "domain": "spatial",
+      "entity": "pair",
+      "field": "distance_m",
+      "expected": 2
+    },
+    {
+      "query_id": "operation",
+      "at_sequence": 5,
+      "domain": "operation",
+      "entity": "leg",
+      "field": "event",
+      "expected": null
+    },
+    {
+      "query_id": "process",
+      "at_sequence": 5,
+      "domain": "process",
+      "entity": "assembly",
+      "field": "state",
+      "expected": "paused"
+    }
+  ]
+}

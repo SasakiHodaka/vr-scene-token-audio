@@ -1,0 +1,16 @@
+{
+  "schema": "quest-video-operations/1",
+  "review_status": "pending",
+  "blinded_to_token_outputs": null,
+  "reviewer_id": null,
+  "session_id": null,
+  "clock_id": null,
+  "capture_sha256": null,
+  "video_sha256": null,
+  "capture_minus_video_s": null,
+  "clock_anchors": null,
+  "tolerance_s": null,
+  "alignment_basis": null,
+  "review_windows": [],
+  "operations": []
+}

@@ -1,0 +1,54 @@
+{
+  "provenance": "Small authored compatibility pilot. All events share the same synthetic boundary; observation sequence is preserved.",
+  "conditions": [
+    {
+      "id": "transcript",
+      "kinds": [],
+      "transcript_intent_only": true
+    },
+    {
+      "id": "task_and_manual",
+      "kinds": [
+        "pose",
+        "operation",
+        "process",
+        "relation"
+      ],
+      "shared_knowledge": true
+    },
+    {
+      "id": "without_observed_relations",
+      "kinds": [
+        "pose",
+        "operation",
+        "process"
+      ],
+      "shared_knowledge": true
+    },
+    {
+      "id": "without_manual",
+      "kinds": [
+        "pose",
+        "operation",
+        "process",
+        "relation"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "speaker_id": "learner",
+      "utterance_id": "mount",
+      "intent": "ask_mount_location",
+      "target": "bracket",
+      "required_root_groups": [
+        [
+          "fit/11"
+        ],
+        [
+          "fit/8"
+        ]
+      ]
+    }
+  ]
+}

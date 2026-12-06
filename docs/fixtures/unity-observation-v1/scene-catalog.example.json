@@ -1,0 +1,13 @@
+﻿{
+  "entries": [
+    {
+      "activity": "<確認したSDK工程名>",
+      "partPath": "<確認した部品の階層>",
+      "targetPath": "<確認した取付先の階層>",
+      "partLabel": "<認識する部品名>",
+      "targetLabel": "<取付先の表示名>",
+      "partAliases": [],
+      "finishOnCompletion": false
+    }
+  ]
+}

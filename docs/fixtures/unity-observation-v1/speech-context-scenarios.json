@@ -1,0 +1,171 @@
+[
+  {
+    "insert_before_session_end": [],
+    "queries": [
+      {
+        "id": "target-unknown-at-onset",
+        "sequence": 9,
+        "kind": "target",
+        "utterance": "S01",
+        "expected": null
+      },
+      {
+        "id": "target-confirmed",
+        "sequence": 10,
+        "kind": "target",
+        "utterance": "S01",
+        "expected": "P01"
+      },
+      {
+        "id": "phase-at-onset",
+        "sequence": 9,
+        "kind": "phase",
+        "utterance": "S01",
+        "expected": null
+      },
+      {
+        "id": "phase-after-target-confirmation",
+        "sequence": 10,
+        "kind": "phase",
+        "utterance": "S01",
+        "expected": "not_started"
+      },
+      {
+        "id": "phase-during",
+        "sequence": 16,
+        "kind": "phase",
+        "utterance": "S01",
+        "expected": "started"
+      },
+      {
+        "id": "phase-at-end",
+        "sequence": 21,
+        "kind": "phase",
+        "utterance": "S01",
+        "expected": "completed"
+      },
+      {
+        "id": "phase-at-reference",
+        "sequence": 23,
+        "kind": "phase",
+        "utterance": "S01",
+        "expected": "completed"
+      },
+      {
+        "id": "position-without-binding",
+        "sequence": 23,
+        "kind": "part",
+        "utterance": "S01",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "insert_before_session_end": [
+      {
+        "event_id": "fixture/direct",
+        "kind": "relation",
+        "relation_id": "direct",
+        "relation_kind": "refers_to_part",
+        "subject_id": "S01",
+        "target_id": "motor",
+        "source": "controlled_explicit_annotation",
+        "observed_at_s": 3.4,
+        "action": "add",
+        "known": true
+      }
+    ],
+    "queries": [
+      {
+        "id": "direct-part-before-binding",
+        "sequence": 21,
+        "kind": "part",
+        "utterance": "S01",
+        "expected": null
+      },
+      {
+        "id": "direct-part-at-reference",
+        "sequence": 24,
+        "kind": "part",
+        "utterance": "S01",
+        "expected": {
+          "part": "motor",
+          "position": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "insert_before_session_end": [
+      {
+        "event_id": "fixture/indirect",
+        "kind": "relation",
+        "relation_id": "indirect",
+        "relation_kind": "uses_part",
+        "subject_id": "P01",
+        "target_id": "motor",
+        "source": "controlled_explicit_annotation",
+        "observed_at_s": 3.4,
+        "action": "add",
+        "known": true
+      }
+    ],
+    "queries": [
+      {
+        "id": "unique-indirect-part",
+        "sequence": 24,
+        "kind": "part",
+        "utterance": "S01",
+        "expected": {
+          "part": "motor",
+          "position": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "insert_before_session_end": [
+      {
+        "event_id": "fixture/indirect",
+        "kind": "relation",
+        "relation_id": "indirect",
+        "relation_kind": "uses_part",
+        "subject_id": "P01",
+        "target_id": "motor",
+        "source": "controlled_explicit_annotation",
+        "observed_at_s": 3.4,
+        "action": "add",
+        "known": true
+      },
+      {
+        "event_id": "fixture/other",
+        "kind": "relation",
+        "relation_id": "other",
+        "relation_kind": "uses_part",
+        "subject_id": "P01",
+        "target_id": "board",
+        "source": "controlled_explicit_annotation",
+        "observed_at_s": 3.4099999999999997,
+        "action": "add",
+        "known": true
+      }
+    ],
+    "queries": [
+      {
+        "id": "ambiguous-indirect-part",
+        "sequence": 25,
+        "kind": "part",
+        "utterance": "S01",
+        "expected": null
+      }
+    ]
+  }
+]

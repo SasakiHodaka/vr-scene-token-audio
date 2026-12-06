@@ -1,0 +1,463 @@
+{
+  "schema": "context-author-queries/1",
+  "sessions": {
+    "failed-retry": {
+      "session_id": "failed-retry",
+      "annotation_status": "author_draft",
+      "basis": "Hand-authored source/scenario checks, not independent human annotations; never read by a producer.",
+      "queries": [
+        {
+          "query_id": "source-event",
+          "kind": "event",
+          "at_sequence": 5,
+          "event_id": "e5",
+          "field": "event",
+          "expected": "grab_failed"
+        },
+        {
+          "query_id": "speech-person",
+          "kind": "relation",
+          "at_sequence": 2,
+          "edge_id": "e2/spoken_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "process-source",
+          "kind": "relation",
+          "at_sequence": 1,
+          "edge_id": "e1/describes_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "operation-object",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": [
+            "object",
+            "leg"
+          ]
+        },
+        {
+          "query_id": "declared-process",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/belongs_to_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "temporal-after-speech",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/temporal/novice/u1",
+          "field": "value",
+          "expected": "after"
+        },
+        {
+          "query_id": "operation-person",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/performed_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "speech-target-unknown",
+          "kind": "relation",
+          "at_sequence": 9,
+          "edge_id": "u1/refers_to",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "no-future-operation",
+          "kind": "relation",
+          "at_sequence": 4,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        }
+      ]
+    },
+    "wrong-part": {
+      "session_id": "wrong-part",
+      "annotation_status": "author_draft",
+      "basis": "Hand-authored source/scenario checks, not independent human annotations; never read by a producer.",
+      "queries": [
+        {
+          "query_id": "source-event",
+          "kind": "event",
+          "at_sequence": 5,
+          "event_id": "e5",
+          "field": "event",
+          "expected": "grab"
+        },
+        {
+          "query_id": "speech-person",
+          "kind": "relation",
+          "at_sequence": 2,
+          "edge_id": "e2/spoken_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "process-source",
+          "kind": "relation",
+          "at_sequence": 1,
+          "edge_id": "e1/describes_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "operation-object",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": [
+            "object",
+            "motor"
+          ]
+        },
+        {
+          "query_id": "declared-process",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/belongs_to_process",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "temporal-after-speech",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/temporal/novice/u1",
+          "field": "value",
+          "expected": "after"
+        },
+        {
+          "query_id": "operation-person",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/performed_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "speech-target-unknown",
+          "kind": "relation",
+          "at_sequence": 11,
+          "edge_id": "u1/refers_to",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "no-future-operation",
+          "kind": "relation",
+          "at_sequence": 4,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        }
+      ]
+    },
+    "rework": {
+      "session_id": "rework",
+      "annotation_status": "author_draft",
+      "basis": "Hand-authored source/scenario checks, not independent human annotations; never read by a producer.",
+      "queries": [
+        {
+          "query_id": "source-event",
+          "kind": "event",
+          "at_sequence": 5,
+          "event_id": "e5",
+          "field": "event",
+          "expected": "grab"
+        },
+        {
+          "query_id": "speech-person",
+          "kind": "relation",
+          "at_sequence": 2,
+          "edge_id": "e2/spoken_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "process-source",
+          "kind": "relation",
+          "at_sequence": 1,
+          "edge_id": "e1/describes_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "operation-object",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": [
+            "object",
+            "leg"
+          ]
+        },
+        {
+          "query_id": "declared-process",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/belongs_to_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "temporal-after-speech",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/temporal/novice/u1",
+          "field": "value",
+          "expected": "after"
+        },
+        {
+          "query_id": "operation-person",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/performed_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "speech-target-unknown",
+          "kind": "relation",
+          "at_sequence": 12,
+          "edge_id": "u1/refers_to",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "no-future-operation",
+          "kind": "relation",
+          "at_sequence": 4,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        }
+      ]
+    },
+    "interrupt-resume": {
+      "session_id": "interrupt-resume",
+      "annotation_status": "author_draft",
+      "basis": "Hand-authored source/scenario checks, not independent human annotations; never read by a producer.",
+      "queries": [
+        {
+          "query_id": "source-event",
+          "kind": "event",
+          "at_sequence": 5,
+          "event_id": "e5",
+          "field": "event",
+          "expected": "grab"
+        },
+        {
+          "query_id": "speech-person",
+          "kind": "relation",
+          "at_sequence": 2,
+          "edge_id": "e2/spoken_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "process-source",
+          "kind": "relation",
+          "at_sequence": 1,
+          "edge_id": "e1/describes_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "operation-object",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": [
+            "object",
+            "leg"
+          ]
+        },
+        {
+          "query_id": "declared-process",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/belongs_to_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "temporal-after-speech",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/temporal/novice/u1",
+          "field": "value",
+          "expected": "after"
+        },
+        {
+          "query_id": "operation-person",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/performed_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "speech-target-unknown",
+          "kind": "relation",
+          "at_sequence": 11,
+          "edge_id": "u1/refers_to",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "no-future-operation",
+          "kind": "relation",
+          "at_sequence": 4,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        }
+      ]
+    },
+    "unobserved-failure": {
+      "session_id": "unobserved-failure",
+      "annotation_status": "author_draft",
+      "basis": "Hand-authored source/scenario checks, not independent human annotations; never read by a producer.",
+      "queries": [
+        {
+          "query_id": "source-event",
+          "kind": "event",
+          "at_sequence": 5,
+          "event_id": "e5",
+          "field": "event",
+          "expected": null
+        },
+        {
+          "query_id": "speech-person",
+          "kind": "relation",
+          "at_sequence": 2,
+          "edge_id": "e2/spoken_by",
+          "field": "target",
+          "expected": [
+            "actor",
+            "novice"
+          ]
+        },
+        {
+          "query_id": "process-source",
+          "kind": "relation",
+          "at_sequence": 1,
+          "edge_id": "e1/describes_process",
+          "field": "target",
+          "expected": [
+            "process",
+            "assembly"
+          ]
+        },
+        {
+          "query_id": "operation-object",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "declared-process",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/belongs_to_process",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "temporal-after-speech",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/temporal/novice/u1",
+          "field": "value",
+          "expected": null
+        },
+        {
+          "query_id": "operation-person",
+          "kind": "relation",
+          "at_sequence": 5,
+          "edge_id": "e5/performed_by",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "speech-target-unknown",
+          "kind": "relation",
+          "at_sequence": 6,
+          "edge_id": "u1/refers_to",
+          "field": "target",
+          "expected": null
+        },
+        {
+          "query_id": "no-future-operation",
+          "kind": "relation",
+          "at_sequence": 4,
+          "edge_id": "e5/acts_on",
+          "field": "target",
+          "expected": null
+        }
+      ]
+    }
+  }
+}

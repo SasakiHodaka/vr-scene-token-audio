@@ -1,0 +1,31 @@
+{
+  "provenance": "Author-declared expectations for the existing Unity automation scenario. Requests are revealed in order and expectations are used for scoring only.",
+  "requests": [
+    {"id":"inspect-mid-position","recipient":"operator","at_s":2,"query":{"kind":"state","domain":"object","entity":"motor","field":"position"}},
+    {"id":"review-mid-progress","recipient":"operator","at_s":2,"query":{"kind":"state","domain":"process","entity":"P01","field":"state"}},
+    {"id":"unexpected-speech-audit","recipient":"operator","at_s":2,"query":{"kind":"target","speech":"S01"}},
+    {"id":"supervisor-speech-audit","recipient":"supervisor","at_s":2,"query":{"kind":"target","speech":"S01"}},
+    {"id":"review-mid-attachment-count","recipient":"operator","at_s":2,"query":{"kind":"count","object":"motor","action":"attach"}},
+    {"id":"repeat-mid-speech-audit","recipient":"operator","at_s":2,"query":{"kind":"target","speech":"S01"}},
+    {"id":"inspect-final-position","recipient":"operator","at_s":"final","query":{"kind":"state","domain":"object","entity":"motor","field":"position"}},
+    {"id":"review-final-operation","recipient":"operator","at_s":"final","query":{"kind":"state","domain":"operation","entity":"motor","field":"last_action"}},
+    {"id":"audit-final-history","recipient":"operator","at_s":"final","query":{"kind":"history","object":"motor"}},
+    {"id":"review-earlier-hold","recipient":"operator","at_s":1,"query":{"kind":"count","object":"motor","action":"grab"}},
+    {"id":"audit-withdrawn-assignment","recipient":"supervisor","at_s":"final","query":{"kind":"assigned","worker":"B"}},
+    {"id":"inspect-unobserved-tool","recipient":"operator","at_s":"final","query":{"kind":"state","domain":"object","entity":"unobserved-tool","field":"position"}}
+  ],
+  "expected": {
+    "inspect-mid-position":{"status":"known","value":{"x":2,"y":0,"z":0}},
+    "review-mid-progress":{"status":"known","value":"started"},
+    "unexpected-speech-audit":{"status":"known","value":"P01"},
+    "supervisor-speech-audit":{"status":"known","value":"P01"},
+    "review-mid-attachment-count":{"status":"known","value":0},
+    "repeat-mid-speech-audit":{"status":"known","value":"P01"},
+    "inspect-final-position":{"status":"known","value":{"x":3,"y":0,"z":0}},
+    "review-final-operation":{"status":"known","value":"attach"},
+    "audit-final-history":{"status":"known","value":["grab","release","attach"]},
+    "review-earlier-hold":{"status":"known","value":1},
+    "audit-withdrawn-assignment":{"status":"unknown","value":null},
+    "inspect-unobserved-tool":{"status":"unknown","value":null}
+  }
+}

@@ -1,0 +1,28 @@
+﻿<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Token 構成比較デモ</title>
+<style>
+body{margin:0;background:#eef3f4;color:#172d35;font:18px/1.5 "Yu Gothic","Meiryo",sans-serif}main{max-width:920px;padding:4vw;margin:auto}h1{line-height:1.25}fieldset,table{background:white;border:1px solid #99b1b7;width:100%;box-sizing:border-box}fieldset{padding:1rem}label{margin-right:1rem}select{font:inherit}table{margin-top:1.5rem;border-collapse:collapse}td,th{padding:.6rem;border-bottom:1px solid #c5d1d4;text-align:left}th{color:#17535e}
+</style>
+<main><h1>同じ取付累計を、どこまで確認できるか</h1><p>保存Questログの区間463を再生。区間448の欠落をオフラインで模擬する。</p>
+<fieldset><legend>受信条件と保持方式</legend>
+<label><input type="checkbox" id="gap">区間448を欠落させる</label>
+<label>構成 <select id="mode"><option value="events">イベント履歴</option><option value="count">累計値と根拠ID</option><option value="both">累計と区間イベント</option></select></label>
+</fieldset>
+<table aria-live="polite"><thead><tr><th>照会</th><th>結果</th></tr></thead>
+<tbody><tr><td>受信済み取付イベント</td><td id="received"></td></tr>
+<tr><td>取付累計</td><td id="answer"></td></tr>
+<tr><td>最新区間の取付の観測番号</td><td id="local"></td></tr>
+<tr><td>開始からの独立再計算</td><td id="audit"></td></tr></tbody></table>
+</main><script>
+const data={"at": 463, "missing": 448, "count": 62, "lost": [92021, 92026], "latest": [95199, 95204]};
+const field=id=>document.getElementById(id);
+function render(){
+  const gap=field("gap").checked, mode=field("mode").value, hasEvents=mode!=="count", summary=mode!=="events";
+  field("received").textContent=hasEvents ? (data.count-(gap?data.lost.length:0))+"件" : "個別イベントは保持しない";
+  field("answer").textContent=summary||!gap ? data.count+"件" : "保留（履歴が不完全）";
+  field("local").textContent=hasEvents ? data.latest.join("・") : "取得不可（元イベントが必要）";
+  field("audit").textContent=hasEvents&&!gap ? data.count+"件（全イベントから再計算）" : "保留（"+(!hasEvents?"元イベントが必要":"区間 "+data.missing+" が不足") + "）";
+}
+for(const id of ["gap","mode"])field(id).addEventListener("change",render);
+render();
+</script></html>

@@ -1,0 +1,12 @@
+{
+  "catalog_complete": true,
+  "catalog_version": "automation-workflow/1",
+  "catalog_basis": "Author-declared complete three-phase workflow for the automated Unity fixture only; not a real drone workflow validation",
+  "audio_route": {
+    "speaker": "A",
+    "listener": "B",
+    "utterance": "S01",
+    "spatial_max_age_s": 3,
+    "speech_max_age_s": 3
+  }
+}

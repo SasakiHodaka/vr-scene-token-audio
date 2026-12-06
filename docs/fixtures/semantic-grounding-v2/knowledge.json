@@ -1,0 +1,22 @@
+{
+  "version": "fitting-manual-v1",
+  "parts": {
+    "bracket": {
+      "aliases": [
+        "ブラケット"
+      ],
+      "phase": "fit-bracket",
+      "mount": "panel-port",
+      "basis": "authored manual"
+    },
+    "clip": {
+      "aliases": [
+        "クリップ",
+        "クリップ部品"
+      ],
+      "phase": "fit-bracket",
+      "mount": "panel-port",
+      "basis": "authored manual"
+    }
+  }
+}

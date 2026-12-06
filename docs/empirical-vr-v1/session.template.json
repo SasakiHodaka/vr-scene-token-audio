@@ -1,0 +1,33 @@
+{
+  "schema": "empirical-vr-session/1",
+  "review_status": "draft",
+  "session_label": "",
+  "capture_sha256": "",
+  "config_sha256": "",
+  "reference_sha256": "",
+  "participants": {
+    "vr_operator": "",
+    "pc_collaborator": ""
+  },
+  "human_operation": {
+    "attested": false,
+    "attested_by": "",
+    "evidence_refs": []
+  },
+  "clock_alignment": {
+    "capture_clock_id": "",
+    "offset_s": null,
+    "max_error_s": null,
+    "basis": "",
+    "evidence_ref": ""
+  },
+  "evidence": {
+    "evidence-1": {
+      "path": "",
+      "sha256": "",
+      "kind": "video_or_independent_sdk_record",
+      "origin": "independent_observation",
+      "derived_from_token": false
+    }
+  }
+}

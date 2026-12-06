@@ -1,0 +1,10 @@
+{
+  "session_id": "replace-with-current-capture-session-id",
+  "task": "replace-with-verified-fusion-phase-id",
+  "task_label": "Mount the board",
+  "part": "replace-with-verified-board-id",
+  "part_label": "Board",
+  "target": "replace-with-verified-attachment-point-id",
+  "target_label": "Board mounting point",
+  "basis": "Record how the phase, part and intended socket were confirmed in the training scene"
+}

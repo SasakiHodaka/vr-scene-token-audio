@@ -1,0 +1,63 @@
+{
+  "provenance": "Authored synthetic fitting, labels specified independently of projection outputs.",
+  "conditions": [
+    {
+      "id": "transcript",
+      "kinds": [],
+      "transcript_intent_only": true
+    },
+    {
+      "id": "task_context",
+      "kinds": [
+        "pose",
+        "operation",
+        "process",
+        "relation"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "speaker_id": "learner",
+      "utterance_id": "mount",
+      "intent": "ask_mount_location",
+      "target": "bracket",
+      "required_root_groups": [
+        [
+          "fit/11"
+        ],
+        [
+          "fit/8"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "ambiguous",
+      "intent": "ask_mount_location",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "novel",
+      "intent": "ask_mount_location",
+      "target": "bracket",
+      "required_root_groups": [
+        [
+          "fit/19"
+        ],
+        [
+          "fit/8"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "progress",
+      "intent": "ask_progress",
+      "target": null,
+      "required_root_groups": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"basis":"Author-declared assignment for synthetic assembly scenarios only; not expert-reviewed drone workflow.","object_process":{"leg":"assembly"},"provenance":"synthetic","requires":[],"scope":{"actors":["novice"],"objects":["leg","motor","body","wrong-hub"],"processes":["assembly"],"spatial_pairs":["pair"]},"version":"context-synthetic-catalog/1"}

@@ -1,0 +1,135 @@
+{
+  "session_id": "rework",
+  "provenance": "synthetic",
+  "annotation_status": "author_draft",
+  "review_evidence": null,
+  "annotation_method": "Hand-authored from scenario narrative; no token encoder, decoder, or state reducer called. Not independent human annotation.",
+  "tasks": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": true,
+      "rationale": "シナリオでは発話開始後である。"
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": false,
+      "rationale": "シナリオでは発話終了後である。"
+    },
+    {
+      "query_id": "first-complete",
+      "at_sequence": 7,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "一度目の完了通知後。"
+    },
+    {
+      "query_id": "reopened",
+      "at_sequence": 9,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "取り外し後に工程管理が開始中へ戻した。"
+    },
+    {
+      "query_id": "complete-again",
+      "at_sequence": 12,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "再取付と二度目の完了通知後。"
+    },
+    {
+      "query_id": "second-grab",
+      "at_sequence": 10,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "同部品を再度把持した。"
+    },
+    {
+      "query_id": "detached",
+      "at_sequence": 8,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": false,
+      "rationale": "完了後の取り外しを保持する必要がある。"
+    },
+    {
+      "query_id": "reattached",
+      "at_sequence": 11,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": true,
+      "rationale": "同じbodyへ再取付した。"
+    }
+  ],
+  "state_queries": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": true
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": false
+    },
+    {
+      "query_id": "distance",
+      "at_sequence": 3,
+      "domain": "spatial",
+      "entity": "pair",
+      "field": "distance_m",
+      "expected": 2
+    },
+    {
+      "query_id": "operation",
+      "at_sequence": 8,
+      "domain": "operation",
+      "entity": "leg",
+      "field": "event",
+      "expected": "detach"
+    },
+    {
+      "query_id": "process",
+      "at_sequence": 9,
+      "domain": "process",
+      "entity": "assembly",
+      "field": "state",
+      "expected": "started"
+    }
+  ]
+}

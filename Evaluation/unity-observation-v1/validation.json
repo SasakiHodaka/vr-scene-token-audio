@@ -1,0 +1,43 @@
+{
+  "python_tests_passed": 155,
+  "research_unity": {
+    "research-editmode": {
+      "passed": 69,
+      "total": 69,
+      "sha256": "1dd05130d74b4c34819266885b50029ca28809d901ccfa824d960bac582f0905"
+    },
+    "research-playmode": {
+      "passed": 19,
+      "total": 19,
+      "sha256": "6d1751eba035bd1968bc11471526c7434b613cb294e89e36677a68cfb2fa3dcd"
+    }
+  },
+  "installed_source_sha256": {
+    "C:\\Users\\acd-pc67\\Downloads\\fusion-vr-training-2.0.6\\Assets\\SceneTokenResearchIntegration\\Runtime\\Research\\SceneObservationRecorder.cs": "63592aa5cef22d094abc57108001a90aaddfe638ec5a544e7a360cafa8133850",
+    "C:\\Users\\acd-pc67\\Downloads\\fusion-vr-training-2.0.6\\Assets\\SceneTokenResearchIntegration\\Runtime\\Research\\SceneTokenCaptureAdapter.cs": "a23ee694f57c3167a0769a1247c4107fd2b873fc17cacb03c56bfb81a40b79c5",
+    "C:\\Users\\acd-pc67\\Downloads\\fusion-vr-training-2.0.6\\Assets\\SceneTokenResearchIntegration\\Tests\\PlayMode\\SceneTokenCaptureAdapterTests.cs": "38f3a4ea6bc46bcbe8f544224148fc103142b4c7e3bae2eba084195bc729c468"
+  },
+  "module_backup_sha256": "0c65db9a1805a92e150c3cd64e1e39c67d6ab18b9bd3414ef70d1d1b7165ac8a",
+  "new_human_vr_capture_performed": false,
+  "automation_source_sha256": "3ce8d6433dc1850aa4e10b90c2b25932d860128390ea99a0b9c23425dc4b0c6e",
+  "archive_source_sha256": "f564a09413ecdd4325ccffab941e3ded54ef81ba9b21eaf1a99600f291c8ce30",
+  "audio_algorithm_modified": false,
+  "native_scene_or_sdk_modified": false,
+  "capture-editmode": {
+    "passed": 2,
+    "total": 2,
+    "sha256": "666ed57aed991e2609afc70988dd79cc9d4635c746db35ada84ab4db4e48b857"
+  },
+  "capture-playmode": {
+    "passed": 17,
+    "total": 17,
+    "sha256": "d294f074da38896ba7fc15db6c4590bd03ac2ce19ea8a30519183d9c428a7bfc"
+  },
+  "source_sha256": {
+    "Assets\\Scripts\\SceneTokenAudio\\Capture\\SceneObservationRecorder.cs": "63592aa5cef22d094abc57108001a90aaddfe638ec5a544e7a360cafa8133850",
+    "Assets\\Tests\\PlayMode\\SceneObservationCaptureTests.cs": "1c77a886d80ef82c08937d669fd923e4b6834501d2dc08caec4be8b224e8627d",
+    "Assets\\Tests\\PlayMode\\UnityObservationAudioTests.cs": "43a639c6c06cc6b6fe82ba1ea678bf253f1d47a4dc48a2eb35c3b77ff851c5cb",
+    "Integrations\\UnityCapture\\SceneTokenCaptureAdapter.cs": "a23ee694f57c3167a0769a1247c4107fd2b873fc17cacb03c56bfb81a40b79c5",
+    "Integrations\\UnityCapture\\Tests\\SceneTokenCaptureAdapterTests.cs": "38f3a4ea6bc46bcbe8f544224148fc103142b4c7e3bae2eba084195bc729c468"
+  }
+}

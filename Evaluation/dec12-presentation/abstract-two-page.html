@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>VR遠隔協調作業に向けたScene Tokenの構成と復元</title>
+<style>
+@page { size:A4; margin:16mm 18mm; column-count:2; column-gap:7mm; @bottom-right { content:counter(page) " / " counter(pages); font:8pt sans-serif } }
+*{box-sizing:border-box}
+body{margin:0;color:#17202a;font:10pt/1.36 "Yu Gothic","Meiryo",sans-serif}
+h1{font-size:16pt;line-height:1.38;margin:0 0 4mm;text-align:center;column-span:all}
+.meta{text-align:center;color:#536172;font-size:9pt;margin:0 0 3mm;column-span:all}
+h2{font-size:12pt;margin:2.2mm 0 .8mm;border-bottom:1px solid #b2c0ce;padding-bottom:.5mm} h3{font-size:10pt;display:block;margin:1.2mm 0 .3mm;break-after:avoid;break-inside:avoid}
+p{margin:0;line-height:1.5;text-align:justify;display:inline} p+p::before{content:"　"} h2{display:block}
+.cols{column-count:2;column-gap:5mm;column-fill:auto}
+h2{break-after:avoid; break-inside:avoid}
+.diagram,tr,table{break-inside:avoid}
+.figure{display:grid;grid-template-columns:1fr auto 1.22fr auto 1fr;align-items:center;gap:0.8mm;margin:2mm 0 0.5mm}
+.node{border:1px solid #9eafbf;background:#f0f5f9;padding:.7mm;text-align:left;font-size:7.5pt;line-height:1.2}
+.caption,caption{font-size:8pt;text-align:center;color:#435266} caption{caption-side:top;margin-bottom:1mm} .flow{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:.7mm;text-align:left;font-size:7.5pt;line-height:1.2} .flow .node{font-size:7.5pt}.arrow{font-size:14pt;font-weight:bold;text-align:center;color:#36556b}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm}.lane{border:1px solid #b2c0ce;padding:1mm;display:grid;gap:.8mm}.diagram{margin:.5mm 0}
+table{border-collapse:collapse;width:100%;font-size:8pt;line-height:1.25;margin:1mm 0 1.5mm}
+th,td{border-bottom:1px solid #b7c5ce;padding:.7mm;text-align:left;vertical-align:top}
+th{background:#e9f0f5}
+.ref{font-size:8.7pt;line-height:1.5;display:block;margin:0 0 .5mm}
+a{color:inherit}
+.pagesheet{display:block; column-count:2; column-gap:7mm; column-fill:auto}
+.pagesheet article{display:contents}
+</style>
+<h1>VR遠隔協調作業(意味的空間音声・通信手法)のための<br>Scene Tokenの構成</h1>
+<div class="meta">研究概要草稿　｜　氏名・学籍番号・指導教員は提出版で記入</div>
+<div class="pagesheet"><article>
+<h2>1．はじめに</h2>
+<p>近年，VR作業の記録から物体の動きや作業の区切りを捉え，再生や分析に使う研究が進んでいる[2]。遠隔協調作業では，部品の位置，操作の履歴，工程の進行を共有する必要がある。ところが，位置を知る問いと，取付の経緯を知る問いでは必要な記録が異なる。生ログをそのまま共有すると，受信側が異なるログを照合する必要があり，情報を減らしすぎると回答の根拠が失われる。そこで本研究では，ドローン組立ログからScene Tokenを構成し，目的に応じて必要な情報と根拠を選ぶ方法を検討する。</p>
+<h2>2．従来研究</h2>
+<p>Choiら[2]は，VR組立記録を再利用しやすい作業単位に分けるため，部品の接続関係を時系列のシーングラフとして記録し，中心部品の更新や部品群の形成を手掛かりに作業境界を自動検出した．利用者が判断した境界との比較により，適応的な再生に使える可能性を示している．山田ら[1]は，遠隔協調作業で共有視野を見ながら対象を指す場面を扱い，移動速度や通信遅延が指示語の発話と相手の指示対象の認識にどう関わるかを調べた．この研究は発話と空間上の対象の対応が状況に左右されることを扱うが，作業ログ全体を後から照会・復元するデータ構成は対象としていない．Liら[3]のDeepSC-Sは，音声から伝達に重要な特徴をニューラルネットワークで学習し，符号化と通信路の影響への対応を一体で行う音声通信方式である．従来通信方式とのシミュレーション比較で，特に通信品質が低い条件での音声復元性能を示した．これらに対し本研究は，空間・操作・工程・発話の観測を時間区間ごとのScene Tokenに関連付け，作業上の照会に必要な状態・イベント・根拠を選択して復元する構成を検討する．</p>
+<h2>3．提案手法</h2>
+<h3>3.1　Scene Tokenの定義と構成</h3>
+<p>Scene Tokenとは，VR作業の一区間の状況を，状態・イベント・関係・根拠で表す情報単位である。本実装では固定長の区間に分割する。区間ごとに分けることで，必要な範囲を選んで受信し，その時点の状態と過去の操作を別々に照会できる。各TokenはセッションID，区間番号，対象IDを持ち，連続するTokenは同じセッションと対象IDで結び付く。</p>
+<table><caption>表1　Scene Tokenの論理構成</caption><tr><th>要素</th><th>内容</th></tr>
+<tr><td>メタデータ</td><td>セッション・区間・対象ID・座標系</td></tr>
+<tr><td>状態</td><td>部品位置・取付状態・工程状態</td></tr>
+<tr><td>イベント</td><td>把持・解放・取付・工程変化・発話区間</td></tr>
+<tr><td>関係</td><td>部品と取付先，発話と対象など，観測された対応</td></tr>
+<tr><td>根拠・参照</td><td>観測ID，取得元，WAVのファイル名・ハッシュ</td></tr></table>
+<p>表は論理構成を示す。実装上，根拠となる観測行は共有表に一度だけ保存し，Tokenから観測IDで参照する。関係が観測されていない場合は値を作らず，未確定として扱う。</p>
+<h3>3.2　異種情報の関連付け</h3>
+<p>Unityの観測ログには部品・取付先の位置，操作，工程状態，発話マーカーが記録される。session_idとclock_idで同一収録を確認し，対象IDで部品・工程・発話を識別する。event_idは各観測の根拠となり，取付イベントのtarget_idは取付先を示す。音声はWAVとして別に保存し，発話IDとファイルのハッシュで対応させる。発話と部品，操作と工程の関係は明示的な記録がある場合だけTokenに含める。</p>
+</article><article>
+<h3>3.3　利用目的に応じた構成</h3>
+<p>利用目的は受信側の照会項目として指定する。今回の評価では，照会項目と必要情報の対応を事前に定めたルールで構成を選ぶ。位置には対象部品の位置状態，操作履歴には対象部品の把持・解放・取付イベント，工程には対象工程の状態，作業経緯には関連するイベントを選ぶ。複数の情報を要する照会では，該当する情報集合を統合する。これは動的な最適化探索ではなく，目的別の固定ルールによる選択である。根拠行は共有参照し，位置は各区間と操作・工程イベント前に必要な最新値を保持する。</p>
+<h3>3.4　Tokenからの復元</h3>
+<p>受信側は対象IDと照会項目を使い，該当するTokenの状態またはイベントを読む。位置や工程は状態から，操作回数や経緯はイベント列から復元し，回答には根拠の観測IDを添える。対象や根拠が見つからない場合，矛盾する場合，必要な履歴が不足する場合は保留する。元ログとWAVはTokenが参照する原資料であり，今回の評価では完全な保存ログからTokenを作成した。独立した関係を後処理で補うことはしない。</p>
+<h2>4．システム構成</h2>
+<div class="diagram"><div class="flow">
+<div class="node"><b>Unity作業シーン</b><br>初心者がVRで組立（想定）<br>位置・操作・工程 → JSONL<br>音声 → WAV＋発話ID</div>
+<div class="arrow">→</div>
+<div class="node"><b>保存データ／Token構成器</b><br>JSONL＋WAVを入力<br>区間化 → 状態・イベント整理<br>目的別選択 → 根拠を共有参照</div>
+<div class="arrow">→</div>
+<div class="node"><b>受信側</b><br>熟練者がPCで確認（想定）<br>照会 → 状態・イベントを復元<br>回答＋根拠ID／不足時保留</div>
+</div><div class="caption">図1　VR作業の記録からScene Tokenを生成し，PC側で作業状況を確認する想定構成</div></div>
+<h3>4.1　データ取得と保存</h3>
+<p>今回使用したのはUnityのドローン組立ログと保存音声であり，Quest上の初心者とPC上の熟練者を接続した実験ではない。想定する利用場面は，初心者がVRで組立を行い，熟練者がPCで作業状況を確認する構成である。現状の収録では手動発話マーカーを用いており，音声との厳密な同期は未確認である。</p>
+<h3>4.2　構成と受信</h3>
+<p>Token構成器は保存ログを読み，セッションと対象を照合したうえで区間ごとの状態とイベントを作る。目的別ルールが必要項目を選び，根拠観測を共有参照表にまとめる。受信側は照会項目に合う状態・イベントを復元し，観測IDから根拠を確認する。図のモジュールは機能上の区分であり，実装クラスやプロセスの分割を示すものではない。</p>
+<h3>4.3　実収録から作ったTokenの例</h3>
+<p>収録Aの一Tokenには，部品Aの取付と取付先B，工程Cの開始が記録されていた。Tokenは各イベントを別の観測IDで保持する。取付と工程開始が同じ区間にあることは分かるが，取付が工程Cに属する関係は記録されていないため未確定である。この収録の発話開始と終了は発話IDで結ばれ，WAVを参照する。音声から発話内容や対象を確定できなかったため，実データでは保留する。A・B・Cは説明用の名称である。</p>
+<h2>5．評価実験</h2>
+<p>保存ログA（92 Token）と保存ログB（138 Token）を使用した。Aは生ログ，Bは全観測を構造化したToken，Cは必要情報の選択と根拠の共有参照を行うTokenである。</p>
+<table><caption>表2　構成別データ量（MB）</caption><tr><th>収録</th><th>A</th><th>B</th><th>C</th></tr><tr><td>ログA</td><td>37.40</td><td>53.02</td><td>11.90</td></tr><tr><td>ログB</td><td>57.98</td><td>81.69</td><td>15.43</td></tr></table>
+<p>位置29,616件，既知の工程状態432件，操作32件，根拠ID30,080件は，3条件とも元ログと一致した。CはAより68.2～73.4%，Bより77.6～81.1%小さかった。6種類の目的別構成は，全情報版と同じ回答または保留を返した。位置を間引いたログAでは，直前値で補うと297点で差が生じ，最大差は24.6 cmだった。両収録の発話対象は根拠不足で保留した。</p>
+<h2>6．今後の予定</h2>
+<p>初心者がVRで作業し，熟練者がPCで確認する想定環境を構築し，役割間で作業状況を共有できるか評価する。作業映像と音声に独立注釈を付け，発話対象を含む復元精度と保留の妥当性を調べる。さらに，位置の保存頻度と収録中の処理負荷を測定する。</p>
+<h2>参考文献</h2>
+<p class="ref">[1] 遠隔視野共有協調作業における移動速度と通信遅延の影響，日本VR学会論文誌，30(1)，105–115，2025．</p>
+<p class="ref">[2] Choi et al., “Task Breakpoint Generation using Origin-Centric Graph in Virtual Reality Recordings for Adaptive Playback,” IEEE TVCG, 32(5), 3283–3292, 2026.</p>
+<p class="ref">[3] Weng et al., “Semantic Communications for Speech Signals,” arXiv:2012.05369, 2021.</p>
+</article></div></html>

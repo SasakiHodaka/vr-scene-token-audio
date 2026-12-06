@@ -1,0 +1,14 @@
+[
+  {"id":"S1-a","scene":"S1","deadline":3,"facts":{"part":"motor","position":"left"},"expected":["motor","left"]},
+  {"id":"S1-b","scene":"S1","deadline":3,"facts":{"part":"motor","position":"right"},"expected":["motor","right"]},
+  {"id":"S2-a","scene":"S2","deadline":3,"facts":{"prerequisite":"P01","complete":true},"expected":"ready"},
+  {"id":"S2-b","scene":"S2","deadline":3,"facts":{"prerequisite":"P01","complete":false},"expected":"wait"},
+  {"id":"S3-a","scene":"S3","deadline":3,"facts":{"failure_history":[false,true,true]},"expected":"ask_cause"},
+  {"id":"S3-b","scene":"S3","deadline":3,"facts":{"failure_history":[true,false,true]},"expected":"hint"},
+  {"id":"S4-a","scene":"S4","deadline":3,"facts":{"level":"experienced","prior_independent_success":true},"expected":"watch"},
+  {"id":"S4-b","scene":"S4","deadline":3,"facts":{"level":"novice","prior_independent_success":true},"expected":"prompt"},
+  {"id":"S5-a","scene":"S5","deadline":1,"facts":{"urgent":true},"arrival":{"urgent":1},"expected":"relay"},
+  {"id":"S5-b","scene":"S5","deadline":1,"facts":{"urgent":true},"arrival":{"urgent":2},"expected":"hold"},
+  {"id":"S6-a","scene":"S6","deadline":3,"facts":{"assignee":"A","prerequisite":"P01"},"expected":["A","P01"]},
+  {"id":"S6-b","scene":"S6","deadline":3,"facts":{"assignee":"B","prerequisite":"P01"},"expected":["B","P01"]}
+]

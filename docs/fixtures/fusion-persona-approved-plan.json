@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "unity-assembly-plan/1.0",
+  "planId": "learner-drone-grounded-persona-pilot",
+  "requireAssemblyComplete": false,
+  "steps": [
+    {
+      "id": "attach-leg",
+      "sourceTag": "Leg_Magnet_For_Lower_Body",
+      "targetTag": "Lower_Body_Magnet_For_Leg",
+      "dependsOn": []
+    }
+  ]
+}

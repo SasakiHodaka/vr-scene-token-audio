@@ -1,0 +1,133 @@
+{
+  "session_id": "interrupt-resume",
+  "provenance": "synthetic",
+  "annotation_status": "author_draft",
+  "review_evidence": null,
+  "annotation_method": "Hand-authored from scenario narrative; no token encoder, decoder, or state reducer called. Not independent human annotation.",
+  "tasks": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": true,
+      "rationale": "シナリオでは発話開始後である。"
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": false,
+      "rationale": "シナリオでは発話終了後である。"
+    },
+    {
+      "query_id": "not-resumed",
+      "at_sequence": 6,
+      "kind": "resumed_after_pause",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "工程は中断したがまだ再開していない。"
+    },
+    {
+      "query_id": "resumed",
+      "at_sequence": 8,
+      "kind": "resumed_after_pause",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "中断後に開始中へ戻った。"
+    },
+    {
+      "query_id": "grabbed-again",
+      "at_sequence": 9,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "中断前と再開後に把持した。"
+    },
+    {
+      "query_id": "pause-not-complete",
+      "at_sequence": 6,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "中断を完了扱いしない。"
+    },
+    {
+      "query_id": "attach-not-complete",
+      "at_sequence": 10,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "取付時点では工程完了通知前。"
+    },
+    {
+      "query_id": "complete",
+      "at_sequence": 11,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "工程完了通知後。"
+    }
+  ],
+  "state_queries": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": true
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": false
+    },
+    {
+      "query_id": "distance",
+      "at_sequence": 3,
+      "domain": "spatial",
+      "entity": "pair",
+      "field": "distance_m",
+      "expected": 2
+    },
+    {
+      "query_id": "operation",
+      "at_sequence": 9,
+      "domain": "operation",
+      "entity": "leg",
+      "field": "event",
+      "expected": "grab"
+    },
+    {
+      "query_id": "process",
+      "at_sequence": 6,
+      "domain": "process",
+      "entity": "assembly",
+      "field": "state",
+      "expected": "paused"
+    }
+  ]
+}

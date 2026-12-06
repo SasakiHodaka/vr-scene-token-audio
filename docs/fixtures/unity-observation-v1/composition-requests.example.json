@@ -1,0 +1,29 @@
+{
+  "session_id": "replace-with-capture-session-id",
+  "exhaustive": false,
+  "cases": [
+    {
+      "id": "progress",
+      "at": 12,
+      "request": {"question": "progress", "task": "replace-with-sdk-process-id"},
+      "context": {
+        "trial_id": "replace-with-recording-trial-id",
+        "work": "ドローン組立",
+        "person_id": "仮名ID",
+        "role": "支援者",
+        "skill": "未確認",
+        "skill_basis": "未測定",
+        "stage": "取付後",
+        "purpose": "次の工程に移れるか確認する",
+        "requirement_source": "実際の発言、観察、または研究者設定の別を記録",
+        "recording_time": "映像上の照合時刻"
+      }
+    },
+    {"id": "operations", "at": 12, "request": {"question": "operations", "part": "replace-with-part-id"}},
+    {"id": "reattach", "at": 12, "request": {"question": "reattach", "part": "replace-with-part-id"}},
+    {"id": "speech-target", "at": 12, "request": {"question": "speech-target", "utterance": "replace-with-utterance-id"}},
+    {"id": "speech-context", "at": 12, "request": {"question": "speech-context", "utterance": "replace-with-utterance-id"}},
+    {"id": "join", "at": 12, "request": {"question": "join", "task": "replace-with-sdk-process-id", "part": "replace-with-part-id"}},
+    {"id": "position", "at": 12, "request": {"question": "position", "part": "replace-with-part-id"}}
+  ]
+}

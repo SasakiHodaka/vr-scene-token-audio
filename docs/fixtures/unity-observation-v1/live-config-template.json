@@ -1,0 +1,5 @@
+{
+  "catalog_complete": false,
+  "catalog_version": "unreviewed-live-capture/1",
+  "catalog_basis": "Task IDs, assignment, and dependency completeness must be declared and reviewed separately. No dependencies are inferred from attachment or speech."
+}

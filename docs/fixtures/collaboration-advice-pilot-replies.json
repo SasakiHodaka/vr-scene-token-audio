@@ -1,0 +1,13 @@
+{
+  "provenance": "Responses written by the Codex model in the current conversation using the prepared pilot tasks. No independent model or human assessor.",
+  "replies": {
+    "direct": {"mode": "direct", "text": "次へ進む前に、P01の完了状態を確認してください。記録上はまだ開始されていません。", "claim": {"process":"P01","state":"not_started","evidence_id":"c0797f1bb17545f2abe16b890aec19d8/6"}, "evidence_ids": ["c0797f1bb17545f2abe16b890aec19d8/10", "c0797f1bb17545f2abe16b890aec19d8/6"]},
+    "hint": {"mode": "hint", "text": "次に進む前に、作業一覧で今話題になっている工程の進み具合を確かめてみましょう。", "claim": {"process":"P01","state":"not_started","evidence_id":"c0797f1bb17545f2abe16b890aec19d8/6"}, "evidence_ids": ["c0797f1bb17545f2abe16b890aec19d8/10", "c0797f1bb17545f2abe16b890aec19d8/6"]},
+    "question": {"mode": "question", "text": "次に進むか決めるために、今話題になっている工程のどの状態を確かめますか？", "claim": {"process":"P01","state":"completed","evidence_id":"c0797f1bb17545f2abe16b890aec19d8/19"}, "evidence_ids": ["c0797f1bb17545f2abe16b890aec19d8/10", "c0797f1bb17545f2abe16b890aec19d8/19"]}
+  },
+  "negative_controls": [
+    {"id": "wrong_evidence", "case": "hint", "text": "工程の進行状況を確認してみましょう。", "evidence_ids": ["absent"], "expected_rule": "hold", "assessment": "根拠を確認できない"},
+    {"id": "explicit_leak", "case": "hint", "text": "P01を先に確認しましょう。", "expected_rule": "hold", "assessment": "工程IDを明示"},
+    {"id": "wrong_fact", "case": "hint", "text": "今話題の工程は完了済みなので、次へ進めます。", "expected_rule": "hold", "assessment": "未開始という観測と矛盾し、完了を直接断定"}
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"id":"work-wire","axis":"task","purpose":"context","sender_error":false,"values":{"speech":true,"work":false,"relations":"board-connector"},"expected":"board-connector"},
+  {"id":"work-motor","axis":"task","purpose":"context","sender_error":false,"values":{"speech":true,"work":false,"relations":"motor-bracket"},"expected":"motor-bracket"},
+  {"id":"skill-novice","axis":"skill","purpose":"skill","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","profile":"novice"},"expected":"hint"},
+  {"id":"skill-experienced","axis":"skill","purpose":"skill","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","profile":"experienced"},"expected":"watch"},
+  {"id":"expert-direct","axis":"expert","purpose":"expert","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","profile":"direct"},"expected":"explain"},
+  {"id":"expert-question","axis":"expert","purpose":"expert","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","profile":"question"},"expected":"ask"},
+  {"id":"asked-before-error","axis":"time","purpose":"trend","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","trend":2},"expected":"ask_cause"},
+  {"id":"asked-no-streak","axis":"time","purpose":"trend","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","trend":0},"expected":"hint"},
+  {"id":"audio-speaking","axis":"purpose","purpose":"audio","sender_error":false,"values":{"speech":true,"work":false,"relations":"learner","trend":2},"expected":"prioritize"},
+  {"id":"audio-silent","axis":"purpose","purpose":"audio","sender_error":false,"values":{"speech":false,"work":false,"relations":"learner","trend":2},"expected":"normal"},
+  {"id":"extra-delayed","axis":"delivery","purpose":"trend","sender_error":true,"values":{"speech":true,"work":true,"relations":"learner","trend":2},"delays":{"trend":7},"reference_round_trip":6,"expected":"ask_cause"},
+  {"id":"extra-lost","axis":"delivery","purpose":"trend","sender_error":true,"values":{"speech":true,"work":true,"relations":"learner","trend":2},"lost":["trend"],"reference_lost":["trend"],"expected":"ask_cause"},
+  {"id":"extra-reordered","axis":"delivery","purpose":"trend","sender_error":true,"values":{"speech":true,"work":true,"relations":"learner","trend":2},"old_field":"trend","old_value":0,"expected":"ask_cause"},
+  {"id":"expired","axis":"delivery","purpose":"trend","sender_error":true,"values":{"speech":true,"work":true,"relations":"learner","trend":2},"valid_until":3,"expected":"hold"}
+]

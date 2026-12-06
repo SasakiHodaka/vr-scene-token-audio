@@ -1,0 +1,211 @@
+{
+  "annotation_status": "author_draft",
+  "provenance": "unity_pc_automation_expectations",
+  "questions": [
+    {
+      "id": "initial-position",
+      "at_s": 1,
+      "query": {
+        "kind": "state",
+        "domain": "object",
+        "entity": "motor",
+        "field": "position"
+      },
+      "expected": {
+        "status": "known",
+        "value": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "initial-phase",
+      "at_s": 1,
+      "query": {
+        "kind": "state",
+        "domain": "process",
+        "entity": "P01",
+        "field": "state"
+      },
+      "expected": {
+        "status": "known",
+        "value": "not_started"
+      }
+    },
+    {
+      "id": "initial-target",
+      "at_s": 1,
+      "query": {
+        "kind": "target",
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01"
+      }
+    },
+    {
+      "id": "initial-assignment",
+      "at_s": 1,
+      "query": {
+        "kind": "assigned",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02"
+      }
+    },
+    {
+      "id": "initial-relevant",
+      "at_s": 1,
+      "query": {
+        "kind": "relevant",
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true
+      }
+    },
+    {
+      "id": "initial-speaking",
+      "at_s": 1,
+      "query": {
+        "kind": "state",
+        "domain": "audio",
+        "entity": "A/S01",
+        "field": "speaking"
+      },
+      "expected": {
+        "status": "known",
+        "value": true
+      }
+    },
+    {
+      "id": "initial-grab-count",
+      "at_s": 1,
+      "query": {
+        "kind": "count",
+        "action": "grab"
+      },
+      "expected": {
+        "status": "known",
+        "value": 1
+      }
+    },
+    {
+      "id": "final-position",
+      "at_s": "final",
+      "query": {
+        "kind": "state",
+        "domain": "object",
+        "entity": "motor",
+        "field": "position"
+      },
+      "expected": {
+        "status": "known",
+        "value": {
+          "x": 3,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "final-phase",
+      "at_s": "final",
+      "query": {
+        "kind": "state",
+        "domain": "process",
+        "entity": "P01",
+        "field": "state"
+      },
+      "expected": {
+        "status": "known",
+        "value": "completed"
+      }
+    },
+    {
+      "id": "final-target",
+      "at_s": "final",
+      "query": {
+        "kind": "target",
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01"
+      }
+    },
+    {
+      "id": "final-assignment",
+      "at_s": "final",
+      "query": {
+        "kind": "assigned",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    {
+      "id": "final-relevant",
+      "at_s": "final",
+      "query": {
+        "kind": "relevant",
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    {
+      "id": "final-speaking",
+      "at_s": "final",
+      "query": {
+        "kind": "state",
+        "domain": "audio",
+        "entity": "A/S01",
+        "field": "speaking"
+      },
+      "expected": {
+        "status": "known",
+        "value": false
+      }
+    },
+    {
+      "id": "recorded-operation-history",
+      "at_s": "final",
+      "query": {
+        "kind": "history"
+      },
+      "expected": {
+        "status": "known",
+        "value": [
+          "grab",
+          "release",
+          "attach"
+        ]
+      }
+    },
+    {
+      "id": "recorded-attach-count",
+      "at_s": "final",
+      "query": {
+        "kind": "count",
+        "action": "attach"
+      },
+      "expected": {
+        "status": "known",
+        "value": 1
+      }
+    }
+  ]
+}

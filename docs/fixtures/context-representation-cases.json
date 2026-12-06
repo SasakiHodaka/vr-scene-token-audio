@@ -1,0 +1,30 @@
+{
+  "synthetic": {
+    "failure_streak": {"outcomes":["failure","success","failure","failure","failure"]},
+    "intermittent": {"outcomes":["failure","failure","failure","success","failure"]},
+    "skill": {"unassisted_trials":[true,false,true,true]},
+    "urgent": {"transcript":"すぐに手を止めてください。","urgency":true}
+  },
+  "cases": [
+    {"id":"position-side","scene":"S1","source":"unity_saved","bundle":"spatial","group":"spatial","purpose":"context","query":"horizontal_side","expected":"right"},
+    {"id":"position-exact","scene":"S1","source":"unity_saved","bundle":"spatial","group":"spatial","purpose":"context","query":"position","expected":{"x":3.0,"y":0.0,"z":0.0},"expected_hold_modes":["summary"]},
+    {"id":"current-process","scene":"S2","source":"unity_saved","bundle":"process","group":"process","purpose":"context","query":"state","expected":"completed"},
+    {"id":"process-transitions","scene":"S2","source":"unity_saved","bundle":"process","group":"process","purpose":"context","query":"transitions","expected":["not_started","started","completed"],"expected_hold_modes":["summary"]},
+    {"id":"observed-attach","scene":"S3","source":"unity_saved","bundle":"operation","group":"operation","purpose":"context","query":"attach_count","expected":1},
+    {"id":"observed-order","scene":"S3","source":"unity_saved","bundle":"operation","group":"operation","purpose":"context","query":"operations","expected":["grab","release","attach"],"expected_hold_modes":["summary"]},
+    {"id":"repeated-error","scene":"S3","source":"synthetic","bundle":"failure_streak","group":"operation","purpose":"support","query":"guidance","expected":"ask_cause"},
+    {"id":"intermittent-error","scene":"S3","source":"synthetic","bundle":"intermittent","group":"operation","purpose":"support","query":"guidance","expected":"hint"},
+    {"id":"unassisted-rate","scene":"S4","source":"synthetic","bundle":"skill","group":"skill","purpose":"context","query":"independent_success_rate","expected":0.75},
+    {"id":"unassisted-order","scene":"S4","source":"synthetic","bundle":"skill","group":"skill","purpose":"context","query":"trial_order","expected":[true,false,true,true],"expected_hold_modes":["summary"]},
+    {"id":"fade-support","scene":"S4","source":"synthetic","bundle":"skill","group":"skill","purpose":"support","query":"fading","expected":"watch"},
+    {"id":"speech-target","scene":"S5","source":"unity_saved","bundle":"speech","group":"speech","purpose":"context","query":"target","expected":"P01"},
+    {"id":"speech-marker-order","scene":"S5","source":"unity_saved","bundle":"speech","group":"speech","purpose":"context","query":"marker_actions","expected":["start","end"],"expected_hold_modes":["summary"]},
+    {"id":"speech-not-transcribed","scene":"S5","source":"unity_saved","bundle":"speech","group":"speech","purpose":"context","query":"exact_transcript","expected":"hold"},
+    {"id":"urgent-deadline","scene":"S5","source":"synthetic","bundle":"urgent","group":"speech","purpose":"support","query":"urgent_route","expected":"relay","deadline":1,"fetch_tick":2,"expected_hold_modes":["reference"]},
+    {"id":"speech-text-audit","scene":"S5","source":"synthetic","bundle":"urgent","group":"speech","purpose":"context","query":"exact_transcript","expected":"すぐに手を止めてください。","expected_hold_modes":["summary"]},
+    {"id":"withdrawn-assignment","scene":"S6","source":"unity_saved","bundle":"evidence","group":"evidence","purpose":"context","query":"assignee_state","expected":"withdrawn"},
+    {"id":"audit-assignment-source","scene":"S6","source":"unity_saved","bundle":"evidence","group":"evidence","purpose":"trace","query":"root_source","expected":"explicit_relation_declaration","expected_hold_modes":["summary"]},
+    {"id":"audit-assignment-late","scene":"S6","source":"unity_saved","bundle":"evidence","group":"evidence","purpose":"trace","query":"root_source","expected":"explicit_relation_declaration","deadline":1,"fetch_tick":2,"expected_hold_modes":["summary","reference","summary_reference"]},
+    {"id":"audit-assignment-unavailable","scene":"S6","source":"unity_saved","bundle":"evidence","group":"evidence","purpose":"trace","query":"root_source","expected":"explicit_relation_declaration","available":false,"expected_hold_modes":["summary","reference","summary_reference"]}
+  ]
+}

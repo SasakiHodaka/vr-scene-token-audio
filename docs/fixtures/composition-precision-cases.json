@@ -1,0 +1,84 @@
+{
+  "basis": "Three new author-designed probes, separate from previously saved regression inputs",
+  "defaults": {
+    "role": "novice",
+    "phase": "during",
+    "version": 2,
+    "root_required": false,
+    "joining": false,
+    "deadline": 3,
+    "reference_budget": 1
+  },
+  "cases": [
+    {
+      "id": "spindle-numeric",
+      "request": {
+        "purpose": "locate",
+        "work": "spindle_alignment",
+        "precision": "numeric",
+        "reference_ready": true
+      },
+      "facts": {
+        "relative_x": 0.8,
+        "spoken_target": "spindle",
+        "target_relation": "spindle",
+        "operation": "release"
+      },
+      "fetch": {
+        "available": true,
+        "ticks": 1
+      },
+      "expected": {
+        "A": "right",
+        "B": "right",
+        "C": "within_tolerance"
+      }
+    },
+    {
+      "id": "direction-only-cover",
+      "request": {
+        "purpose": "locate",
+        "work": "cover_replacement",
+        "precision": "direction"
+      },
+      "facts": {
+        "relative_x": -2,
+        "spoken_target": "cover",
+        "target_relation": "cover",
+        "process_state": "started"
+      },
+      "fetch": {
+        "available": false,
+        "ticks": 2
+      },
+      "expected": {
+        "A": "left",
+        "B": "left"
+      }
+    },
+    {
+      "id": "tight-support-audit",
+      "request": {
+        "purpose": "support",
+        "work": "encoder_repair",
+        "deadline": 1,
+        "audit_later": true,
+        "reference_ready": true
+      },
+      "facts": {
+        "process_state": "started",
+        "recent_independent": false,
+        "relative_x": 2
+      },
+      "fetch": {
+        "available": false,
+        "ticks": 2
+      },
+      "expected": {
+        "A": "hint",
+        "B": "hint",
+        "C": "hint"
+      }
+    }
+  ]
+}

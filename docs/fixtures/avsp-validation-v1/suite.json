@@ -1,0 +1,25 @@
+{
+  "suite_version": "avsp-validation/1",
+  "cases": [
+    {
+      "observations": "failed-retry-observations.json",
+      "truth": "failed-retry-truth.json"
+    },
+    {
+      "observations": "wrong-part-observations.json",
+      "truth": "wrong-part-truth.json"
+    },
+    {
+      "observations": "rework-observations.json",
+      "truth": "rework-truth.json"
+    },
+    {
+      "observations": "interrupt-resume-observations.json",
+      "truth": "interrupt-resume-truth.json"
+    },
+    {
+      "observations": "unobserved-failure-observations.json",
+      "truth": "unobserved-failure-truth.json"
+    }
+  ]
+}

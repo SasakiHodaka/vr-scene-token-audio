@@ -1,0 +1,164 @@
+{
+  "schema": "scene-token-avsp/1",
+  "provenance": "synthetic",
+  "session_id": "synthetic-assembly-01",
+  "clock_id": "synthetic-monotonic-01",
+  "coordinate_frame": "unity_world_m_listener_local_direction",
+  "events": [
+    {
+      "event_id": "e1",
+      "sequence": 1,
+      "occurred_at_s": 1,
+      "observed_at_s": 1.01,
+      "domain": "process",
+      "facts": {
+        "process_id": "assembly",
+        "state": "not_started",
+        "progress": 0,
+        "evidence_id": "scenario-step-1"
+      }
+    },
+    {
+      "event_id": "e2",
+      "sequence": 2,
+      "occurred_at_s": 2,
+      "observed_at_s": 2.01,
+      "domain": "audio",
+      "facts": {
+        "speaker_id": "novice",
+        "utterance_id": "u1",
+        "speaking": true,
+        "event": "start"
+      }
+    },
+    {
+      "event_id": "e3",
+      "sequence": 3,
+      "occurred_at_s": 3,
+      "observed_at_s": 3.01,
+      "domain": "spatial",
+      "facts": {
+        "source_position_m": [
+          0,
+          0,
+          2
+        ],
+        "listener_position_m": [
+          0,
+          0,
+          0
+        ],
+        "distance_m": 2,
+        "direction_listener": [
+          0,
+          0,
+          1
+        ],
+        "occlusion": 0
+      }
+    },
+    {
+      "event_id": "e4",
+      "sequence": 4,
+      "occurred_at_s": 4,
+      "observed_at_s": 4.01,
+      "domain": "audio",
+      "facts": {
+        "speaker_id": "novice",
+        "utterance_id": "u1",
+        "speaking": false,
+        "event": "end"
+      }
+    },
+    {
+      "event_id": "e5",
+      "sequence": 5,
+      "occurred_at_s": 5,
+      "observed_at_s": 5.01,
+      "domain": "process",
+      "facts": {
+        "process_id": "assembly",
+        "state": "started",
+        "evidence_id": "scenario-step-5"
+      }
+    },
+    {
+      "event_id": "e6",
+      "sequence": 6,
+      "occurred_at_s": 6,
+      "observed_at_s": 6.01,
+      "domain": "operation",
+      "facts": {
+        "actor_id": "novice",
+        "object_id": "leg",
+        "target_id": null,
+        "event": "grab"
+      }
+    },
+    {
+      "event_id": "e7",
+      "sequence": 7,
+      "occurred_at_s": 7,
+      "observed_at_s": 7.01,
+      "domain": "operation",
+      "facts": {
+        "actor_id": "novice",
+        "object_id": "leg",
+        "event": "move",
+        "position_m": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "event_id": "e8",
+      "sequence": 8,
+      "occurred_at_s": 8,
+      "observed_at_s": 8.01,
+      "domain": "operation",
+      "facts": {
+        "actor_id": "novice",
+        "object_id": "leg",
+        "target_id": "body",
+        "event": "attach"
+      }
+    },
+    {
+      "event_id": "e9",
+      "sequence": 9,
+      "occurred_at_s": 9,
+      "observed_at_s": 9.01,
+      "domain": "operation",
+      "facts": {
+        "actor_id": "novice",
+        "object_id": "leg",
+        "event": "release"
+      }
+    },
+    {
+      "event_id": "e10",
+      "sequence": 10,
+      "occurred_at_s": 10,
+      "observed_at_s": 10.01,
+      "domain": "process",
+      "facts": {
+        "process_id": "assembly",
+        "state": "completed",
+        "progress": 1,
+        "evidence_id": "scenario-step-10"
+      }
+    },
+    {
+      "event_id": "e11",
+      "sequence": 11,
+      "occurred_at_s": 11,
+      "observed_at_s": 11.01,
+      "domain": "spatial",
+      "facts": {
+        "occlusion": null
+      }
+    }
+  ]
+}

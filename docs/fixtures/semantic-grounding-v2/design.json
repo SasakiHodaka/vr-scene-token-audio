@@ -1,0 +1,196 @@
+{
+  "provenance": "Authored synthetic question/observation counterexamples. A held object need not be the spoken target.",
+  "conditions": [
+    {
+      "id": "transcript",
+      "kinds": [],
+      "transcript_intent_only": true
+    },
+    {
+      "id": "task_and_manual",
+      "kinds": [
+        "pose",
+        "operation",
+        "process",
+        "relation"
+      ],
+      "shared_knowledge": true
+    },
+    {
+      "id": "without_observed_relations",
+      "kinds": [
+        "pose",
+        "operation",
+        "process"
+      ],
+      "shared_knowledge": true
+    },
+    {
+      "id": "without_manual",
+      "kinds": [
+        "pose",
+        "operation",
+        "process",
+        "relation"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "speaker_id": "learner",
+      "utterance_id": "mount",
+      "intent": "ask_mount_location",
+      "target": "bracket",
+      "required_root_groups": [
+        [
+          "fit/11"
+        ],
+        [
+          "fit/8"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "ambiguous",
+      "intent": "ask_mount_location",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "novel",
+      "intent": "ask_mount_location",
+      "target": "bracket",
+      "required_root_groups": [
+        [
+          "fit/19"
+        ],
+        [
+          "fit/8"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "progress",
+      "intent": "ask_progress",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "named",
+      "intent": "ask_mount_location",
+      "target": "clip",
+      "required_root_groups": [
+        [
+          "fit/29"
+        ],
+        [
+          "fit/3"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "reference",
+      "intent": "ask_mount_location",
+      "target": "clip",
+      "required_root_groups": [
+        [
+          "fit/33"
+        ],
+        [
+          "fit/31"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "conflict",
+      "intent": "ask_mount_location",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "position",
+      "intent": "ask_part_location",
+      "target": "clip",
+      "required_root_groups": [
+        [
+          "fit/40"
+        ],
+        [
+          "fit/3"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "orientation",
+      "intent": "ask_orientation",
+      "target": "clip",
+      "required_root_groups": [
+        [
+          "fit/43"
+        ],
+        [
+          "fit/3"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "failure",
+      "intent": "ask_failure_reason",
+      "target": "clip",
+      "required_root_groups": [
+        [
+          "fit/47"
+        ],
+        [
+          "fit/45"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "method",
+      "intent": "ask_work_method",
+      "target": null,
+      "required_root_groups": [],
+      "phase": "fit-bracket"
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "later-progress",
+      "intent": "ask_progress",
+      "target": null,
+      "required_root_groups": [],
+      "phase": "check-panel"
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "withdrawn",
+      "intent": "ask_mount_location",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "dubious",
+      "intent": "ask_orientation",
+      "target": null,
+      "required_root_groups": []
+    },
+    {
+      "speaker_id": "learner",
+      "utterance_id": "unseen",
+      "intent": "ask_mount_location",
+      "target": null,
+      "required_root_groups": []
+    }
+  ]
+}

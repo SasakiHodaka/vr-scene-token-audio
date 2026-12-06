@@ -1,0 +1,85 @@
+{
+  "scope": "offline_captured_work_token_replay",
+  "source_capture": "C:\\Users\\acd-pc67\\AppData\\LocalLow\\Photon\\FusionTraining Unity6\\SceneTokenAssemblyCaptures\\c4155f6a103c46b18c14b3f1d3195c67",
+  "source_sha256": {
+    "capture-info.json": "74aefec0765c3f6829bb77e61e5da015cbb60e62bd3c756f99408086298727b5",
+    "observations.ndjson": "f564a09413ecdd4325ccffab941e3ded54ef81ba9b21eaf1a99600f291c8ce30",
+    "events-audio.csv": "babe702de1e6c33d010ed645e3b90534db3776f90224641bf7d8f784ae0ea410",
+    "sender-frames.ndjson": "942b29a40da246d4dc25e0ea5b799df3b2dba887f3cce2edabce413dc6ef6db4"
+  },
+  "events": 24,
+  "captured_frames": 24,
+  "captured_relations": 72,
+  "restored_events": 24,
+  "common_projection_fields": [
+    "session_id",
+    "event_id",
+    "event_kind",
+    "actor_id",
+    "utterance_id",
+    "observed_at",
+    "object_id",
+    "target_id",
+    "attempt_id"
+  ],
+  "common_projection_roundtrip_exact": true,
+  "raw_observation_lossless_token_roundtrip": false,
+  "snapshot_events": 17,
+  "subsequent_events": 7,
+  "event_kinds": {
+    "attachment_snapshot": 14,
+    "activity_snapshot": 3,
+    "grab_confirmed": 2,
+    "release_observed": 2,
+    "attachment_registered": 2,
+    "activity_status_changed": 1
+  },
+  "unknown_actor_events": 20,
+  "known_utterance_events": 0,
+  "missing_inputs": [
+    "dialogue text, speaker/addressee/reply IDs and aligned utterance times",
+    "verified novice/expert identity mapping",
+    "verified task ownership/phase mapping"
+  ],
+  "source_only_evidence": [
+    "clockId, recorderId, sequence, actorEvidence, origin, evidenceDetail",
+    "taskId, task progress/state, object pose, audioContexts"
+  ],
+  "support_selection": "not_run_no_novice_turn",
+  "independent_accuracy_evaluated": false,
+  "dialogue_profiles_run": false,
+  "formats": [
+    {
+      "format": "indexed_events",
+      "events": 24,
+      "queries": 24,
+      "query_passes": 1,
+      "exact": 24,
+      "payload_bytes": 10082,
+      "repeats": 20,
+      "generate_ms_median": 0.0017499999999999998,
+      "encode_ms_median": 0.06845000000000001,
+      "decode_ms_median": 0.0465,
+      "restore_index_ms_median": 0.0608,
+      "query_ms_median": 0.0041,
+      "total_ms_median": 0.1819
+    },
+    {
+      "format": "explicit_relations",
+      "events": 24,
+      "queries": 24,
+      "query_passes": 1,
+      "exact": 24,
+      "payload_bytes": 23571,
+      "repeats": 20,
+      "generate_ms_median": 0.0395,
+      "encode_ms_median": 0.158,
+      "decode_ms_median": 0.10800000000000001,
+      "restore_index_ms_median": 0.2228,
+      "query_ms_median": 0.0043,
+      "total_ms_median": 0.53245
+    }
+  ],
+  "timing_scope": "offline Python; generation/encoding/decoding/index/query; excludes audit, I/O, network and Unity",
+  "comparison_scope": "same nine-field projection; repeated trace, not independent trials"
+}

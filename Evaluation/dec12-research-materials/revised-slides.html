@@ -1,0 +1,30 @@
+﻿<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Tokenの構成 — 研究発表</title>
+<style>
+:root{color:#142933;background:#e9eff1;font:clamp(16px,2.15vw,32px)/1.5 "Yu Gothic","Meiryo",sans-serif}
+body{margin:0}main{height:100vh;overflow:auto;scroll-snap-type:y mandatory}
+section{box-sizing:border-box;min-height:100vh;padding:9vh 9vw;background:white;scroll-snap-align:start;border-bottom:1px solid #bacad2}
+h1{font-size:1.9em;line-height:1.25;max-width:33em}h2{font-size:1.65em;margin:0 0 4vh}strong{color:#0b555c}
+p,li{max-width:54em}.band{background:#edf5f5;padding:.5em 1em;border-left:.22em solid #0b555c}
+table{border-collapse:collapse;font-size:.78em}th,td{padding:.5em .75em;border:1px solid #a6b6bd;text-align:left}th{background:#edf3f5}
+.flow{display:flex;align-items:stretch;gap:.7em}.flow span{padding:.65em;background:#edf3f5;flex:1}.muted{color:#456370;font-size:.67em}
+button,select{font:inherit;padding:.25em}.controls{position:fixed;right:1vw;bottom:1vh;font-size:.55em}
+@media print{@page{size:A4 landscape;margin:0}main{height:auto;overflow:visible}section{min-height:0;height:210mm;padding:16mm 19mm;break-after:page}section:last-child{break-after:auto}.controls{display:none}}
+</style>
+<main>
+<section><h1>VR遠隔協調作業（意味的空間音声・通信手法）のためのScene Tokenの構成</h1><p class="band">ドローン組立の照会・受信条件・根拠から、必要な情報の表現を決める</p><p class="muted">12月12日 研究発表</p></section>
+<section><h2>熟練者は何を判断したいか</h2><div class="flow"><span><strong>初心者・Quest</strong><br>組立中に「これはどこに付ける？」</span><span><strong>熟練者・PC</strong><br>対象部品、工程、判断根拠を確認</span></div><p>工程完了には現在状態。やり直しの確認にはイベントの順序。途中参加では過去の履歴が揃わない。</p><p class="muted">想定場面。映像・音声に対する人の判断の改善は今後検証する。</p></section>
+<section><h2>Scene Tokenで共有する情報</h2><div class="flow"><span>Unity観測<br>操作・位置・工程</span><span>区間化と構成<br>照会・精度・根拠</span><span>受信・復元<br>回答・照合・保留</span></div><p>構成候補は状態、イベント、関係、メタ情報、外部参照。位置・方向・距離は照会に応じて使う。</p><p class="band">同じ取付累計でも、最新値の表示と受信側での独立再計算では必要な保持形式が異なる。</p><p class="muted">遮蔽・音響伝搬・反射・残響は対象外。適応型音声提示と受信者選択は応用。</p></section>
+<section><h2>保存したQuest実機ログで復元を確認</h2><p><strong>発話付きの単独試行</strong>　32,599観測 → 71 Scene Token</p><p>観測の値と順序をすべて保持。把持と解放を各3件、発話の開始・終了を各8件記録した。</p><p class="band">位置は記録されていた。部品の姿勢・頭部方向・手の軌跡は追加取得の必要性を次の試行で評価する。</p><p class="muted">12月1日の保存済み収録を再解析。最新構成での新規収録と独立注釈は未取得。</p></section>
+<section><h2>目的別に選んだ情報で同じ作業状況を復元</h2><table><tr><th>保存済み3収録の受信条件</th><th>元ログと一致</th><th>保留</th></tr><tr><td>全履歴</td><td>457</td><td>7</td></tr><tr><td>最新区間のみ</td><td>421</td><td>43</td></tr><tr><td>中間1区間欠落</td><td>421</td><td>43</td></tr></table><p>全履歴の個別照会で，同じ復元結果を保ち，非圧縮JSONの合計を177.11 MBから93.77 MBへ削減した。</p><p class="muted">47.1%減はScene Token同士の目的別投影の比較。元ログによる整合性評価。</p></section>
+<section><h2>欠落時に何が答えられるか</h2><p><strong>区間448を欠落させた再生例</strong>　元ログ62件、受信イベント60件</p><table><tr><th>問い</th><th>成立に必要な情報</th><th>欠落時</th></tr><tr><td>累計は何件か</td><td>確定した累計値、または全履歴</td><td>累計値があれば62件</td></tr><tr><td>直前に何を取付けたか</td><td>最新区間の取付イベント</td><td>区間463の2件を確認</td></tr><tr><td>累計を独立に確認できるか</td><td>完全な元イベント履歴</td><td>区間448が不足し保留</td></tr></table><p class="muted">保存実機ログに欠落を模擬。デモでも同じ条件を切り替える。</p></section>
+<section><h2>共有知識で復元できる関係を確かめる</h2><p>120疑似セッション・183問。受信側の作業知識を照合し，部品・工程の関係を復元した。</p><table><tr><th>受信側の知識</th><th>疑似参照値と一致</th></tr><tr><td>版と内容が一致</td><td>549 / 549</td></tr><tr><td>一部欠落・同じ版で内容が異なる</td><td>450 / 549</td></tr><tr><td>版が異なる</td><td>351 / 549</td></tr></table><p class="muted">疑似実験内の結果。知識が一致する条件では関係を省略し，観測JSONを6.9%削減した。</p></section>
+<section><h2>構成の選択は、判断と根拠の条件から決まる</h2><p class="band">同じ作業でも、何を確認したいか、どの履歴が届いたかで適切な構成は変わる。</p><p>同じ候補を使う汎用探索と同等。貢献は、VR作業の照会に対して、状態・履歴・関係・根拠が成立する条件と保留条件を示したこと。</p><p>次の実機検証は、新規通常組立、同一部品の再取付、実発話。先に映像で独立注釈し、SDK通知と照合する。別PCと対人評価はその後に行う。</p></section>
+</main><nav class="controls"><button id="prev">前</button> <button id="next">次</button></nav>
+<script>
+const deck=document.querySelector('main'), pages=[...document.querySelectorAll('section')];
+function move(d){const i=pages.reduce((b,p,j)=>Math.abs(p.offsetTop-deck.scrollTop)<Math.abs(pages[b].offsetTop-deck.scrollTop)?j:b,0);deck.scrollTo({top:pages[Math.max(0,Math.min(pages.length-1,i+d))].offsetTop});}
+prev.onclick=()=>move(-1);next.onclick=()=>move(1);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(['ArrowRight','PageDown'].includes(e.key)?1:-1);}});
+</script></html>
+
+

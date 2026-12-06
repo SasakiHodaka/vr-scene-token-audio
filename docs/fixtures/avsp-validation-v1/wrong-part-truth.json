@@ -1,0 +1,156 @@
+{
+  "session_id": "wrong-part",
+  "provenance": "synthetic",
+  "annotation_status": "author_draft",
+  "review_evidence": null,
+  "annotation_method": "Hand-authored from scenario narrative; no token encoder, decoder, or state reducer called. Not independent human annotation.",
+  "tasks": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": true,
+      "rationale": "シナリオでは発話開始後である。"
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": false,
+      "rationale": "シナリオでは発話終了後である。"
+    },
+    {
+      "query_id": "wrong-part",
+      "at_sequence": 5,
+      "kind": "part_matches_plan",
+      "args": {
+        "planned_object_id": "leg"
+      },
+      "expected": false,
+      "rationale": "計画はlegだがmotorを把持した。"
+    },
+    {
+      "query_id": "corrected-part",
+      "at_sequence": 7,
+      "kind": "part_matches_plan",
+      "args": {
+        "planned_object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "motorを解放してlegを把持した。"
+    },
+    {
+      "query_id": "wrong-target",
+      "at_sequence": 8,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": false,
+      "rationale": "取り付け相手がwrong-hubで計画と異なる。"
+    },
+    {
+      "query_id": "detached",
+      "at_sequence": 9,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": false,
+      "rationale": "誤った取り付けを取り外した。"
+    },
+    {
+      "query_id": "correct-target",
+      "at_sequence": 10,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": true,
+      "rationale": "正しいbodyへ取り付け直した。"
+    },
+    {
+      "query_id": "not-complete",
+      "at_sequence": 10,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "取付と工程完了は別通知。"
+    },
+    {
+      "query_id": "complete",
+      "at_sequence": 11,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "工程完了通知後。"
+    },
+    {
+      "query_id": "leg-not-retried",
+      "at_sequence": 7,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": false,
+      "rationale": "motorの把持をlegの再試行へ数えない。"
+    }
+  ],
+  "state_queries": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": true
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": false
+    },
+    {
+      "query_id": "distance",
+      "at_sequence": 3,
+      "domain": "spatial",
+      "entity": "pair",
+      "field": "distance_m",
+      "expected": 2
+    },
+    {
+      "query_id": "operation",
+      "at_sequence": 5,
+      "domain": "operation",
+      "entity": "motor",
+      "field": "event",
+      "expected": "grab"
+    },
+    {
+      "query_id": "process",
+      "at_sequence": 11,
+      "domain": "process",
+      "entity": "assembly",
+      "field": "state",
+      "expected": "completed"
+    }
+  ]
+}

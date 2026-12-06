@@ -1,0 +1,26 @@
+{
+  "synthetic": {
+    "recovered": {"outcomes":["failure","failure","failure","success"]},
+    "two_recent": {"outcomes":["success","success","failure","failure"]},
+    "skill": {"unassisted_trials":[true,false,false,true]},
+    "urgent": {"urgency":true,"transcript":"いったん操作を止めてください。"}
+  },
+  "cases": [
+    {"id":"position-join-at-two","scene":"S1","source":"unity_saved","cutoff":2,"purpose":"context","request":{"group":"spatial","query":"position","deadline":2,"reference_budget":1,"joining":true},"expected":{"x":2,"y":0,"z":0},"acceptable_hold":["C4"]},
+    {"id":"position-wide-at-one","scene":"S1","source":"unity_saved","cutoff":1,"purpose":"context","request":{"group":"spatial","query":"position","deadline":3,"reference_budget":1},"expected":{"x":1,"y":0,"z":0},"acceptable_hold":["C4"]},
+    {"id":"process-before-completion","scene":"S2","source":"unity_saved","cutoff":2,"purpose":"context","request":{"group":"process","query":"state","deadline":1,"reference_budget":2},"expected":"started"},
+    {"id":"transition-prefix","scene":"S2","source":"unity_saved","cutoff":1,"purpose":"context","request":{"group":"process","query":"transitions","deadline":1,"reference_budget":2},"reference_tick":2,"expected":["not_started"],"acceptable_hold":["C4","C5"]},
+    {"id":"operation-cache","scene":"S3","source":"unity_saved","cutoff":4,"cache_cutoff":3,"purpose":"context","request":{"group":"operation","query":"operations","deadline":2,"reference_budget":1,"cached":true},"expected":["grab","release","attach"],"acceptable_hold":["C4"]},
+    {"id":"operation-before-attach","scene":"S3","source":"unity_saved","cutoff":2,"purpose":"context","request":{"group":"operation","query":"attach_count","deadline":2,"reference_budget":1,"followup_audit":true},"expected":0},
+    {"id":"recovered-after-errors","scene":"S3","source":"synthetic","bundle":"recovered","purpose":"support","request":{"group":"operation","query":"guidance","deadline":1,"reference_budget":2},"expected":"hint"},
+    {"id":"errors-after-success","scene":"S3","source":"synthetic","bundle":"two_recent","purpose":"support","request":{"group":"operation","query":"guidance","deadline":2,"reference_budget":1},"expected":"ask_cause"},
+    {"id":"skill-lower-success","scene":"S4","source":"synthetic","bundle":"skill","purpose":"support","request":{"group":"skill","query":"fading","deadline":2,"reference_budget":1},"expected":"prompt"},
+    {"id":"skill-trial-audit","scene":"S4","source":"synthetic","bundle":"skill","purpose":"context","request":{"group":"skill","query":"trial_order","deadline":3,"reference_budget":1},"expected":[true,false,false,true],"acceptable_hold":["C4"]},
+    {"id":"urgent-short-deadline","scene":"S5","source":"synthetic","bundle":"urgent","purpose":"support","request":{"group":"speech","query":"urgent_route","deadline":1,"reference_budget":2},"reference_tick":2,"expected":"relay"},
+    {"id":"speech-still-speaking","scene":"S5","source":"unity_saved","cutoff":3,"purpose":"context","request":{"group":"speech","query":"marker_actions","deadline":2,"reference_budget":1},"expected":["start"],"acceptable_hold":["C4"]},
+    {"id":"no-transcript-at-three","scene":"S5","source":"unity_saved","cutoff":3,"purpose":"context","request":{"group":"speech","query":"exact_transcript","deadline":2,"reference_budget":1},"expected":"hold"},
+    {"id":"assignment-after-update","scene":"S6","source":"unity_saved","cutoff":2,"purpose":"context","request":{"group":"evidence","query":"assignee_state","deadline":2,"reference_budget":1},"expected":"P03"},
+    {"id":"assignment-audit-reference-down","scene":"S6","source":"unity_saved","cutoff":2,"purpose":"trace","request":{"group":"evidence","query":"root_source","deadline":2,"reference_budget":1,"require_root":true},"reference_available":false,"expected":"explicit_relation_declaration","acceptable_hold":["C4","C5","C6_before"]},
+    {"id":"assignment-audit-reference-late","scene":"S6","source":"unity_saved","cutoff":1,"purpose":"trace","request":{"group":"evidence","query":"root_source","deadline":2,"reference_budget":1,"require_root":true},"reference_tick":3,"expected":"explicit_relation_declaration","acceptable_hold":["C4","C5","C6_before"]}
+  ]
+}

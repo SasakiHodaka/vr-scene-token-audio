@@ -1,0 +1,205 @@
+{
+  "annotation_status": "author_draft",
+  "questions": [
+    {
+      "id": "0/target",
+      "query": {
+        "kind": "target",
+        "at_s": 0,
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01",
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "0/assigned",
+      "query": {
+        "kind": "assigned",
+        "at_s": 0,
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02",
+        "trace_complete": true
+      }
+    },
+    {
+      "id": "0/relevant",
+      "query": {
+        "kind": "relevant",
+        "at_s": 0,
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true,
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "1/target",
+      "query": {
+        "kind": "target",
+        "at_s": 1,
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01",
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "1/assigned",
+      "query": {
+        "kind": "assigned",
+        "at_s": 1,
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02",
+        "trace_complete": true
+      }
+    },
+    {
+      "id": "1/relevant",
+      "query": {
+        "kind": "relevant",
+        "at_s": 1,
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true,
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "2/target",
+      "query": {
+        "kind": "target",
+        "at_s": 2,
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01",
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "2/assigned",
+      "query": {
+        "kind": "assigned",
+        "at_s": 2,
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02",
+        "trace_complete": true
+      }
+    },
+    {
+      "id": "2/relevant",
+      "query": {
+        "kind": "relevant",
+        "at_s": 2,
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true,
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "3/target",
+      "query": {
+        "kind": "target",
+        "at_s": 3,
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01",
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "3/assigned",
+      "query": {
+        "kind": "assigned",
+        "at_s": 3,
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02",
+        "trace_complete": true
+      }
+    },
+    {
+      "id": "3/relevant",
+      "query": {
+        "kind": "relevant",
+        "at_s": 3,
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true,
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "4/target",
+      "query": {
+        "kind": "target",
+        "at_s": 4,
+        "speech": "S01"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P01",
+        "trace_complete": false
+      }
+    },
+    {
+      "id": "4/assigned",
+      "query": {
+        "kind": "assigned",
+        "at_s": 4,
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": "P02",
+        "trace_complete": true
+      }
+    },
+    {
+      "id": "4/relevant",
+      "query": {
+        "kind": "relevant",
+        "at_s": 4,
+        "speech": "S01",
+        "worker": "B"
+      },
+      "expected": {
+        "status": "known",
+        "value": true,
+        "trace_complete": false
+      }
+    }
+  ]
+}

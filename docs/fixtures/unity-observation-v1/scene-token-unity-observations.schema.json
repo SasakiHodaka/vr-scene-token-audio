@@ -1,0 +1,385 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "scene-token-unity-observations/1"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "clock_id": {
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "type": "string"
+        },
+        "execution_mode": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "catalog_complete": {
+          "type": "boolean"
+        },
+        "catalog_version": {
+          "type": "string"
+        },
+        "catalog_basis": {
+          "type": "string"
+        },
+        "physical_event_times_available": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "session_id",
+        "clock_id",
+        "coordinate_frame",
+        "execution_mode",
+        "rule_version",
+        "catalog_complete",
+        "catalog_version",
+        "catalog_basis",
+        "physical_event_times_available"
+      ]
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/token"
+      },
+      "minItems": 1
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "enum": [
+            "F",
+            "W",
+            "R"
+          ]
+        },
+        "at_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "lost": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "retransmissions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "contract",
+        "at_s",
+        "indices",
+        "lost",
+        "retransmissions"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "metadata",
+    "tokens"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unity observation Scene Token",
+  "$defs": {
+    "event": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "unity-scene-observation/1"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "clock_id": {
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "type": "string"
+        },
+        "execution_mode": {
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observed_at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "known": {
+          "type": "boolean"
+        },
+        "process_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_state": {
+          "enum": [
+            "not_started",
+            "started",
+            "completed",
+            null,
+            ""
+          ]
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "utterance_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation_kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "session_id",
+        "clock_id",
+        "coordinate_frame",
+        "execution_mode",
+        "event_id",
+        "sequence",
+        "observed_at_s",
+        "kind",
+        "source",
+        "known"
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "value": {},
+        "observed_at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "observed_at_s",
+        "evidence_id"
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "requires",
+            "assigned_to",
+            "refers_to",
+            "refers_to_part",
+            "uses_part"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retracted": {
+          "type": "boolean"
+        },
+        "observed_at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "valid_until_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "target",
+        "retracted",
+        "observed_at_s",
+        "evidence_id",
+        "valid_until_s"
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "state_end": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/cell"
+          }
+        },
+        "process_states": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/cell"
+          }
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "last_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation_gap": {
+          "type": "boolean"
+        },
+        "catalog_complete": {
+          "type": "boolean"
+        },
+        "catalog_version": {
+          "type": "string"
+        },
+        "catalog_evidence_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_end",
+        "process_states",
+        "relations",
+        "evidence",
+        "last_sequence",
+        "observation_gap",
+        "catalog_complete",
+        "catalog_version",
+        "catalog_evidence_id"
+      ]
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "at_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        }
+      },
+      "required": [
+        "index",
+        "at_s",
+        "events",
+        "snapshot"
+      ]
+    }
+  }
+}

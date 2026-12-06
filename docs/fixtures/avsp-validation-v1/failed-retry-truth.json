@@ -1,0 +1,144 @@
+{
+  "session_id": "failed-retry",
+  "provenance": "synthetic",
+  "annotation_status": "author_draft",
+  "review_evidence": null,
+  "annotation_method": "Hand-authored from scenario narrative; no token encoder, decoder, or state reducer called. Not independent human annotation.",
+  "tasks": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": true,
+      "rationale": "シナリオでは発話開始後である。"
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "kind": "speech_active",
+      "args": {
+        "speaker_id": "novice",
+        "utterance_id": "u1"
+      },
+      "expected": false,
+      "rationale": "シナリオでは発話終了後である。"
+    },
+    {
+      "query_id": "failed-first",
+      "at_sequence": 5,
+      "kind": "latest_grab_failed",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "最初の把持は失敗。失敗通知が存在する。"
+    },
+    {
+      "query_id": "success-second",
+      "at_sequence": 6,
+      "kind": "latest_grab_failed",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": false,
+      "rationale": "次の把持は成功し、最後の把持結果は失敗ではない。"
+    },
+    {
+      "query_id": "not-yet-retried",
+      "at_sequence": 5,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": false,
+      "rationale": "最初の試行のみ。"
+    },
+    {
+      "query_id": "retried",
+      "at_sequence": 6,
+      "kind": "repeated_grab_attempt",
+      "args": {
+        "object_id": "leg"
+      },
+      "expected": true,
+      "rationale": "同部品への2回目の把持試行。"
+    },
+    {
+      "query_id": "release-not-complete",
+      "at_sequence": 8,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": false,
+      "rationale": "解放後だが工程管理はまだ開始中。"
+    },
+    {
+      "query_id": "complete",
+      "at_sequence": 9,
+      "kind": "completion_confirmed",
+      "args": {
+        "process_id": "assembly"
+      },
+      "expected": true,
+      "rationale": "工程管理が完了を通知した。"
+    },
+    {
+      "query_id": "correct-attachment",
+      "at_sequence": 7,
+      "kind": "attachment_matches_plan",
+      "args": {
+        "object_id": "leg",
+        "planned_target_id": "body"
+      },
+      "expected": true,
+      "rationale": "作業計画はlegをbodyへ取り付ける。"
+    }
+  ],
+  "state_queries": [
+    {
+      "query_id": "speech-start",
+      "at_sequence": 2,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": true
+    },
+    {
+      "query_id": "speech-end",
+      "at_sequence": 4,
+      "domain": "audio",
+      "entity": "novice/u1",
+      "field": "speaking",
+      "expected": false
+    },
+    {
+      "query_id": "distance",
+      "at_sequence": 3,
+      "domain": "spatial",
+      "entity": "pair",
+      "field": "distance_m",
+      "expected": 2
+    },
+    {
+      "query_id": "operation",
+      "at_sequence": 5,
+      "domain": "operation",
+      "entity": "leg",
+      "field": "event",
+      "expected": "grab_failed"
+    },
+    {
+      "query_id": "process",
+      "at_sequence": 9,
+      "domain": "process",
+      "entity": "assembly",
+      "field": "state",
+      "expected": "completed"
+    }
+  ]
+}

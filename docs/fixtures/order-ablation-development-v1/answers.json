@@ -1,0 +1,10 @@
+{
+  "kit-a":{"last":"D","second":"B","pause":true,"referent":"D","destination":"slot-d","offer":true},
+  "kit-b":{"last":"D","second":"C","pause":true,"referent":"D","destination":"slot-d","offer":true},
+  "cable-a":{"last":"D","second":"B","pause":true,"referent":"D","destination":"port-d","offer":true},
+  "cable-b":{"last":"D","second":"C","pause":true,"referent":"D","destination":"port-d","offer":true},
+  "sample-a":{"last":"D","second":"B","pause":true,"referent":"D","destination":"tray-d","offer":true},
+  "sample-b":{"last":"D","second":"C","pause":true,"referent":"D","destination":"tray-d","offer":true},
+  "module-a":{"last":"D","second":"B","pause":true,"referent":"D","destination":"joint-d","offer":true},
+  "module-b":{"last":"D","second":"C","pause":true,"referent":"D","destination":"joint-d","offer":true}
+}

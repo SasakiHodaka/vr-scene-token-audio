@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-labelledby="title desc">
+  <title id="title">PC development progress: 90.5%, target 92.6%</title>
+  <desc id="desc">Progress remains provisionally 90.5 percent. The pre-device target is 92.6 percent, a gap of 2.1 percentage points.</desc>
+  <rect width="960" height="150" rx="14" fill="#f7f8fa"/>
+  <text x="32" y="38" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#172033">PC development progress</text>
+  <rect x="32" y="62" width="896" height="28" rx="14" fill="#e1e5eb"/>
+  <rect x="32" y="62" width="811.88" height="28" rx="14" fill="#2563eb"/>
+  <rect x="843.88" y="62" width="18.82" height="28" fill="#93c5fd"/>
+  <line x1="862.70" y1="54" x2="862.70" y2="101" stroke="#0f172a" stroke-width="3"/>
+  <text x="32" y="122" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d4ed8">90.5% current</text>
+  <text x="928" y="122" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#172033">92.6% pre-device target</text>
+  <text x="480" y="122" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" fill="#475569">2.1 points remaining · estimate unchanged</text>
+</svg>

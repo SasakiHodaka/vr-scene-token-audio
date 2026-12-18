@@ -1,0 +1,33 @@
+{
+  "schema": "pc-session-sustainability-smoke/1",
+  "captured_at": "2026-12-18",
+  "scenario": {
+    "execution_mode": "synthetic_wait_persona",
+    "actions": 300,
+    "simulated_elapsed_s": 3600,
+    "final_observation_sequence": 306,
+    "measured_elapsed_s": 10.458,
+    "measurement": "Python tracemalloc current and peak heap; excludes native allocations and OS process RSS"
+  },
+  "before_bounded_frame_retention": {
+    "retained_time_frames": 3601,
+    "current_heap_mb": 19.92,
+    "peak_heap_mb": 20.38,
+    "archive_bytes": 115815,
+    "measured_elapsed_s": 10.245
+  },
+  "after_bounded_frame_retention": {
+    "retained_time_frames": 256,
+    "current_heap_mb": 1.86,
+    "peak_heap_mb": 2.86,
+    "archive_bytes": 115815,
+    "measured_elapsed_s": 10.458
+  },
+  "change": "PC runtime incremental observation packet retains only the most recent 256 time frames; the append-only observation archive and incremental F2 history remain available.",
+  "limitations": [
+    "synthetic persona actions, no physical device or network",
+    "tracemalloc is Python-managed heap, not process RSS",
+    "one run before and one after; not a statistical performance study",
+    "full event archive remains proportional to session duration on disk and in source observation rows"
+  ]
+}

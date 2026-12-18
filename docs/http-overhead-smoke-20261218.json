@@ -1,0 +1,28 @@
+{
+  "schema": "pc-http-overhead-smoke/1",
+  "started_utc": "2026-12-18T10:43:16.303762+00:00",
+  "finished_utc": "2026-12-18T10:43:19.771819+00:00",
+  "provenance": "synthetic_pc_workbench",
+  "execution_mode": "localhost_http_no_tls",
+  "scenario": "sequential_wait_actions",
+  "requests": 100,
+  "work_definition": {
+    "id": "",
+    "version": ""
+  },
+  "bytes": {
+    "request_body": 9500,
+    "response_body": 28804,
+    "http_headers": 35900,
+    "request_headers": 12500,
+    "response_headers": 23400,
+    "http_total": 74204,
+    "header_fraction": 0.9372389306599833
+  },
+  "limitations": [
+    "TCP/IP framing is excluded",
+    "TLS is not enabled",
+    "localhost is not a LAN measurement",
+    "synthetic workbench actions are not VR operations"
+  ]
+}

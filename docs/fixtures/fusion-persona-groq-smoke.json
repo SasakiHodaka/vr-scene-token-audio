@@ -1,0 +1,6 @@
+{
+  "goal": "見えている部品で組立を一手進め、取付結果を確認する",
+  "placement_limit": 1,
+  "retry_limit": 1,
+  "connector_knowledge": false
+}

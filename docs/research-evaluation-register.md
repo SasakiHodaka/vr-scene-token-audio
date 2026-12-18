@@ -1,5 +1,90 @@
 # 評価・改善台帳
 
+## 2026-12-15 第4段階 PC探索結果
+
+[結果・再現方法](pc-phase4-results.md)。変更後3試行で計測本文約307 kB、通常更新24件の描画通知中央値25.91 ms。初回は約711〜721 ms。候補生成は6問中5件保留、誤取付注入6件を全て見逃し、合成した上板を上田と認識。Python60件、Unity70/27件成功。次は独立課題、対象語確認、初期化と定常時の分離計測、実XR原点対応。人への有効性は未確認。
+
+
+## 2026-12-15 PC双方向支援の統合
+
+[統合試験記録・再現手順](pc-support-integration.md)。Unity→HTTP→Edge→ローカルQwen3→模擬承認→Unity提示と解除を確認。Python43件、Unity70/27件成功。2画面の別試行では更新9回、Token本文14,428 B、生成開始から描画通知まで中央値132.76 ms。独立した正解と実機の人間への効果は未確認。次は同じ経路で部品別保持と履歴追加取得を比較する。
+
+
+## 2026-12-15 部品別要約と履歴取得
+
+[優先31項目と再現結果](priority-31.md)。既存64試行で部品別要約79,595 B、毎回照会92,459 B、操作履歴106,091 B、各832問正答。関連17試験成功。次は独立問題と、取付拒否から熟練者承認・初心者提示・再観測までのPC統合試験。ネットワーク遅延と実機効果は未評価。
+
+
+## 2026-12-15 E1 PC探索・通信復元・ローカルAI
+
+[条件・結果・再現手順](e1-pc-results.md)。64試行832問で操作履歴832、総回数付き要約768、通常要約704、状態512正答。旧5試行の再生成一致。固定74件と追加13件成功。Qwen3は拒否なしを全件保留。次は独立質問・人手注釈、部品別回数と履歴再取得の比較、末尾欠落時の再同期。実機・有効性・利用量削減は未確認。前回保存版141259のZIP検証済み。既存1420件の差分はAGENTS.mdとRESUME.mdのみ。新規文書4件を含め再保存。
+
+
+## 2026-12-08 同一条件の目的別ライブ比較・音声と操作結果の接続
+
+[224件の台帳とライブ配送・音声の実測](research-live-purpose-20261208.md)。全区間、ヒント用7件、位置追加後11件の各条件でSDK取付1件。位置は追加要求後に提示できた。取付結果を受信側へ戻した系列の累積HTTP本文は856,558／21,576／25,371 B。合成音声を加えた試行で、同一セッションの日本語音声の配送・PC再生とUnity取付・返送を確認。意図分類候補は凍結済み7問で規則0/7から7/7。小規模・非盲検の探索評価として扱う。
+
+## 2026-12-08 構造と選択の交差比較・模擬熟練者のUnity接続
+
+[評価結果・再現手順・個別タスク台帳](research-composition-factors-20261208.md)。ポンプ4問で、同じ観測をSQLite行とv1区間へ符号化した。World Model選択は両方式で根拠10/10群を保持し、SQLite行のJSONは26,164 Bから9,211 B、v1区間では40,536 Bから23,603 B。既存の意図規則は4問とも一致しなかった。分離Unityでは実観測を別プロセスでHTTP受信し、復元質問に対する模擬熟練者のヒントに続いて同じセッションでSDK取付1件を確認した。
+
+## 2026-12-08 残存マイルストーンの再評価
+
+[4段階評価・切断時の6方式比較・生成区間と送信周期](research-milestones-20261208.md)。両データで接続中は全方式4/4。切断中は生ログ・端末SQLite・全情報Tokenが4/6、サーバーSQLiteが2/6、目的別増分がドローン3/6・配電盤2/6。ポンプ4問ではWorld Modelが根拠10/10群を保持し、既存規則の意図は0/4。Groq応答と物理・音声の通し試験は未取得。
+
+## 2026-12-08 Questなし研究サイクル
+
+[Phase別棚卸し・定量結果・暫定指針](offline-research-cycle-20261208.md)。発話終了時点で期限切れの根拠を拒否し、受信Tokenだけを使う対話APIを追加した。分離HTTPの再同期・音声制御文脈、分離Unityのシード付き再試行、ドローン・配電盤の5方式比較各3反復を確認。Python回帰、Unity EditModeとPythonブリッジ込みPlayModeを実行。Groq再認証、実モデルによる物理操作、異なるSDK工程完遂、実機・別PCの結果は未取得。
+
+## 2026-12-07 ポンプ組立の別立て評価とUnity一手試験の起動準備
+
+- 先行22件の条件を変更せず、ポンプ組立の合成評価4問で、固定時間・件数、対象位置・操作・関係の索引、World Model、制限なしを切り替える実モデル評価経路を追加。正解ラベルとWorld Modelの回答をモデルに渡さず、発話終了時点までの観測を増分で復元する。別発話・期限切れ・撤回済みの関係を根拠にした応答を棄却する。
+- 模擬送信監査では再取付の固定1秒と固定2件が1/3群、索引・World Model・制限なしが3/3群。次工程は固定1秒1/4、固定2件2/4、World Model4/4。15条件でローカル送信予約上限に収まった。実モデルの結果は未取得。
+- 現行バッチの完了後に同じ無料枠台帳でUnity一手試験を開始できるセキュア入力ウィンドウを起動した。新規Quest収録と独立映像照合は未実施。
+- 15:39 JST時点の同条件ペアは17/22件。合成15件の全情報・目的別で意図15/15・13/15、対象正解3・4、適切な保留6・6、必須根拠13/14群ずつ。先に揃ったUnity由来2件は意図2/2ずつ、対象正解1・2。補足合成はこの途中集計に含まない。
+- 15:46 JSTに22件の応答を取得。その後、補足3件とポンプ組立v1で発話文字列が `?` に置換されていたことを実入力から確認した。補足3件を除いた19件では全情報・目的別の順に意図19/19・17/19、対象正解4/19・7/19、誤認識各3、適切な保留各6、必須根拠21/22群ずつ。発話を復元したv2を分けて再試験する。[構成評価記録](semantic-composition-evaluation-20261207.md)
+
+[再現・評価仕様](retrieval-model-and-unity-pilot-20261207.md)
+
+## 2026-12-07 目的・関係に基づく履歴取得の開発
+
+- Groq評価経路と設定を変更せず、独立したオフライン履歴比較ツールを追加。既存のWorld Model照会と増分配送を再利用し、再取付2/2、次工程3/3、発話対象と撤回の各1/1の根拠を復元。再取付の追加量は対象部品履歴1,886 B、照会による取得1,095 B。固定2件で不足した次工程は根拠保持を優先するため照会による取得で増加した。
+- 発話IDと関係の境界時点の状態を記録し、別発話、撤回、期限切れの関係を現在発話の候補から外す。開発ケースによるオフライン検査であり、実モデルと独立収録の評価は別に扱う。
+- ペルソナのGroq物理試験用に、特定部品に固定せず可視範囲から一手選ぶ設定を準備。既存Unityログの取付と工程状態を採点器で再確認した。新規実モデル物理試験とQuest収録は未実施。
+- 15:31 JSTのGroq同条件ペアは12/22件。合成の全情報・目的別で意図12/12・10/12、対象正解3・4、適切な保留4・4、必須根拠保持13/14群ずつ。入力67,080 B・66,180 B。固定された評価条件の下で継続し、履歴取得試作の結果は混ぜない。Python回帰294件通過。
+
+[開発結果・再現手順](purpose-history-development-20261207.md)
+
+## 2026-12-07 同条件ペアの実モデル集計と履歴取得
+
+- 22件バッチを継続。15:17 JST時点で同一条件の合成5件が揃い、意図は全情報・目的別とも5/5。対象正解は2件と3件、適切な保留は各1件。全情報での姿勢・位置の保留は別発話の関係ID引用が原因。比較ツールは異なる提示形式、指示文、片側応答、送信前エラーを同条件ペアに混ぜない。
+- 既存のWorld Model照会と追加取得をオフライン再生。固定1秒では次工程の根拠1/3件、再取付0/2件を保持し、目的別の追加取得ではそれぞれ3/3件と2/2件を復元。観測ギャップ後は履歴を判定不能とした。理想化したUnityログ配送で1秒周期の取付通知最大待ちは717.9 ms、取付イベントの即時送信を加えると0 ms。
+- 第1回Questの保存先に新規収録は確認できていない。UnityとMetaランタイムは起動済み。評価バッチ完了後に全22件の同条件比較を確定し、実モデルのペルソナ物理試験に進む。
+- 15:20 JSTの同条件ペアは7/22件。両条件で意図7/7、根拠保持10/10群。正解対象は全情報2件、目的別3件。Python回帰は集計条件の試験を含め290件通過。
+
+[途中集計と再現方法](semantic-composition-evaluation-20261207.md)
+
+## 2026-12-07 Scene Token構成の実モデル評価
+
+- 初回実モデルが返した対象は両条件で正解候補だったが、引用した集合に文字起こしIDがなかった。把持IDと文字起こしIDの両方を要求する既存検証を維持し、その契約と二つの位置意図の定義を共通プロンプトに明示した。保存応答と同等の根拠を拒否し、必要IDを含む模擬応答を通す試験を追加した。
+- 因果境界内で実際に提示した観測を使って必須根拠の保持を集計する。重複を取り除いた提示と種別ごとの直近件数制限を追加し、合成15件とUnity由来4件で模擬応答の入力を構築した。World Modelの既存合成時点照会も再実行した。新規Quest収録は未取得。
+- 段階評価の初回再入力で文字コードに起因する送信前エラーを観測した。入力を正規化し、認証ヘッダーに入らない文字を台帳予約より前に検出する。送信前エラーはモデルの保留判断から除外する。
+- 改訂後の実モデル再試行では、全情報で意図・対象・必須根拠が一致。目的別では意図が一致し、必須根拠2群が入力にある状態で対象を保留した。合成とUnity由来の入力監査では、1秒制限で必須根拠保持が合成13/14から10/14、Unity 8/8から4/8に低下した。合成では関係除去でも13/14から11/14に低下した。
+- 合成15件の初段では3件で実応答のペアを取得。残る12件はHTTP要求全体の予約上限を超え、送信前に停止した。重複を削減した `observation-defaults/1` では、HTTPクライアントを通した模擬送信で対象19件と補足3件の全要求が1要求の予約上限に収まることを確認。成功後の台帳はAPI実測値に更新し、待機中や未計測の要求は予約値を維持する。
+- `observation-defaults/1` で取得したUnity由来3組は、意図一致が両条件3/3。全情報は対象正解1・誤り2、目的別は正解1・誤り1・保留1。入力は18,971 Bから14,800 Bへ22.0%減少し、入力の必須根拠群は両方6/6。新形式で全組を再評価し、表示形式の異なる結果を混ぜずに集計する。
+
+[原因・採点・再現方法](semantic-composition-evaluation-20261207.md)
+
+## 2026-12-07 研究再開時の事前確認
+
+- Groqキー入力後、`openai/gpt-oss-120b` の合成JSONプローブがHTTP 403で停止した。キーなしのモデル一覧への疎通確認はGroqのHTTP 401を受信。403の応答本文は取得しておらず拒否理由は未確定。全情報・目的別Tokenの比較は未実施。
+- ダミーキーと同一の合成要求で、Python既定のUser-AgentではCloudflare 1010（HTTP 403）、研究クライアント名を明示するとGroq認証のHTTP 401を確認した。Groq用クライアントに `scene-token-research/1.0` を設定し、修正済みのプローブでもダミーキーで401を確認。Python回帰285件通過。
+- 修正後に実キーでJSONプローブと合成発話1件の比較を完了。全情報4,266 B、目的別3,948 B（モデル入力のJSON計測）。実モデルは両条件で `bracket` を提案したが、対象の根拠検査で棄却され、採点結果は両方とも保留。意図は全情報条件で一致、目的別条件で不一致。プローブ込み2,755 APIトークン。結果は `SceneTokenLogs/restart-preflight-20261207/groq-pilot-20261207-144126.json`。
+- 研究側 `68e66f5` のクリーンな作業ツリーで `python -B -m unittest discover -s Tools/tests -q` を実行し、285件すべて通過。GitHub側と履歴差があるため、検証対象はローカル版とした。
+- Unity 6000.0.58f2で通常収録用Fusion（`920806e`、ローカル変更あり）を起動し、`Drone Training Capture` の読み込みを確認。Metaランタイムは起動済み。Quest Link入場、追跡、新規録画・操作記録は人手試行待ち。
+- 保存済みQuestログを `analyze_quest3_capture.py` の `--purpose-evaluation` と `--persona` 付きで再解析し、101,240観測から494 Tokenを生成して観測の完全復元を確認。独立映像注釈は未入力。出力は `SceneTokenLogs/restart-preflight-20261207/saved-quest/`。
+- Groq用の合成1発話を `evaluate_scene_token_semantics.py` のルール条件で実行。文字起こしのみでは指示対象を保留し、作業情報を含む条件では注釈の対象と必要根拠を復元した。出力は `SceneTokenLogs/restart-preflight-20261207/semantic-baseline.json`。`SCENE_TOKEN_MODEL_API_KEY` 未設定のためAPI接続と実モデル採点は待機中。
+
 ## 2026-12-06 Groq Freeへの切替
 
 | 共通評価 | 確認結果 |
@@ -257,3 +342,29 @@ C1/C2では、同じ「取付」の後でも工程完了なら完了確認を勧
 | 3 文脈復元 | 操作・履歴が十分なときの値 → 欠落、期限超過で保留 | 6場面で合成の誤断定0。発話の元対象、複数担当の競合や撤回を独立注釈付き保存データで検証する余地あり |
 | 4 AI・支援 | ID検査だけで矛盾本文がレビューに進む → 既知の矛盾を保留。期限境界は生成準備 → 保留 | 既存の助言負例とペルソナ別成長図を再利用し、期限境界の回帰試験を追加。独立LLM認証・人の採点は保留 |
 | 5 統合 | v1と同情報のログに共通規則を適用 | 研究上の主張は用途と期限に基づく項目・配送選択。形式固有の性能優位、新規性の最終判断、人によるVRと別PCの実測は未確認 |
+## 2026-12-08 実機・実モデル統合への移行
+
+次の比較単位は Quest 3 の新規人手収録、分離Unityのモデル一手試験、同一条件のGroq履歴評価の反復。元の実モデル19件、合成開発セット、分離Unityのローカル規則試験は既存のデータとして保持する。新規人手収録では映像注釈を先に固定し、観測精度と欠測、時刻整合、処理負荷を照合する。実収録の不足情報を次の構成変更の根拠にする。
+
+| 新規測定・確認 | 結果と範囲 |
+|---|---|
+| GitHub先端 `76566e7` とローカル `68e66f5` の比較 | 共通祖先 `2341518`。ローカル5件、GitHub14件が各系列に固有。取得先は `FETCH_HEAD` |
+| Unity試験の作業時間・操作間隔の再集計 | ローカル規則の通常試験は2.946秒、操作間1.156秒。選択に60秒待ちを入れた試験は65.872秒、操作間62.587秒。両試験のSDK取付確認は1件 |
+| 実モデル計測の準備 | 新規応答ログにAPI要求・応答の本文バイト数、ローカル待機とHTTP経過時間を記録。Scene Tokenの配送量とAPI本文量は別の経路として記録し、通信ヘッダー・TLSは計測範囲外 |
+| Quest 3新規収録・Groq一手・別PC統合 | 新規結果なし。必要な入力は、操作者によるQuest Link入場・収録、Groq Freeキーのローカルセキュア入力、受信側の別端末 |
+
+
+## Latest system integration status (2026-12-17)
+
+See [system integration status](system-integration-status-20261217.md) for the completed session restart/checkpoint recovery, current Scene Token and Unity transport contents, 537-test result, provisional progress, and remaining Editor/Quest/two-device checks.
+
+
+## System implementation environment note (2026-12-17)
+See [environment recovery report](environment-recovery-20261217.md) for Unity scene provenance and Japanese ASR setup. No comparative evaluation was run in this implementation pass.
+
+### Development validation note 2026-12-17
+A saved Japanese WAV was passed through local whisper.cpp and represented as Scene Token speech evidence; the measured warm latency and token metadata are in [system integration status](system-integration-status-20261217.md). This confirms a development path only and is not part of final comparative research evaluation.
+
+Development validation update: the full Python suite passed **540/540** and the Unity C# compile succeeded. Unity Test Runner did not execute because the environment lacks a valid Editor license; this is recorded as an infrastructure limitation, not an experimental outcome.
+
+Voice integration development note: continuous-chunk VAD and local approved-support playback were verified at the code/synthetic-stream level, not as a microphone or Unity/Quest experiment. The 2.5 s audio interval and 0.25 s observation marker use separate declared clocks. Full development suite **541/541 passed**; details are in [system integration status](system-integration-status-20261217.md).

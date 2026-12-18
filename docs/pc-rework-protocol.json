@@ -1,0 +1,38 @@
+{
+  "start": [
+    "grab magnetic-leg",
+    "move 0 1 1",
+    "rotate 90",
+    "release",
+    "grab magnetic-leg",
+    "ask Which socket?"
+  ],
+  "branches": {
+    "a": [],
+    "b": [
+      "mount board-slot"
+    ],
+    "c": [
+      "wait 12"
+    ],
+    "d": [
+      "mount board-slot",
+      "wait 12"
+    ],
+    "e": [
+      "release",
+      "grab magnetic-leg"
+    ]
+  },
+  "finish": [
+    "mount leg-socket",
+    "grab upper-board",
+    "move 1 1 0",
+    "rotate 90",
+    "mount board-slot",
+    "detach upper-board",
+    "grab upper-board",
+    "mount board-slot",
+    "end"
+  ]
+}

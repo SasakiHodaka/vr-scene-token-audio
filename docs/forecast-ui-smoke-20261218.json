@@ -1,0 +1,24 @@
+{
+  "schema": "forecast-ui-freshness-smoke/1",
+  "provenance": "synthetic PC expert browser; no physical work observed",
+  "checks": {
+    "stale_nonempty_behavioral_forecast": "suppressed; current projection says no sequence-matched prediction",
+    "stale_definition_preview": "suppressed and marked for recomputation",
+    "insufficient_history": "abstention reason shown with source and current sequence",
+    "definition_derived_work": "shown separately from behavioral prediction",
+    "definition_forecast_metadata": "token version, sequence, time, expiry and invalidation causes visible",
+    "automatic_instruction": false
+  },
+  "browser_observed_text": "??sequence???????????????????????????????\n????????????????????? as-of version a654cd0cba45b8ceb8410e655ee79c2c99242bc9e40c1418b1613666b03e791c / sequence 10 / t=2.5 s?????: version?? / sequence????????: relevant_process_state_change, definition_identity_change, observation_gap?",
+  "isolated_browser_cases": {
+    "stale_sequence_3_against_current_4": {
+      "prediction_shown": false,
+      "workflow_candidate_returned": false
+    },
+    "insufficient_history_source_3_current_4": {
+      "abstention_reason_shown": true,
+      "workflow_as_of_sequence": 4
+    }
+  },
+  "screenshot": "docs/forecast-freshness-expert-20261218.png"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "integrated-scene-http-update-benchmark/1",
+  "status": "synthetic_pc_workbench_localhost_process_receiver",
+  "updates": 1000,
+  "exchange_count": 1002,
+  "transport_sizes": {
+    "integrated-token": {
+      "count": 1,
+      "sum_request_response_bytes": 7804,
+      "mean_exchange_bytes": 7804,
+      "max_exchange_bytes": 7804
+    },
+    "integrated-delta": {
+      "count": 998,
+      "sum_request_response_bytes": 8249577,
+      "mean_exchange_bytes": 8266.1,
+      "max_exchange_bytes": 8759
+    },
+    "integrated-checkpoint": {
+      "count": 3,
+      "sum_request_response_bytes": 362322,
+      "mean_exchange_bytes": 120774,
+      "max_exchange_bytes": 121008
+    }
+  },
+  "http_exchange_total_bytes": 8619703,
+  "mean_send_to_receiver_ms": 57.22,
+  "median_send_to_receiver_ms": 61.136,
+  "p95_send_to_receiver_ms": 93.041,
+  "max_send_to_receiver_ms": 113.545,
+  "final_sequence": 1007,
+  "final_state_sha256": "d374085a157936949a718fca4a03a82f046bdebae6bb07bc6b6eda524589f6f5",
+  "checkpoint_count": 3,
+  "limitations": [
+    "synthetic workbench inputs",
+    "localhost only",
+    "no Unity runtime or headset",
+    "no network fault injection"
+  ]
+}

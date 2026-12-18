@@ -1,0 +1,150 @@
+{
+  "schema": "integrated-scene-http-update-benchmark/1",
+  "status": "synthetic_pc_workbench_localhost_process_receiver",
+  "updates": 1000,
+  "exchange_count": 1002,
+  "transport_sizes": {
+    "integrated-token": {
+      "count": 1,
+      "sum_request_bytes": 3977,
+      "sum_response_bytes": 8104,
+      "sum_request_response_bytes": 12081,
+      "mean_exchange_bytes": 12081,
+      "max_exchange_bytes": 12081
+    },
+    "integrated-delta": {
+      "count": 998,
+      "sum_request_bytes": 2840979,
+      "sum_response_bytes": 220647,
+      "sum_request_response_bytes": 3061626,
+      "mean_exchange_bytes": 3067.8,
+      "max_exchange_bytes": 12491
+    },
+    "integrated-checkpoint": {
+      "count": 3,
+      "sum_request_bytes": 348951,
+      "sum_response_bytes": 651,
+      "sum_request_response_bytes": 349602,
+      "mean_exchange_bytes": 116534,
+      "max_exchange_bytes": 116766
+    }
+  },
+  "http_exchange_total_bytes": 3423309,
+  "state_poll_profile": "expert_browser_display_only_with_forecast_id",
+  "expert_browser_state_polls": {
+    "count": 1001,
+    "request_bytes": 289847,
+    "response_bytes": 3125060,
+    "body_total_bytes": 3414907
+  },
+  "expert_browser_state_delivery_modes": {
+    "snapshot": 1,
+    "delta": 1000,
+    "unchanged": 0
+  },
+  "system_body_total_bytes": 6838216,
+  "processing_breakdown": {
+    "token_projection": {
+      "count": 1002,
+      "mean_ms": 0.189,
+      "median_ms": 0.188,
+      "p95_ms": 0.21,
+      "max_ms": 0.562
+    },
+    "f2_composition": {
+      "count": 1002,
+      "mean_ms": 0.023,
+      "median_ms": 0.023,
+      "p95_ms": 0.026,
+      "max_ms": 0.067
+    },
+    "f2_incremental_update": {
+      "count": 1002,
+      "mean_ms": 0.023,
+      "median_ms": 0.023,
+      "p95_ms": 0.026,
+      "max_ms": 0.067
+    },
+    "capture_total": {
+      "count": 1002,
+      "mean_ms": 0.141,
+      "median_ms": 0.139,
+      "p95_ms": 0.151,
+      "max_ms": 0.282
+    },
+    "incremental_packet_update": {
+      "count": 1002,
+      "mean_ms": 0.141,
+      "median_ms": 0.14,
+      "p95_ms": 0.156,
+      "max_ms": 0.488
+    },
+    "adapter": {
+      "count": 1002,
+      "mean_ms": 0.177,
+      "median_ms": 0.175,
+      "p95_ms": 0.191,
+      "max_ms": 0.324
+    },
+    "delta_checkpoint_build": {
+      "count": 1002,
+      "mean_ms": 0.13,
+      "median_ms": 0.125,
+      "p95_ms": 0.134,
+      "max_ms": 1.429
+    },
+    "http_roundtrip_from_sender": {
+      "count": 1002,
+      "mean_ms": 20.15,
+      "median_ms": 19.396,
+      "p95_ms": 28.118,
+      "max_ms": 53.261
+    },
+    "http_encode": {
+      "count": 1002,
+      "mean_ms": 0.045,
+      "median_ms": 0.042,
+      "p95_ms": 0.044,
+      "max_ms": 1.113
+    },
+    "receiver_delta_and_parent_check": {
+      "count": 1002,
+      "mean_ms": 0.668,
+      "median_ms": 0.631,
+      "p95_ms": 0.723,
+      "max_ms": 5.814
+    },
+    "independent_receiver_process": {
+      "count": 1002,
+      "mean_ms": 4.924,
+      "median_ms": 4.901,
+      "p95_ms": 5.035,
+      "max_ms": 7.745
+    },
+    "receiver_full_route": {
+      "count": 1002,
+      "mean_ms": 6.371,
+      "median_ms": 5.923,
+      "p95_ms": 6.381,
+      "max_ms": 39.281
+    }
+  },
+  "mean_send_to_receiver_ms": 22.462,
+  "median_send_to_receiver_ms": 21.685,
+  "p95_send_to_receiver_ms": 30.32,
+  "max_send_to_receiver_ms": 55.563,
+  "final_sequence": 1007,
+  "incremental_capture_matches_full_replay": true,
+  "full_history_reference": {
+    "capture_ms": 69.7,
+    "f2_composition_ms": 31.555499997921288
+  },
+  "final_state_sha256": "728cdb54c9e66d31c06b0f64abbcb837559f3cac7baf6eb89d1d0182ad98bc97",
+  "checkpoint_count": 3,
+  "limitations": [
+    "synthetic workbench inputs",
+    "localhost only",
+    "no Unity runtime or headset",
+    "no network fault injection"
+  ]
+}

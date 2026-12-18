@@ -1,0 +1,23 @@
+{
+  "schema": "development-observation-fixture/1",
+  "fixture": "docs/fixtures/foreground-browser-poll-20261218-observations.jsonl",
+  "sha256": "96f5c834581642b8d8e241e09e8eaf3352f7a774fd4b414a2c3ad228c3d11059",
+  "acquired_at": "2026-12-18",
+  "origin": "synthetic_python_persona_simulation",
+  "associated_session": "SceneTokenLogs/pc-loop-20261218-171642-947444",
+  "execution_mode": "python_persona_simulation",
+  "session_id": "5b7c212904084b8cb4b365d2dffcd126",
+  "observation_count": 90,
+  "sequence_range": [1, 90],
+  "simulated_time_range_s": [0.25, 982.5],
+  "kind_counts": {
+    "session_start": 1,
+    "pose": 3,
+    "relation": 2,
+    "process": 1,
+    "native": 83
+  },
+  "physical_event_times_available": false,
+  "unity_human_operation_verified": false,
+  "purpose": "Deterministic fixture for saved-capture token production and replay; not a Unity/Quest observation."
+}

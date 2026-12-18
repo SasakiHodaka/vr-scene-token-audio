@@ -1,0 +1,63 @@
+{
+  "schema": "pc-http-overhead-smoke/1",
+  "started_utc": "2026-12-18T11:05:35.334239+00:00",
+  "finished_utc": "2026-12-18T11:06:16.953165+00:00",
+  "provenance": "synthetic_pc_workbench",
+  "execution_mode": "localhost_http_no_tls",
+  "scenario": "sequential_wait_actions",
+  "requests": 1000,
+  "session_id": "10dd9de47a814facb979fcaa262bb93e",
+  "sequence_start": 6,
+  "sequence_end": 1006,
+  "work_definition": {
+    "id": null,
+    "version": null
+  },
+  "bytes": {
+    "request_body": 95000,
+    "response_body": 288926,
+    "http_headers": 359000,
+    "request_headers": 125000,
+    "response_headers": 234000,
+    "http_total": 742926,
+    "header_fraction": 0.9350760302766679
+  },
+  "per_request": {
+    "request_body_bytes": {
+      "min": 95,
+      "median": 95.0,
+      "p95": 95,
+      "max": 95
+    },
+    "response_body_bytes": {
+      "min": 287,
+      "median": 289.0,
+      "p95": 289,
+      "max": 294
+    },
+    "http_header_bytes": {
+      "min": 359,
+      "median": 359.0,
+      "p95": 359,
+      "max": 359
+    },
+    "http_total_bytes": {
+      "min": 741,
+      "median": 743.0,
+      "p95": 743,
+      "max": 748
+    },
+    "roundtrip_ms": {
+      "min": 10.687800007872283,
+      "median": 45.36450000159675,
+      "p95": 47.495899998466484,
+      "max": 93.68150000227615
+    }
+  },
+  "limitations": [
+    "TCP/IP framing is excluded",
+    "TLS is not enabled",
+    "localhost is not a LAN measurement",
+    "synthetic workbench actions are not VR operations"
+  ]
+}

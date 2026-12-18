@@ -1,0 +1,790 @@
+{
+  "schema": "integrated-scene-scenario-answers/1",
+  "annotation_status": "author_created_synthetic_holdout_gold",
+  "cases": {
+    "H01": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "clamp-D",
+        "position_m": [
+          0.08,
+          0.17,
+          0.24
+        ],
+        "yaw_deg": 0,
+        "attached": false
+      },
+      "level": 1,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H02": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "bolt-K",
+        "position_m": [
+          0.19,
+          0.2,
+          0.22
+        ],
+        "yaw_deg": 37,
+        "attached": true
+      },
+      "level": 1,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H03": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "gear-R",
+        "position_m": [
+          0.3,
+          0.23,
+          0.2
+        ],
+        "yaw_deg": 74,
+        "attached": false
+      },
+      "level": 1,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H04": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "hinge-M",
+        "position_m": [
+          0.41,
+          0.26,
+          0.24
+        ],
+        "yaw_deg": 111,
+        "attached": true
+      },
+      "level": 1,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H05": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "rotor-Q",
+        "position_m": [
+          0.52,
+          0.17,
+          0.22
+        ],
+        "yaw_deg": 148,
+        "attached": false
+      },
+      "level": 1,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H06": {
+      "result": {
+        "status": "wrong_part_selected",
+        "selected_part": "gear-R",
+        "required_part": "clamp-D"
+      },
+      "level": 2,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H07": {
+      "result": {
+        "status": "wrong_part_selected",
+        "selected_part": "hinge-M",
+        "required_part": "bolt-K"
+      },
+      "level": 2,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H08": {
+      "result": {
+        "status": "wrong_part_selected",
+        "selected_part": "rotor-Q",
+        "required_part": "gear-R"
+      },
+      "level": 2,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H09": {
+      "result": {
+        "status": "required_part_selected",
+        "selected_part": "hinge-M",
+        "required_part": "hinge-M"
+      },
+      "level": 2,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H10": {
+      "result": {
+        "status": "wrong_part_selected",
+        "selected_part": "bolt-K",
+        "required_part": "rotor-Q"
+      },
+      "level": 2,
+      "evidence": [],
+      "minimum_condition": "B_base"
+    },
+    "H11": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "clamp-D",
+        "suggested_position_m": [
+          0.27,
+          0.243,
+          0.29
+        ]
+      },
+      "level": 4,
+      "evidence": [
+        "H11/position-rule-11"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H12": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "bolt-K",
+        "suggested_position_m": [
+          0.287,
+          0.227,
+          0.305
+        ]
+      },
+      "level": 4,
+      "evidence": [
+        "H12/position-rule-12"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H13": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "gear-R",
+        "suggested_position_m": [
+          0.329,
+          0.2,
+          0.3
+        ]
+      },
+      "level": 4,
+      "evidence": [
+        "H13/position-rule-13"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H14": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "hinge-M",
+        "suggested_position_m": [
+          0.321,
+          0.234,
+          0.29
+        ]
+      },
+      "level": 4,
+      "evidence": [
+        "H14/position-rule-14"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H15": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "rotor-Q",
+        "suggested_position_m": [
+          0.338,
+          0.218,
+          0.284
+        ]
+      },
+      "level": 4,
+      "evidence": [
+        "H15/position-rule-15"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H16": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "clamp-D",
+        "suggested_yaw_deg": 297
+      },
+      "level": 4,
+      "evidence": [
+        "H16/orientation-rule-16"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H17": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "bolt-K",
+        "suggested_yaw_deg": 34
+      },
+      "level": 4,
+      "evidence": [
+        "H17/orientation-rule-17"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H18": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "gear-R",
+        "suggested_yaw_deg": 335
+      },
+      "level": 4,
+      "evidence": [
+        "H18/orientation-rule-18"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H19": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "hinge-M",
+        "suggested_yaw_deg": 72
+      },
+      "level": 4,
+      "evidence": [
+        "H19/orientation-rule-19"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H20": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "rotor-Q",
+        "suggested_yaw_deg": 13
+      },
+      "level": 4,
+      "evidence": [
+        "H20/orientation-rule-20"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H21": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "clamp-D",
+          "bolt-K",
+          "hinge-M"
+        ]
+      },
+      "level": 3,
+      "evidence": [
+        "H21/evidence-1",
+        "H21/evidence-2",
+        "H21/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H22": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "bolt-K",
+          "gear-R",
+          "rotor-Q"
+        ]
+      },
+      "level": 3,
+      "evidence": [
+        "H22/evidence-1",
+        "H22/evidence-2",
+        "H22/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H23": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "gear-R",
+          "hinge-M",
+          "clamp-D"
+        ]
+      },
+      "level": 3,
+      "evidence": [
+        "H23/evidence-1",
+        "H23/evidence-2",
+        "H23/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H24": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "hinge-M",
+          "rotor-Q",
+          "bolt-K"
+        ]
+      },
+      "level": 3,
+      "evidence": [
+        "H24/evidence-1",
+        "H24/evidence-2",
+        "H24/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H25": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "rotor-Q",
+          "clamp-D",
+          "gear-R"
+        ]
+      },
+      "level": 3,
+      "evidence": [
+        "H25/evidence-1",
+        "H25/evidence-2",
+        "H25/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H26": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "clamp-D",
+        "count": 4
+      },
+      "level": 3,
+      "evidence": [
+        "H26/evidence-1",
+        "H26/evidence-2",
+        "H26/evidence-3",
+        "H26/evidence-4"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H27": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "bolt-K",
+        "count": 4
+      },
+      "level": 3,
+      "evidence": [
+        "H27/evidence-1",
+        "H27/evidence-2",
+        "H27/evidence-3",
+        "H27/evidence-4"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H28": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "gear-R",
+        "count": 3
+      },
+      "level": 3,
+      "evidence": [
+        "H28/evidence-1",
+        "H28/evidence-2",
+        "H28/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H29": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "hinge-M",
+        "count": 3
+      },
+      "level": 3,
+      "evidence": [
+        "H29/evidence-1",
+        "H29/evidence-2",
+        "H29/evidence-3"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H30": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "rotor-Q",
+        "count": 5
+      },
+      "level": 3,
+      "evidence": [
+        "H30/evidence-1",
+        "H30/evidence-2",
+        "H30/evidence-3",
+        "H30/evidence-4",
+        "H30/evidence-5"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H31": {
+      "result": {
+        "status": "stalled",
+        "duration_s": 545.0
+      },
+      "level": 3,
+      "evidence": [
+        "H31/last-action"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H32": {
+      "result": {
+        "status": "stalled",
+        "duration_s": 562.0
+      },
+      "level": 3,
+      "evidence": [
+        "H32/last-action"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H33": {
+      "result": {
+        "status": "stalled",
+        "duration_s": 579.0
+      },
+      "level": 3,
+      "evidence": [
+        "H33/last-action"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H34": {
+      "result": {
+        "status": "stalled",
+        "duration_s": 596.0
+      },
+      "level": 3,
+      "evidence": [
+        "H34/last-action"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H35": {
+      "result": {
+        "status": "active",
+        "duration_s": 613.0
+      },
+      "level": 3,
+      "evidence": [
+        "H35/last-action"
+      ],
+      "minimum_condition": "C_base_history"
+    },
+    "H36": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "clamp-D"
+      },
+      "level": 1,
+      "evidence": [
+        "H36/speech-36",
+        "H36/speech-context-36-1"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H37": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "bolt-K"
+      },
+      "level": 1,
+      "evidence": [
+        "H37/speech-37",
+        "H37/speech-context-37-1"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H38": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "gear-R"
+      },
+      "level": 1,
+      "evidence": [
+        "H38/speech-38",
+        "H38/speech-context-38-1"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H39": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "hinge-M"
+      },
+      "level": 1,
+      "evidence": [
+        "H39/speech-39",
+        "H39/speech-context-39-1"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H40": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "rotor-Q"
+      },
+      "level": 1,
+      "evidence": [
+        "H40/speech-40",
+        "H40/speech-context-40-1"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H41": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "clamp-D",
+        "operation_target": "bolt-K"
+      },
+      "level": 2,
+      "evidence": [
+        "H41/speech-context-41-1",
+        "H41/speech-context-41-2"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H42": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "bolt-K",
+        "operation_target": "gear-R"
+      },
+      "level": 2,
+      "evidence": [
+        "H42/speech-context-42-1",
+        "H42/speech-context-42-2"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H43": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "gear-R",
+        "operation_target": "hinge-M"
+      },
+      "level": 2,
+      "evidence": [
+        "H43/speech-context-43-1",
+        "H43/speech-context-43-2"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H44": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "hinge-M",
+        "operation_target": "rotor-Q"
+      },
+      "level": 2,
+      "evidence": [
+        "H44/speech-context-44-1",
+        "H44/speech-context-44-2"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H45": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "rotor-Q",
+        "operation_target": "clamp-D"
+      },
+      "level": 2,
+      "evidence": [
+        "H45/speech-context-45-1",
+        "H45/speech-context-45-2"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H46": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "H46/speech-context-46-1"
+      ],
+      "abstain": true,
+      "minimum_condition": "F_all_observations"
+    },
+    "H47": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "H47/speech-context-47-1"
+      ],
+      "abstain": true,
+      "minimum_condition": "F_all_observations"
+    },
+    "H48": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "H48/speech-context-48-1"
+      ],
+      "abstain": true,
+      "minimum_condition": "F_all_observations"
+    },
+    "H49": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "H49/speech-context-49-1"
+      ],
+      "abstain": true,
+      "minimum_condition": "F_all_observations"
+    },
+    "H50": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "H50/speech-context-50-1"
+      ],
+      "abstain": true,
+      "minimum_condition": "F_all_observations"
+    },
+    "H51": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "clamp-D",
+        "action": "attach",
+        "sequence": 54
+      },
+      "level": 2,
+      "evidence": [
+        "H51/event-51-1"
+      ],
+      "minimum_condition": "E_on_demand"
+    },
+    "H52": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "bolt-K",
+        "action": "attach",
+        "sequence": 55
+      },
+      "level": 2,
+      "evidence": [
+        "H52/event-52-1"
+      ],
+      "minimum_condition": "E_on_demand"
+    },
+    "H53": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "gear-R",
+        "action": "attach",
+        "sequence": 56
+      },
+      "level": 2,
+      "evidence": [
+        "H53/event-53-1"
+      ],
+      "minimum_condition": "E_on_demand"
+    },
+    "H54": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "hinge-M",
+        "action": "attach",
+        "sequence": 57
+      },
+      "level": 2,
+      "evidence": [
+        "H54/event-54-1"
+      ],
+      "minimum_condition": "E_on_demand"
+    },
+    "H55": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "rotor-Q",
+        "action": "attach",
+        "sequence": 58
+      },
+      "level": 2,
+      "evidence": [
+        "H55/event-55-1"
+      ],
+      "minimum_condition": "E_on_demand"
+    },
+    "H56": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "support-holdout-56",
+        "part_id": "clamp-D"
+      },
+      "level": 2,
+      "evidence": [
+        "H56/approval-56",
+        "H56/result-56"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H57": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "support-holdout-57",
+        "part_id": "bolt-K"
+      },
+      "level": 2,
+      "evidence": [
+        "H57/approval-57",
+        "H57/result-57"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H58": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "support-holdout-58",
+        "part_id": "gear-R"
+      },
+      "level": 2,
+      "evidence": [
+        "H58/approval-58",
+        "H58/result-58"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H59": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "support-holdout-59",
+        "part_id": "hinge-M"
+      },
+      "level": 2,
+      "evidence": [
+        "H59/approval-59",
+        "H59/result-59"
+      ],
+      "minimum_condition": "D_situation"
+    },
+    "H60": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "support-holdout-60",
+        "part_id": "rotor-Q"
+      },
+      "level": 2,
+      "evidence": [
+        "H60/approval-60",
+        "H60/result-60"
+      ],
+      "minimum_condition": "D_situation"
+    }
+  }
+}

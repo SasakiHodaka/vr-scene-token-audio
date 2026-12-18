@@ -2,9 +2,9 @@
 
 ## 対象と解析結果
 
-実行中のUnity 6000.0.58f2のプロジェクトは `C:\Users\acd-pc67\Downloads\fusion-vr-training-2.0.6`。このリポジトリの旧試作とは別で、`Assets/Training/Scene/Drone Training Capture.unity` に追加された `Assets/SceneTokenResearchIntegration` が収録している。既存の未コミット変更・元シーン・SDKは保持した。
+実行中のUnity 6000.0.58f2のプロジェクトは `%USERPROFILE%\Downloads\fusion-vr-training-2.0.6`。このリポジトリの旧試作とは別で、`Assets/Training/Scene/Drone Training Capture.unity` に追加された `Assets/SceneTokenResearchIntegration` が収録している。既存の未コミット変更・元シーン・SDKは保持した。
 
-収録ディレクトリ `SceneTokenAssemblyCaptures/c4155f6a103c46b18c14b3f1d3195c67` と性能ディレクトリ `Logs/performance/2669f2a601604c5da96883f5dea11c28` を解析。いずれも `Application.persistentDataPath = C:\Users\acd-pc67\AppData\LocalLow\Photon\FusionTraining Unity6` の下。収録開始は2026-11-12 13:07:08 JST。セッション・clock IDが一致することを確認した。
+収録ディレクトリ `SceneTokenAssemblyCaptures/c4155f6a103c46b18c14b3f1d3195c67` と性能ディレクトリ `Logs/performance/2669f2a601604c5da96883f5dea11c28` を解析。いずれも `Application.persistentDataPath = %USERPROFILE%\AppData\LocalLow\Photon\FusionTraining Unity6` の下。収録開始は2026-11-12 13:07:08 JST。セッション・clock IDが一致することを確認した。
 
 - 検出・接続部品51、工程3、参加者1、接続失敗0。
 - 元観測24件、CSV24行、送信フレーム24件。イベントID重複・連番欠損・形式間のイベント欠落なし。
@@ -42,13 +42,13 @@
 
 ## 検証と保存場所
 
-実行中Unityとの競合を避け、実モジュールのRuntimeと既存Testsを `C:\Users\acd-pc67\scene-token-performance-validation` にコピーして検証した。Fusion APIの型名を持つ模擬部品はこの検証環境だけに置いている。実Fusionプロジェクトに模擬部品を導入してはいけない。
+実行中Unityとの競合を避け、実モジュールのRuntimeと既存Testsを `%USERPROFILE%\scene-token-performance-validation` にコピーして検証した。Fusion APIの型名を持つ模擬部品はこの検証環境だけに置いている。実Fusionプロジェクトに模擬部品を導入してはいけない。
 
 - 同じ51部品・204取付点・1500無関係オブジェクトで、ウォームアップ2回後の15回中央値：旧182.5507 ms → 新0.6564 ms（約278倍、時間99.64%減）。これは探索単体の合成テストであり、実機FPSの測定値ではない。
 - 変更前の比較テストはPlayMode 1/1成功。後付け取付点・二重購読防止・無効化／再有効化・その後の把持／解放の保存も確認。
 - 修正後はUnity PlayMode 16/16、EditMode 2/2成功。XMLは検証プロジェクトの `Logs/baseline.xml`、`Logs/optimized-playmode.xml`、`Logs/optimized-editmode.xml`。ベンチマークの `allocated_bytes_per_scan=0` は使用ランタイムで有効な割当測定と確認できないため、改善の根拠として使わない。
 - 性能CSVに3列を追加したため、既存テストの列数期待値も21→24へ更新した。初回回帰実行の1件の失敗はこの列数期待値で、更新後は全件成功。
-- 元の4実装ファイルは `C:\Users\acd-pc67\SceneTokenBackups\2026-11-12-latency-before` に保存済み。
+- 元の4実装ファイルは `%USERPROFILE%\SceneTokenBackups\2026-11-12-latency-before` に保存済み。
 - このリポジトリには [修正差分](../Tools/patches/assembly-capture-latency.patch)、解析器、検証用fixture、[分離環境の再検証スクリプト](../Tools/Run-AssemblyCaptureTests.ps1) を保存。差分は既存モジュールへのパッチで、モジュール全体の配布物ではない。Fusionプロジェクトで適用する場合はまず `git apply --ignore-space-change --check <パッチ>`（既存ファイルの改行設定差を許容）。この環境では既に適用済みなので再適用しない。逆向きのcheckで実ファイルとの一致を確認済み。commit/pushは行っていない。
 
 ## 次回の実機確認

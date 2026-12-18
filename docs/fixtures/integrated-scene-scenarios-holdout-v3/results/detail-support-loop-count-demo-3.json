@@ -1,0 +1,1161 @@
+{
+  "schema": "scene-token-detail-support-loop-demo/1",
+  "status": "synthetic PC end-to-end integration demonstration; not user study",
+  "base_token": {
+    "schema": "scene-token-integrated/1",
+    "identity": {
+      "token_id": "27806933907c9ee9e68a3339782448460ba2efa839be4cb31664d04848eba03c",
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "clock_id": {
+        "status": "observed",
+        "value": "simulation-clock"
+      },
+      "coordinate_frame": {
+        "status": "observed",
+        "value": "simulated_workbench"
+      },
+      "sequence": 10,
+      "observed_at_s": 2.5,
+      "generated_at_utc": {
+        "status": "not_acquired"
+      },
+      "source_schema": "pc-support/1",
+      "source_id": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+    },
+    "layers": {
+      "base": {
+        "state": {
+          "status": "observed",
+          "value": {
+            "scene": {
+              "status": "observed",
+              "value": {
+                "points": [
+                  {
+                    "domain": "object",
+                    "name": "magnetic-leg",
+                    "xyz": [
+                      0,
+                      0,
+                      1
+                    ],
+                    "id": "2a2bb00832844e589dbd1086aacb01ed/3",
+                    "source": "persona_simulation",
+                    "time": 0.75
+                  },
+                  {
+                    "domain": "object",
+                    "name": "upper-board",
+                    "xyz": [
+                      1,
+                      0,
+                      1
+                    ],
+                    "id": "2a2bb00832844e589dbd1086aacb01ed/5",
+                    "source": "persona_simulation",
+                    "time": 1.25
+                  }
+                ],
+                "processes": [
+                  {
+                    "name": "landing-leg",
+                    "value": "started",
+                    "id": "2a2bb00832844e589dbd1086aacb01ed/6"
+                  }
+                ],
+                "time": 3,
+                "gap": false,
+                "withheld": 0
+              }
+            },
+            "attachments": {
+              "status": "observed",
+              "value": {}
+            },
+            "rotation": {
+              "status": "observed",
+              "value": {}
+            }
+          }
+        },
+        "processes": {
+          "status": "not_acquired"
+        },
+        "catalog": {
+          "status": "not_acquired"
+        }
+      },
+      "history_summary": {
+        "operation_order": {
+          "status": "observed",
+          "value": {
+            "magnetic-leg": {
+              "targets": [
+                null
+              ],
+              "evidence_ids": [
+                "2a2bb00832844e589dbd1086aacb01ed/7"
+              ]
+            }
+          }
+        },
+        "operation_order_scope": {
+          "status": "observed",
+          "value": "session_spine"
+        },
+        "operation_counts": {
+          "status": "not_acquired"
+        },
+        "latest_event": {
+          "status": "observed",
+          "value": {
+            "kind": "native",
+            "action": "speech_transcript",
+            "event_id": "2a2bb00832844e589dbd1086aacb01ed/10"
+          }
+        },
+        "previous_event_id": {
+          "status": "observed",
+          "value": "2a2bb00832844e589dbd1086aacb01ed/9"
+        }
+      },
+      "situation_dependent": {
+        "failures": {
+          "status": "observed",
+          "value": []
+        },
+        "stalls": {
+          "status": "observed",
+          "value": 0.25
+        },
+        "speech": {
+          "status": "observed",
+          "value": {
+            "failures": [],
+            "speech": {
+              "q7": [
+                {
+                  "text": "脚を何回つかんだ？",
+                  "actor_id": "learner",
+                  "start_s": 2.0,
+                  "end_s": 2.25,
+                  "source": "persona_simulation",
+                  "audio_sha256": null
+                },
+                "2a2bb00832844e589dbd1086aacb01ed/10",
+                2.5
+              ]
+            },
+            "speech_context": {
+              "held_parts": {
+                "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+              },
+              "latest_rejection": null,
+              "recent_rejections": []
+            },
+            "speech_summary": {
+              "schema": "scene-token-speech-summary/1",
+              "current_target": {
+                "part": "magnetic-leg",
+                "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+                "at_s": 1.75
+              },
+              "held_parts": [
+                {
+                  "part": "magnetic-leg",
+                  "event_id": "2a2bb00832844e589dbd1086aacb01ed/7"
+                }
+              ],
+              "recent_rejections": [],
+              "failure_ambiguous": false
+            },
+            "held_parts": {
+              "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+            }
+          }
+        },
+        "support": {
+          "status": "not_acquired"
+        },
+        "relations": {
+          "status": "not_acquired"
+        }
+      },
+      "on_demand_detail": {
+        "events": {
+          "status": "not_acquired"
+        },
+        "latest_event": {
+          "status": "observed",
+          "value": {
+            "kind": "native",
+            "action": "speech_transcript",
+            "event_id": "2a2bb00832844e589dbd1086aacb01ed/10"
+          }
+        },
+        "evidence": {
+          "status": "not_acquired"
+        },
+        "evidence_refs": {
+          "status": "observed",
+          "value": [
+            "2a2bb00832844e589dbd1086aacb01ed/7"
+          ]
+        },
+        "references": {
+          "status": "not_acquired"
+        }
+      }
+    },
+    "transport": {
+      "mode": "snapshot",
+      "source_version": {
+        "status": "observed",
+        "value": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+      },
+      "update_sequence": {
+        "status": "observed",
+        "value": 10
+      },
+      "checkpoint_id": {
+        "status": "not_acquired"
+      },
+      "checkpoint_sequence": {
+        "status": "not_acquired"
+      },
+      "based_on_token_id": {
+        "status": "not_acquired"
+      },
+      "observation_gap": {
+        "status": "observed",
+        "value": false
+      }
+    },
+    "extensions": {
+      "source_f2_schema": "scene-token-f2-operations/2",
+      "source_f2_version": {
+        "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+        "clock_id": "simulation-clock",
+        "at": 3,
+        "sequence": 10
+      },
+      "source_valid": {
+        "status": "observed",
+        "value": true
+      }
+    }
+  },
+  "receiver_before_detail": {
+    "schema": "scene-token-integrated-receiver-result/1",
+    "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+    "sequence": 10,
+    "restored": {
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "sequence": 10,
+      "observed_at_s": 2.5,
+      "state": {
+        "status": "observed",
+        "value": {
+          "scene": {
+            "status": "observed",
+            "value": {
+              "points": [
+                {
+                  "domain": "object",
+                  "name": "magnetic-leg",
+                  "xyz": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/3",
+                  "source": "persona_simulation",
+                  "time": 0.75
+                },
+                {
+                  "domain": "object",
+                  "name": "upper-board",
+                  "xyz": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/5",
+                  "source": "persona_simulation",
+                  "time": 1.25
+                }
+              ],
+              "processes": [
+                {
+                  "name": "landing-leg",
+                  "value": "started",
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/6"
+                }
+              ],
+              "time": 3,
+              "gap": false,
+              "withheld": 0
+            }
+          },
+          "attachments": {
+            "status": "observed",
+            "value": {}
+          },
+          "rotation": {
+            "status": "observed",
+            "value": {}
+          }
+        }
+      },
+      "operation_order": {
+        "status": "observed",
+        "value": {
+          "magnetic-leg": {
+            "targets": [
+              null
+            ],
+            "evidence_ids": [
+              "2a2bb00832844e589dbd1086aacb01ed/7"
+            ]
+          }
+        }
+      },
+      "operation_order_scope": {
+        "status": "observed",
+        "value": "session_spine"
+      },
+      "operation_counts": {
+        "status": "not_acquired"
+      },
+      "failures": {
+        "status": "observed",
+        "value": []
+      },
+      "speech": {
+        "status": "observed",
+        "value": {
+          "failures": [],
+          "speech": {
+            "q7": [
+              {
+                "text": "脚を何回つかんだ？",
+                "actor_id": "learner",
+                "start_s": 2.0,
+                "end_s": 2.25,
+                "source": "persona_simulation",
+                "audio_sha256": null
+              },
+              "2a2bb00832844e589dbd1086aacb01ed/10",
+              2.5
+            ]
+          },
+          "speech_context": {
+            "held_parts": {
+              "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+            },
+            "latest_rejection": null,
+            "recent_rejections": []
+          },
+          "speech_summary": {
+            "schema": "scene-token-speech-summary/1",
+            "current_target": {
+              "part": "magnetic-leg",
+              "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+              "at_s": 1.75
+            },
+            "held_parts": [
+              {
+                "part": "magnetic-leg",
+                "event_id": "2a2bb00832844e589dbd1086aacb01ed/7"
+              }
+            ],
+            "recent_rejections": [],
+            "failure_ambiguous": false
+          },
+          "held_parts": {
+            "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+          }
+        }
+      },
+      "support": {
+        "status": "not_acquired"
+      },
+      "events": {
+        "status": "not_acquired"
+      },
+      "evidence": {
+        "status": "not_acquired"
+      },
+      "transport": {
+        "mode": "snapshot",
+        "source_version": {
+          "status": "observed",
+          "value": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+        },
+        "update_sequence": {
+          "status": "observed",
+          "value": 10
+        },
+        "checkpoint_id": {
+          "status": "not_acquired"
+        },
+        "checkpoint_sequence": {
+          "status": "not_acquired"
+        },
+        "based_on_token_id": {
+          "status": "not_acquired"
+        },
+        "observation_gap": {
+          "status": "observed",
+          "value": false
+        }
+      }
+    },
+    "interpretation": {
+      "schema": "scene-token-interpretation/1",
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "sequence": 10,
+      "observed": {
+        "state": {
+          "scene": {
+            "status": "observed",
+            "value": {
+              "points": [
+                {
+                  "domain": "object",
+                  "name": "magnetic-leg",
+                  "xyz": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/3",
+                  "source": "persona_simulation",
+                  "time": 0.75
+                },
+                {
+                  "domain": "object",
+                  "name": "upper-board",
+                  "xyz": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/5",
+                  "source": "persona_simulation",
+                  "time": 1.25
+                }
+              ],
+              "processes": [
+                {
+                  "name": "landing-leg",
+                  "value": "started",
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/6"
+                }
+              ],
+              "time": 3,
+              "gap": false,
+              "withheld": 0
+            }
+          },
+          "attachments": {
+            "status": "observed",
+            "value": {}
+          },
+          "rotation": {
+            "status": "observed",
+            "value": {}
+          }
+        },
+        "latest_event": {
+          "kind": "native",
+          "action": "speech_transcript",
+          "event_id": "2a2bb00832844e589dbd1086aacb01ed/10"
+        },
+        "operation_order": {
+          "magnetic-leg": {
+            "targets": [
+              null
+            ],
+            "evidence_ids": [
+              "2a2bb00832844e589dbd1086aacb01ed/7"
+            ]
+          }
+        },
+        "operation_counts": {},
+        "failures": [],
+        "utterance": "脚を何回つかんだ？",
+        "speech": {
+          "failures": [],
+          "speech": {
+            "q7": [
+              {
+                "text": "脚を何回つかんだ？",
+                "actor_id": "learner",
+                "start_s": 2.0,
+                "end_s": 2.25,
+                "source": "persona_simulation",
+                "audio_sha256": null
+              },
+              "2a2bb00832844e589dbd1086aacb01ed/10",
+              2.5
+            ]
+          },
+          "speech_context": {
+            "held_parts": {
+              "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+            },
+            "latest_rejection": null,
+            "recent_rejections": []
+          },
+          "speech_summary": {
+            "schema": "scene-token-speech-summary/1",
+            "current_target": {
+              "part": "magnetic-leg",
+              "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+              "at_s": 1.75
+            },
+            "held_parts": [
+              {
+                "part": "magnetic-leg",
+                "event_id": "2a2bb00832844e589dbd1086aacb01ed/7"
+              }
+            ],
+            "recent_rejections": [],
+            "failure_ambiguous": false
+          },
+          "held_parts": {
+            "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+          }
+        },
+        "support": null,
+        "speech_target": {
+          "status": "inferred",
+          "part_id": "magnetic-leg",
+          "basis": "single_observed_held_part",
+          "evidence_ids": [
+            "2a2bb00832844e589dbd1086aacb01ed/7"
+          ]
+        },
+        "detail_events": []
+      },
+      "requirements": {
+        "target_positions_m": {},
+        "target_yaw_deg": {},
+        "provenance": "situation_dependent.relations; requirement semantics are inferred from field names and must be confirmed by the producer contract"
+      },
+      "derived": {
+        "position_relations": {},
+        "orientation_relations": {},
+        "failure_cause": "unconfirmed"
+      },
+      "fact": {
+        "kind": "question",
+        "text": "脚を何回つかんだ？",
+        "part": "magnetic-leg",
+        "target_basis": "single_observed_held_part",
+        "count": true,
+        "evidence": [
+          "2a2bb00832844e589dbd1086aacb01ed/10",
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ],
+        "related_failure": null,
+        "input_basis": "integrated-token",
+        "detail_available": false
+      },
+      "inferred_speech_target": {
+        "status": "inferred",
+        "part_id": "magnetic-leg",
+        "basis": "single_observed_held_part",
+        "evidence_ids": [
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ]
+      },
+      "missing_information": [
+        "detail_events",
+        "operation_count_for_target"
+      ],
+      "detail_request": {
+        "fields": [
+          "events"
+        ],
+        "query": {
+          "event_type": "operation",
+          "part_id": "magnetic-leg",
+          "at_or_before_sequence": 10,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "support_candidate": {
+        "status": "needs_more_information",
+        "text": "対象部品の把持履歴を取得できません。熟練者に確認してください。",
+        "evidence_ids": [
+          "2a2bb00832844e589dbd1086aacb01ed/10",
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ],
+        "specificity_level": 0
+      },
+      "support_triggered": true,
+      "approval_required": true
+    },
+    "support_candidate": {
+      "status": "needs_more_information",
+      "text": "対象部品の把持履歴を取得できません。熟練者に確認してください。",
+      "evidence_ids": [
+        "2a2bb00832844e589dbd1086aacb01ed/10",
+        "2a2bb00832844e589dbd1086aacb01ed/7"
+      ],
+      "specificity_level": 0
+    },
+    "detail_request": {
+      "fields": [
+        "events"
+      ],
+      "query": {
+        "event_type": "operation",
+        "part_id": "magnetic-leg",
+        "at_or_before_sequence": 10,
+        "fields": [
+          "event_id",
+          "event_type",
+          "part_id",
+          "action",
+          "sequence",
+          "time_s"
+        ]
+      }
+    },
+    "approval_required": true
+  },
+  "detail_exchange": {
+    "request": {
+      "fields": [
+        "events"
+      ],
+      "query": {
+        "at_or_before_sequence": 10,
+        "event_type": "operation",
+        "fields": [
+          "action",
+          "event_id",
+          "event_type",
+          "part_id",
+          "sequence",
+          "time_s"
+        ],
+        "part_id": "magnetic-leg"
+      },
+      "request_id": "455be632cb2f6fdb079931843b8ba10457c882d0508ee1ebae71d9dba75d234a",
+      "schema": "scene-token-detail-request/1",
+      "sequence": 10,
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "token_id": "27806933907c9ee9e68a3339782448460ba2efa839be4cb31664d04848eba03c"
+    },
+    "response": {
+      "fields": {
+        "events": [
+          {
+            "action": "grab",
+            "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+            "event_type": "grab",
+            "part_id": "magnetic-leg",
+            "sequence": 7,
+            "time_s": 1.75
+          }
+        ]
+      },
+      "request_id": "455be632cb2f6fdb079931843b8ba10457c882d0508ee1ebae71d9dba75d234a",
+      "schema": "scene-token-detail-response/1",
+      "sequence": 10,
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "token_id": "27806933907c9ee9e68a3339782448460ba2efa839be4cb31664d04848eba03c"
+    },
+    "request_bytes": 442,
+    "response_bytes": 422,
+    "server_elapsed_ms": 0.09450000652577728
+  },
+  "receiver_after_detail": {
+    "token": {
+      "extensions": {
+        "source_f2_schema": "scene-token-f2-operations/2",
+        "source_f2_version": {
+          "at": 3,
+          "clock_id": "simulation-clock",
+          "sequence": 10,
+          "session_id": "2a2bb00832844e589dbd1086aacb01ed"
+        },
+        "source_valid": {
+          "status": "observed",
+          "value": true
+        }
+      },
+      "identity": {
+        "clock_id": {
+          "status": "observed",
+          "value": "simulation-clock"
+        },
+        "coordinate_frame": {
+          "status": "observed",
+          "value": "simulated_workbench"
+        },
+        "generated_at_utc": {
+          "status": "not_acquired"
+        },
+        "observed_at_s": 2.5,
+        "sequence": 10,
+        "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+        "source_id": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495",
+        "source_schema": "pc-support/1",
+        "token_id": "27806933907c9ee9e68a3339782448460ba2efa839be4cb31664d04848eba03c"
+      },
+      "layers": {
+        "base": {
+          "catalog": {
+            "status": "not_acquired"
+          },
+          "processes": {
+            "status": "not_acquired"
+          },
+          "state": {
+            "status": "observed",
+            "value": {
+              "attachments": {
+                "status": "observed",
+                "value": {}
+              },
+              "rotation": {
+                "status": "observed",
+                "value": {}
+              },
+              "scene": {
+                "status": "observed",
+                "value": {
+                  "gap": false,
+                  "points": [
+                    {
+                      "domain": "object",
+                      "id": "2a2bb00832844e589dbd1086aacb01ed/3",
+                      "name": "magnetic-leg",
+                      "source": "persona_simulation",
+                      "time": 0.75,
+                      "xyz": [
+                        0,
+                        0,
+                        1
+                      ]
+                    },
+                    {
+                      "domain": "object",
+                      "id": "2a2bb00832844e589dbd1086aacb01ed/5",
+                      "name": "upper-board",
+                      "source": "persona_simulation",
+                      "time": 1.25,
+                      "xyz": [
+                        1,
+                        0,
+                        1
+                      ]
+                    }
+                  ],
+                  "processes": [
+                    {
+                      "id": "2a2bb00832844e589dbd1086aacb01ed/6",
+                      "name": "landing-leg",
+                      "value": "started"
+                    }
+                  ],
+                  "time": 3,
+                  "withheld": 0
+                }
+              }
+            }
+          }
+        },
+        "history_summary": {
+          "latest_event": {
+            "status": "observed",
+            "value": {
+              "action": "speech_transcript",
+              "event_id": "2a2bb00832844e589dbd1086aacb01ed/10",
+              "kind": "native"
+            }
+          },
+          "operation_counts": {
+            "status": "not_acquired"
+          },
+          "operation_order": {
+            "status": "observed",
+            "value": {
+              "magnetic-leg": {
+                "evidence_ids": [
+                  "2a2bb00832844e589dbd1086aacb01ed/7"
+                ],
+                "targets": [
+                  null
+                ]
+              }
+            }
+          },
+          "operation_order_scope": {
+            "status": "observed",
+            "value": "session_spine"
+          },
+          "previous_event_id": {
+            "status": "observed",
+            "value": "2a2bb00832844e589dbd1086aacb01ed/9"
+          }
+        },
+        "on_demand_detail": {
+          "events": {
+            "status": "observed",
+            "value": [
+              {
+                "action": "grab",
+                "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+                "event_type": "grab",
+                "part_id": "magnetic-leg",
+                "sequence": 7,
+                "time_s": 1.75
+              }
+            ]
+          },
+          "evidence": {
+            "status": "not_acquired"
+          },
+          "evidence_refs": {
+            "status": "observed",
+            "value": [
+              "2a2bb00832844e589dbd1086aacb01ed/7"
+            ]
+          },
+          "latest_event": {
+            "status": "observed",
+            "value": {
+              "action": "speech_transcript",
+              "event_id": "2a2bb00832844e589dbd1086aacb01ed/10",
+              "kind": "native"
+            }
+          },
+          "references": {
+            "status": "not_acquired"
+          }
+        },
+        "situation_dependent": {
+          "failures": {
+            "status": "observed",
+            "value": []
+          },
+          "relations": {
+            "status": "not_acquired"
+          },
+          "speech": {
+            "status": "observed",
+            "value": {
+              "failures": [],
+              "held_parts": {
+                "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+              },
+              "speech": {
+                "q7": [
+                  {
+                    "actor_id": "learner",
+                    "audio_sha256": null,
+                    "end_s": 2.25,
+                    "source": "persona_simulation",
+                    "start_s": 2.0,
+                    "text": "脚を何回つかんだ？"
+                  },
+                  "2a2bb00832844e589dbd1086aacb01ed/10",
+                  2.5
+                ]
+              },
+              "speech_context": {
+                "held_parts": {
+                  "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+                },
+                "latest_rejection": null,
+                "recent_rejections": []
+              },
+              "speech_summary": {
+                "current_target": {
+                  "at_s": 1.75,
+                  "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+                  "part": "magnetic-leg"
+                },
+                "failure_ambiguous": false,
+                "held_parts": [
+                  {
+                    "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+                    "part": "magnetic-leg"
+                  }
+                ],
+                "recent_rejections": [],
+                "schema": "scene-token-speech-summary/1"
+              }
+            }
+          },
+          "stalls": {
+            "status": "observed",
+            "value": 0.25
+          },
+          "support": {
+            "status": "not_acquired"
+          }
+        }
+      },
+      "schema": "scene-token-integrated/1",
+      "transport": {
+        "based_on_token_id": {
+          "status": "not_acquired"
+        },
+        "checkpoint_id": {
+          "status": "not_acquired"
+        },
+        "checkpoint_sequence": {
+          "status": "not_acquired"
+        },
+        "mode": "snapshot",
+        "observation_gap": {
+          "status": "observed",
+          "value": false
+        },
+        "source_version": {
+          "status": "observed",
+          "value": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+        },
+        "update_sequence": {
+          "status": "observed",
+          "value": 10
+        }
+      }
+    },
+    "interpretation": {
+      "schema": "scene-token-interpretation/1",
+      "session_id": "2a2bb00832844e589dbd1086aacb01ed",
+      "sequence": 10,
+      "observed": {
+        "state": {
+          "attachments": {
+            "status": "observed",
+            "value": {}
+          },
+          "rotation": {
+            "status": "observed",
+            "value": {}
+          },
+          "scene": {
+            "status": "observed",
+            "value": {
+              "gap": false,
+              "points": [
+                {
+                  "domain": "object",
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/3",
+                  "name": "magnetic-leg",
+                  "source": "persona_simulation",
+                  "time": 0.75,
+                  "xyz": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "domain": "object",
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/5",
+                  "name": "upper-board",
+                  "source": "persona_simulation",
+                  "time": 1.25,
+                  "xyz": [
+                    1,
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "processes": [
+                {
+                  "id": "2a2bb00832844e589dbd1086aacb01ed/6",
+                  "name": "landing-leg",
+                  "value": "started"
+                }
+              ],
+              "time": 3,
+              "withheld": 0
+            }
+          }
+        },
+        "latest_event": {
+          "action": "speech_transcript",
+          "event_id": "2a2bb00832844e589dbd1086aacb01ed/10",
+          "kind": "native"
+        },
+        "operation_order": {
+          "magnetic-leg": {
+            "evidence_ids": [
+              "2a2bb00832844e589dbd1086aacb01ed/7"
+            ],
+            "targets": [
+              null
+            ]
+          }
+        },
+        "operation_counts": {},
+        "failures": [],
+        "utterance": "脚を何回つかんだ？",
+        "speech": {
+          "failures": [],
+          "held_parts": {
+            "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+          },
+          "speech": {
+            "q7": [
+              {
+                "actor_id": "learner",
+                "audio_sha256": null,
+                "end_s": 2.25,
+                "source": "persona_simulation",
+                "start_s": 2.0,
+                "text": "脚を何回つかんだ？"
+              },
+              "2a2bb00832844e589dbd1086aacb01ed/10",
+              2.5
+            ]
+          },
+          "speech_context": {
+            "held_parts": {
+              "magnetic-leg": "2a2bb00832844e589dbd1086aacb01ed/7"
+            },
+            "latest_rejection": null,
+            "recent_rejections": []
+          },
+          "speech_summary": {
+            "current_target": {
+              "at_s": 1.75,
+              "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+              "part": "magnetic-leg"
+            },
+            "failure_ambiguous": false,
+            "held_parts": [
+              {
+                "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+                "part": "magnetic-leg"
+              }
+            ],
+            "recent_rejections": [],
+            "schema": "scene-token-speech-summary/1"
+          }
+        },
+        "support": null,
+        "speech_target": {
+          "status": "inferred",
+          "part_id": "magnetic-leg",
+          "basis": "single_observed_held_part",
+          "evidence_ids": [
+            "2a2bb00832844e589dbd1086aacb01ed/7"
+          ]
+        },
+        "detail_events": [
+          {
+            "action": "grab",
+            "event_id": "2a2bb00832844e589dbd1086aacb01ed/7",
+            "event_type": "grab",
+            "part_id": "magnetic-leg",
+            "sequence": 7,
+            "time_s": 1.75
+          }
+        ]
+      },
+      "requirements": {
+        "target_positions_m": {},
+        "target_yaw_deg": {},
+        "provenance": "situation_dependent.relations; requirement semantics are inferred from field names and must be confirmed by the producer contract"
+      },
+      "derived": {
+        "position_relations": {},
+        "orientation_relations": {},
+        "failure_cause": "unconfirmed"
+      },
+      "fact": {
+        "kind": "question",
+        "text": "脚を何回つかんだ？",
+        "part": "magnetic-leg",
+        "target_basis": "single_observed_held_part",
+        "count": true,
+        "evidence": [
+          "2a2bb00832844e589dbd1086aacb01ed/10",
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ],
+        "related_failure": null,
+        "input_basis": "integrated-token",
+        "grabs": 1,
+        "detail_available": true
+      },
+      "inferred_speech_target": {
+        "status": "inferred",
+        "part_id": "magnetic-leg",
+        "basis": "single_observed_held_part",
+        "evidence_ids": [
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ]
+      },
+      "missing_information": [],
+      "detail_request": null,
+      "support_candidate": {
+        "status": "candidate",
+        "text": "magnetic-legの把持記録は1回です。",
+        "evidence_ids": [
+          "2a2bb00832844e589dbd1086aacb01ed/10",
+          "2a2bb00832844e589dbd1086aacb01ed/7"
+        ],
+        "specificity_level": 2,
+        "claim_type": "observed_count"
+      },
+      "support_triggered": true,
+      "approval_required": true
+    },
+    "support_candidate": {
+      "status": "candidate",
+      "text": "magnetic-legの把持記録は1回です。",
+      "evidence_ids": [
+        "2a2bb00832844e589dbd1086aacb01ed/10",
+        "2a2bb00832844e589dbd1086aacb01ed/7"
+      ],
+      "specificity_level": 2,
+      "claim_type": "observed_count"
+    }
+  },
+  "pc_support_loop": {
+    "candidate": {
+      "text": "脚の把持記録は1回です。",
+      "evidence": [
+        "2a2bb00832844e589dbd1086aacb01ed/10",
+        "2a2bb00832844e589dbd1086aacb01ed/7"
+      ],
+      "version": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+    },
+    "approved_hint": {
+      "evidence": [
+        "2a2bb00832844e589dbd1086aacb01ed/10",
+        "2a2bb00832844e589dbd1086aacb01ed/7"
+      ],
+      "id": "5ac6100d843844dfa2208419bd81fc82",
+      "text": "脚の把持記録は1回です。",
+      "version": "4d808a882316201b8123b763ad9e13eab1c7c1eedcbb5906462ccb721de8d495"
+    },
+    "ai_status": "decided",
+    "approval_required": true
+  },
+  "limitations": [
+    "synthetic assembly event stream",
+    "localhost HTTP only",
+    "no Unity/Quest or human participant"
+  ]
+}

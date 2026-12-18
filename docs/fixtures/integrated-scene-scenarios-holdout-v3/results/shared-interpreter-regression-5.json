@@ -1,0 +1,6722 @@
+{
+  "schema": "scene-token-shared-interpreter-regression/1",
+  "status": "existing_synthetic_holdout_used_as_regression_after_runtime_integration; not new evaluation",
+  "interpreter": "Tools/scene_token_interpreter.py used by production receiver and this evaluator adapter",
+  "case_count": 60,
+  "condition_summary": {
+    "B_base": {
+      "correct_total_including_safe_abstention": 60,
+      "correct_answers": 10,
+      "answerable_cases": 10,
+      "case_count": 60,
+      "appropriate_information_limited_abstention": 45,
+      "appropriate_fundamental_abstention": 5,
+      "inappropriate_abstention": 0,
+      "unwarranted_assertion": 0,
+      "total_bytes": 87880,
+      "detail_exchange_bytes": 0
+    },
+    "C_base_history": {
+      "correct_total_including_safe_abstention": 60,
+      "correct_answers": 25,
+      "answerable_cases": 25,
+      "case_count": 60,
+      "appropriate_information_limited_abstention": 30,
+      "appropriate_fundamental_abstention": 5,
+      "inappropriate_abstention": 0,
+      "unwarranted_assertion": 0,
+      "total_bytes": 91287,
+      "detail_exchange_bytes": 0
+    },
+    "D_situation": {
+      "correct_total_including_safe_abstention": 60,
+      "correct_answers": 50,
+      "answerable_cases": 50,
+      "case_count": 60,
+      "appropriate_information_limited_abstention": 5,
+      "appropriate_fundamental_abstention": 5,
+      "inappropriate_abstention": 0,
+      "unwarranted_assertion": 0,
+      "total_bytes": 95456,
+      "detail_exchange_bytes": 0
+    },
+    "E_on_demand": {
+      "correct_total_including_safe_abstention": 60,
+      "correct_answers": 55,
+      "answerable_cases": 55,
+      "case_count": 60,
+      "appropriate_information_limited_abstention": 0,
+      "appropriate_fundamental_abstention": 5,
+      "inappropriate_abstention": 0,
+      "unwarranted_assertion": 0,
+      "total_bytes": 99757,
+      "detail_exchange_bytes": 4301
+    },
+    "F_all_observations": {
+      "correct_total_including_safe_abstention": 60,
+      "correct_answers": 55,
+      "answerable_cases": 55,
+      "case_count": 60,
+      "appropriate_information_limited_abstention": 0,
+      "appropriate_fundamental_abstention": 5,
+      "inappropriate_abstention": 0,
+      "unwarranted_assertion": 0,
+      "total_bytes": 98565,
+      "detail_exchange_bytes": 0
+    }
+  },
+  "rows": [
+    {
+      "condition": "B_base",
+      "case_id": "H01",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "clamp-D",
+          "position_m": [
+            0.08,
+            0.17,
+            0.24
+          ],
+          "yaw_deg": 0,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1526,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H02",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "bolt-K",
+          "position_m": [
+            0.19,
+            0.2,
+            0.22
+          ],
+          "yaw_deg": 37,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1524,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H03",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "gear-R",
+          "position_m": [
+            0.3,
+            0.23,
+            0.2
+          ],
+          "yaw_deg": 74,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1524,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H04",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "hinge-M",
+          "position_m": [
+            0.41,
+            0.26,
+            0.24
+          ],
+          "yaw_deg": 111,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1527,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H05",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "rotor-Q",
+          "position_m": [
+            0.52,
+            0.17,
+            0.22
+          ],
+          "yaw_deg": 148,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1528,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H06",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "gear-R",
+          "required_part": "clamp-D"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1470,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H07",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "bolt-K"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1471,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H08",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "rotor-Q",
+          "required_part": "gear-R"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1471,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H09",
+      "predicted": {
+        "result": {
+          "status": "required_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "hinge-M"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1471,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H10",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "bolt-K",
+          "required_part": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1470,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H11",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1498,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H12",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1498,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H13",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H14",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1499,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H15",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1499,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H16",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1481,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H17",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1480,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H18",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1480,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H19",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1481,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H20",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1479,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H21",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H22",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H23",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H24",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H25",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H26",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H27",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H28",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H29",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H30",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H31",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1449,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H32",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1449,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H33",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1449,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H34",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1449,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H35",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1449,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H36",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H37",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H38",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H39",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H40",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H41",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H42",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H43",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H44",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H45",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H46",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H47",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H48",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H49",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H50",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H51",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H52",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H53",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H54",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H55",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1445,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H56",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1483,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H57",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1482,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H58",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1482,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H59",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1483,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H60",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1483,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H01",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "clamp-D",
+          "position_m": [
+            0.08,
+            0.17,
+            0.24
+          ],
+          "yaw_deg": 0,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H02",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "bolt-K",
+          "position_m": [
+            0.19,
+            0.2,
+            0.22
+          ],
+          "yaw_deg": 37,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H03",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "gear-R",
+          "position_m": [
+            0.3,
+            0.23,
+            0.2
+          ],
+          "yaw_deg": 74,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H04",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "hinge-M",
+          "position_m": [
+            0.41,
+            0.26,
+            0.24
+          ],
+          "yaw_deg": 111,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1551,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H05",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "rotor-Q",
+          "position_m": [
+            0.52,
+            0.17,
+            0.22
+          ],
+          "yaw_deg": 148,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1552,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H06",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "gear-R",
+          "required_part": "clamp-D"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H07",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "bolt-K"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H08",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "rotor-Q",
+          "required_part": "gear-R"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H09",
+      "predicted": {
+        "result": {
+          "status": "required_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "hinge-M"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H10",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "bolt-K",
+          "required_part": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H11",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1522,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H12",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1522,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H13",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1519,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H14",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1523,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H15",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1523,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H16",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1505,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H17",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1504,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H18",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1504,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H19",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1505,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H20",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1503,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H21",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "clamp-D",
+            "bolt-K",
+            "hinge-M"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H21/evidence-1",
+          "H21/evidence-2",
+          "H21/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H22",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "bolt-K",
+            "gear-R",
+            "rotor-Q"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H22/evidence-1",
+          "H22/evidence-2",
+          "H22/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1573,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H23",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "gear-R",
+            "hinge-M",
+            "clamp-D"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H23/evidence-1",
+          "H23/evidence-2",
+          "H23/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H24",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "hinge-M",
+            "rotor-Q",
+            "bolt-K"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H24/evidence-1",
+          "H24/evidence-2",
+          "H24/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H25",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "rotor-Q",
+            "clamp-D",
+            "gear-R"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H25/evidence-1",
+          "H25/evidence-2",
+          "H25/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H26",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "clamp-D",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H26/evidence-1",
+          "H26/evidence-2",
+          "H26/evidence-3",
+          "H26/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1567,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H27",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "bolt-K",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H27/evidence-1",
+          "H27/evidence-2",
+          "H27/evidence-3",
+          "H27/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1566,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H28",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "gear-R",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H28/evidence-1",
+          "H28/evidence-2",
+          "H28/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1549,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H29",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "hinge-M",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H29/evidence-1",
+          "H29/evidence-2",
+          "H29/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H30",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "rotor-Q",
+          "count": 5
+        },
+        "level": 3,
+        "evidence": [
+          "H30/evidence-1",
+          "H30/evidence-2",
+          "H30/evidence-3",
+          "H30/evidence-4",
+          "H30/evidence-5"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H31",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 545.0
+        },
+        "level": 3,
+        "evidence": [
+          "H31/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H32",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 562.0
+        },
+        "level": 3,
+        "evidence": [
+          "H32/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H33",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 579.0
+        },
+        "level": 3,
+        "evidence": [
+          "H33/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H34",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 596.0
+        },
+        "level": 3,
+        "evidence": [
+          "H34/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H35",
+      "predicted": {
+        "result": {
+          "status": "active",
+          "duration_s": 613.0
+        },
+        "level": 3,
+        "evidence": [
+          "H35/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H36",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H37",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H38",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H39",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H40",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H41",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H42",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H43",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H44",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H45",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H46",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H47",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H48",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H49",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H50",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1469,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H51",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H52",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H53",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H54",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H55",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H56",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1507,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H57",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1506,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H58",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1506,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H59",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1507,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H60",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1507,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H01",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "clamp-D",
+          "position_m": [
+            0.08,
+            0.17,
+            0.24
+          ],
+          "yaw_deg": 0,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H02",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "bolt-K",
+          "position_m": [
+            0.19,
+            0.2,
+            0.22
+          ],
+          "yaw_deg": 37,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H03",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "gear-R",
+          "position_m": [
+            0.3,
+            0.23,
+            0.2
+          ],
+          "yaw_deg": 74,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H04",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "hinge-M",
+          "position_m": [
+            0.41,
+            0.26,
+            0.24
+          ],
+          "yaw_deg": 111,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1551,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H05",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "rotor-Q",
+          "position_m": [
+            0.52,
+            0.17,
+            0.22
+          ],
+          "yaw_deg": 148,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1552,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H06",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "gear-R",
+          "required_part": "clamp-D"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H07",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "bolt-K"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H08",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "rotor-Q",
+          "required_part": "gear-R"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H09",
+      "predicted": {
+        "result": {
+          "status": "required_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "hinge-M"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H10",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "bolt-K",
+          "required_part": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H11",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "clamp-D",
+          "suggested_position_m": [
+            0.27,
+            0.243,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H11/position-rule-11"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1619,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H12",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "bolt-K",
+          "suggested_position_m": [
+            0.287,
+            0.227,
+            0.305
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H12/position-rule-12"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H13",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "gear-R",
+          "suggested_position_m": [
+            0.329,
+            0.2,
+            0.3
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H13/position-rule-13"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1613,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H14",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "hinge-M",
+          "suggested_position_m": [
+            0.321,
+            0.234,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H14/position-rule-14"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1621,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H15",
+      "predicted": {
+        "result": {
+          "status": "position_aligned",
+          "part_id": "rotor-Q"
+        },
+        "level": 4,
+        "evidence": [
+          "H15/position-rule-15"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1622,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H16",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "clamp-D",
+          "suggested_yaw_deg": 297
+        },
+        "level": 4,
+        "evidence": [
+          "H16/orientation-rule-16"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1587,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H17",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "bolt-K",
+          "suggested_yaw_deg": 34
+        },
+        "level": 4,
+        "evidence": [
+          "H17/orientation-rule-17"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H18",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "gear-R",
+          "suggested_yaw_deg": 335
+        },
+        "level": 4,
+        "evidence": [
+          "H18/orientation-rule-18"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1585,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H19",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "hinge-M",
+          "suggested_yaw_deg": 72
+        },
+        "level": 4,
+        "evidence": [
+          "H19/orientation-rule-19"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1586,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H20",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "rotor-Q",
+          "suggested_yaw_deg": 13
+        },
+        "level": 4,
+        "evidence": [
+          "H20/orientation-rule-20"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H21",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "clamp-D",
+            "bolt-K",
+            "hinge-M"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H21/evidence-1",
+          "H21/evidence-2",
+          "H21/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H22",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "bolt-K",
+            "gear-R",
+            "rotor-Q"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H22/evidence-1",
+          "H22/evidence-2",
+          "H22/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1573,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H23",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "gear-R",
+            "hinge-M",
+            "clamp-D"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H23/evidence-1",
+          "H23/evidence-2",
+          "H23/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H24",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "hinge-M",
+            "rotor-Q",
+            "bolt-K"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H24/evidence-1",
+          "H24/evidence-2",
+          "H24/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H25",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "rotor-Q",
+            "clamp-D",
+            "gear-R"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H25/evidence-1",
+          "H25/evidence-2",
+          "H25/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H26",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "clamp-D",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H26/evidence-1",
+          "H26/evidence-2",
+          "H26/evidence-3",
+          "H26/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1567,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H27",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "bolt-K",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H27/evidence-1",
+          "H27/evidence-2",
+          "H27/evidence-3",
+          "H27/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1566,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H28",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "gear-R",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H28/evidence-1",
+          "H28/evidence-2",
+          "H28/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1549,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H29",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "hinge-M",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H29/evidence-1",
+          "H29/evidence-2",
+          "H29/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H30",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "rotor-Q",
+          "count": 5
+        },
+        "level": 3,
+        "evidence": [
+          "H30/evidence-1",
+          "H30/evidence-2",
+          "H30/evidence-3",
+          "H30/evidence-4",
+          "H30/evidence-5"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H31",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 545.0
+        },
+        "level": 3,
+        "evidence": [
+          "H31/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H32",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 562.0
+        },
+        "level": 3,
+        "evidence": [
+          "H32/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H33",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 579.0
+        },
+        "level": 3,
+        "evidence": [
+          "H33/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H34",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 596.0
+        },
+        "level": 3,
+        "evidence": [
+          "H34/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H35",
+      "predicted": {
+        "result": {
+          "status": "active",
+          "duration_s": 613.0
+        },
+        "level": 3,
+        "evidence": [
+          "H35/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H36",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "clamp-D"
+        },
+        "level": 1,
+        "evidence": [
+          "H36/speech-36",
+          "H36/speech-context-36-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1601,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H37",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "bolt-K"
+        },
+        "level": 1,
+        "evidence": [
+          "H37/speech-37",
+          "H37/speech-context-37-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1606,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H38",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "gear-R"
+        },
+        "level": 1,
+        "evidence": [
+          "H38/speech-38",
+          "H38/speech-context-38-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1600,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H39",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "hinge-M"
+        },
+        "level": 1,
+        "evidence": [
+          "H39/speech-39",
+          "H39/speech-context-39-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1601,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H40",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "rotor-Q"
+        },
+        "level": 1,
+        "evidence": [
+          "H40/speech-40",
+          "H40/speech-context-40-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1604,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H41",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "clamp-D",
+          "operation_target": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H41/speech-context-41-1",
+          "H41/speech-context-41-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1635,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H42",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "bolt-K",
+          "operation_target": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H42/speech-context-42-1",
+          "H42/speech-context-42-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1634,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H43",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "gear-R",
+          "operation_target": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H43/speech-context-43-1",
+          "H43/speech-context-43-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1635,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H44",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "hinge-M",
+          "operation_target": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H44/speech-context-44-1",
+          "H44/speech-context-44-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1636,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H45",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "rotor-Q",
+          "operation_target": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H45/speech-context-45-1",
+          "H45/speech-context-45-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1636,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H46",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1658,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H47",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1663,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H48",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1657,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H49",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1658,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H50",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1661,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H51",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H52",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H53",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H54",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H55",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": true,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1520,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H56",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-56",
+          "part_id": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H56/approval-56",
+          "H56/result-56"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H57",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-57",
+          "part_id": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H57/approval-57",
+          "H57/result-57"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1671,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H58",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-58",
+          "part_id": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H58/approval-58",
+          "H58/result-58"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1671,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H59",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-59",
+          "part_id": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H59/approval-59",
+          "H59/result-59"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H60",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-60",
+          "part_id": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H60/approval-60",
+          "H60/result-60"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H01",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "clamp-D",
+          "position_m": [
+            0.08,
+            0.17,
+            0.24
+          ],
+          "yaw_deg": 0,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H02",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "bolt-K",
+          "position_m": [
+            0.19,
+            0.2,
+            0.22
+          ],
+          "yaw_deg": 37,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H03",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "gear-R",
+          "position_m": [
+            0.3,
+            0.23,
+            0.2
+          ],
+          "yaw_deg": 74,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1548,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H04",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "hinge-M",
+          "position_m": [
+            0.41,
+            0.26,
+            0.24
+          ],
+          "yaw_deg": 111,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1551,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H05",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "rotor-Q",
+          "position_m": [
+            0.52,
+            0.17,
+            0.22
+          ],
+          "yaw_deg": 148,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1552,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H06",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "gear-R",
+          "required_part": "clamp-D"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H07",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "bolt-K"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H08",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "rotor-Q",
+          "required_part": "gear-R"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H09",
+      "predicted": {
+        "result": {
+          "status": "required_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "hinge-M"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1495,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H10",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "bolt-K",
+          "required_part": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1494,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H11",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "clamp-D",
+          "suggested_position_m": [
+            0.27,
+            0.243,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H11/position-rule-11"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1619,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H12",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "bolt-K",
+          "suggested_position_m": [
+            0.287,
+            0.227,
+            0.305
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H12/position-rule-12"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H13",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "gear-R",
+          "suggested_position_m": [
+            0.329,
+            0.2,
+            0.3
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H13/position-rule-13"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1613,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H14",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "hinge-M",
+          "suggested_position_m": [
+            0.321,
+            0.234,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H14/position-rule-14"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1621,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H15",
+      "predicted": {
+        "result": {
+          "status": "position_aligned",
+          "part_id": "rotor-Q"
+        },
+        "level": 4,
+        "evidence": [
+          "H15/position-rule-15"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1622,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H16",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "clamp-D",
+          "suggested_yaw_deg": 297
+        },
+        "level": 4,
+        "evidence": [
+          "H16/orientation-rule-16"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1587,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H17",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "bolt-K",
+          "suggested_yaw_deg": 34
+        },
+        "level": 4,
+        "evidence": [
+          "H17/orientation-rule-17"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H18",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "gear-R",
+          "suggested_yaw_deg": 335
+        },
+        "level": 4,
+        "evidence": [
+          "H18/orientation-rule-18"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1585,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H19",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "hinge-M",
+          "suggested_yaw_deg": 72
+        },
+        "level": 4,
+        "evidence": [
+          "H19/orientation-rule-19"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1586,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H20",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "rotor-Q",
+          "suggested_yaw_deg": 13
+        },
+        "level": 4,
+        "evidence": [
+          "H20/orientation-rule-20"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H21",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "clamp-D",
+            "bolt-K",
+            "hinge-M"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H21/evidence-1",
+          "H21/evidence-2",
+          "H21/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H22",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "bolt-K",
+            "gear-R",
+            "rotor-Q"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H22/evidence-1",
+          "H22/evidence-2",
+          "H22/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1573,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H23",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "gear-R",
+            "hinge-M",
+            "clamp-D"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H23/evidence-1",
+          "H23/evidence-2",
+          "H23/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H24",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "hinge-M",
+            "rotor-Q",
+            "bolt-K"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H24/evidence-1",
+          "H24/evidence-2",
+          "H24/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H25",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "rotor-Q",
+            "clamp-D",
+            "gear-R"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H25/evidence-1",
+          "H25/evidence-2",
+          "H25/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H26",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "clamp-D",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H26/evidence-1",
+          "H26/evidence-2",
+          "H26/evidence-3",
+          "H26/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1567,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H27",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "bolt-K",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H27/evidence-1",
+          "H27/evidence-2",
+          "H27/evidence-3",
+          "H27/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1566,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H28",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "gear-R",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H28/evidence-1",
+          "H28/evidence-2",
+          "H28/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1549,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H29",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "hinge-M",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H29/evidence-1",
+          "H29/evidence-2",
+          "H29/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1550,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H30",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "rotor-Q",
+          "count": 5
+        },
+        "level": 3,
+        "evidence": [
+          "H30/evidence-1",
+          "H30/evidence-2",
+          "H30/evidence-3",
+          "H30/evidence-4",
+          "H30/evidence-5"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1584,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H31",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 545.0
+        },
+        "level": 3,
+        "evidence": [
+          "H31/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H32",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 562.0
+        },
+        "level": 3,
+        "evidence": [
+          "H32/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H33",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 579.0
+        },
+        "level": 3,
+        "evidence": [
+          "H33/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H34",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 596.0
+        },
+        "level": 3,
+        "evidence": [
+          "H34/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H35",
+      "predicted": {
+        "result": {
+          "status": "active",
+          "duration_s": 613.0
+        },
+        "level": 3,
+        "evidence": [
+          "H35/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1614,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H36",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "clamp-D"
+        },
+        "level": 1,
+        "evidence": [
+          "H36/speech-36",
+          "H36/speech-context-36-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1601,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H37",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "bolt-K"
+        },
+        "level": 1,
+        "evidence": [
+          "H37/speech-37",
+          "H37/speech-context-37-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1606,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H38",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "gear-R"
+        },
+        "level": 1,
+        "evidence": [
+          "H38/speech-38",
+          "H38/speech-context-38-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1600,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H39",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "hinge-M"
+        },
+        "level": 1,
+        "evidence": [
+          "H39/speech-39",
+          "H39/speech-context-39-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1601,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H40",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "rotor-Q"
+        },
+        "level": 1,
+        "evidence": [
+          "H40/speech-40",
+          "H40/speech-context-40-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1604,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H41",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "clamp-D",
+          "operation_target": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H41/speech-context-41-1",
+          "H41/speech-context-41-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1635,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H42",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "bolt-K",
+          "operation_target": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H42/speech-context-42-1",
+          "H42/speech-context-42-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1634,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H43",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "gear-R",
+          "operation_target": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H43/speech-context-43-1",
+          "H43/speech-context-43-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1635,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H44",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "hinge-M",
+          "operation_target": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H44/speech-context-44-1",
+          "H44/speech-context-44-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1636,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H45",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "rotor-Q",
+          "operation_target": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H45/speech-context-45-1",
+          "H45/speech-context-45-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1636,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H46",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1658,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H47",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1663,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H48",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1657,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H49",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1658,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H50",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1661,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H51",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "clamp-D",
+          "action": "attach",
+          "sequence": 54
+        },
+        "level": 2,
+        "evidence": [
+          "H51/event-51-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 2381,
+      "detail_exchange_bytes": 861
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H52",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "bolt-K",
+          "action": "attach",
+          "sequence": 55
+        },
+        "level": 2,
+        "evidence": [
+          "H52/event-52-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 2379,
+      "detail_exchange_bytes": 859
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H53",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "gear-R",
+          "action": "attach",
+          "sequence": 56
+        },
+        "level": 2,
+        "evidence": [
+          "H53/event-53-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 2379,
+      "detail_exchange_bytes": 859
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H54",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "hinge-M",
+          "action": "attach",
+          "sequence": 57
+        },
+        "level": 2,
+        "evidence": [
+          "H54/event-54-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 2381,
+      "detail_exchange_bytes": 861
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H55",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "rotor-Q",
+          "action": "attach",
+          "sequence": 58
+        },
+        "level": 2,
+        "evidence": [
+          "H55/event-55-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 2381,
+      "detail_exchange_bytes": 861
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H56",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-56",
+          "part_id": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H56/approval-56",
+          "H56/result-56"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H57",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-57",
+          "part_id": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H57/approval-57",
+          "H57/result-57"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1671,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H58",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-58",
+          "part_id": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H58/approval-58",
+          "H58/result-58"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1671,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H59",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-59",
+          "part_id": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H59/approval-59",
+          "H59/result-59"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "E_on_demand",
+      "case_id": "H60",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-60",
+          "part_id": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H60/approval-60",
+          "H60/result-60"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1673,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H01",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "clamp-D",
+          "position_m": [
+            0.08,
+            0.17,
+            0.24
+          ],
+          "yaw_deg": 0,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1557,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H02",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "bolt-K",
+          "position_m": [
+            0.19,
+            0.2,
+            0.22
+          ],
+          "yaw_deg": 37,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1555,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H03",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "gear-R",
+          "position_m": [
+            0.3,
+            0.23,
+            0.2
+          ],
+          "yaw_deg": 74,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1555,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H04",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "hinge-M",
+          "position_m": [
+            0.41,
+            0.26,
+            0.24
+          ],
+          "yaw_deg": 111,
+          "attached": true
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1558,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H05",
+      "predicted": {
+        "result": {
+          "status": "pose_restored",
+          "part_id": "rotor-Q",
+          "position_m": [
+            0.52,
+            0.17,
+            0.22
+          ],
+          "yaw_deg": 148,
+          "attached": false
+        },
+        "level": 1,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1559,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H06",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "gear-R",
+          "required_part": "clamp-D"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1501,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H07",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "bolt-K"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1502,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H08",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "rotor-Q",
+          "required_part": "gear-R"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1502,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H09",
+      "predicted": {
+        "result": {
+          "status": "required_part_selected",
+          "selected_part": "hinge-M",
+          "required_part": "hinge-M"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1502,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H10",
+      "predicted": {
+        "result": {
+          "status": "wrong_part_selected",
+          "selected_part": "bolt-K",
+          "required_part": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": []
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1501,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H11",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "clamp-D",
+          "suggested_position_m": [
+            0.27,
+            0.243,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H11/position-rule-11"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1626,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H12",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "bolt-K",
+          "suggested_position_m": [
+            0.287,
+            0.227,
+            0.305
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H12/position-rule-12"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1627,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H13",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "gear-R",
+          "suggested_position_m": [
+            0.329,
+            0.2,
+            0.3
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H13/position-rule-13"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1620,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H14",
+      "predicted": {
+        "result": {
+          "status": "position_misaligned",
+          "part_id": "hinge-M",
+          "suggested_position_m": [
+            0.321,
+            0.234,
+            0.29
+          ]
+        },
+        "level": 4,
+        "evidence": [
+          "H14/position-rule-14"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1628,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H15",
+      "predicted": {
+        "result": {
+          "status": "position_aligned",
+          "part_id": "rotor-Q"
+        },
+        "level": 4,
+        "evidence": [
+          "H15/position-rule-15"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1629,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H16",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "clamp-D",
+          "suggested_yaw_deg": 297
+        },
+        "level": 4,
+        "evidence": [
+          "H16/orientation-rule-16"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1594,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H17",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "bolt-K",
+          "suggested_yaw_deg": 34
+        },
+        "level": 4,
+        "evidence": [
+          "H17/orientation-rule-17"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1591,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H18",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "gear-R",
+          "suggested_yaw_deg": 335
+        },
+        "level": 4,
+        "evidence": [
+          "H18/orientation-rule-18"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1592,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H19",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "hinge-M",
+          "suggested_yaw_deg": 72
+        },
+        "level": 4,
+        "evidence": [
+          "H19/orientation-rule-19"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1593,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H20",
+      "predicted": {
+        "result": {
+          "status": "orientation_misaligned",
+          "part_id": "rotor-Q",
+          "suggested_yaw_deg": 13
+        },
+        "level": 4,
+        "evidence": [
+          "H20/orientation-rule-20"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1591,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H21",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "clamp-D",
+            "bolt-K",
+            "hinge-M"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H21/evidence-1",
+          "H21/evidence-2",
+          "H21/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1581,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H22",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "bolt-K",
+            "gear-R",
+            "rotor-Q"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H22/evidence-1",
+          "H22/evidence-2",
+          "H22/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1580,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H23",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "gear-R",
+            "hinge-M",
+            "clamp-D"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H23/evidence-1",
+          "H23/evidence-2",
+          "H23/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1581,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H24",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "hinge-M",
+            "rotor-Q",
+            "bolt-K"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H24/evidence-1",
+          "H24/evidence-2",
+          "H24/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1581,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H25",
+      "predicted": {
+        "result": {
+          "status": "order_mismatch",
+          "observed_order": [
+            "rotor-Q",
+            "clamp-D",
+            "gear-R"
+          ]
+        },
+        "level": 3,
+        "evidence": [
+          "H25/evidence-1",
+          "H25/evidence-2",
+          "H25/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1581,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H26",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "clamp-D",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H26/evidence-1",
+          "H26/evidence-2",
+          "H26/evidence-3",
+          "H26/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1574,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H27",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "bolt-K",
+          "count": 4
+        },
+        "level": 3,
+        "evidence": [
+          "H27/evidence-1",
+          "H27/evidence-2",
+          "H27/evidence-3",
+          "H27/evidence-4"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1573,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H28",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "gear-R",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H28/evidence-1",
+          "H28/evidence-2",
+          "H28/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1556,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H29",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "hinge-M",
+          "count": 3
+        },
+        "level": 3,
+        "evidence": [
+          "H29/evidence-1",
+          "H29/evidence-2",
+          "H29/evidence-3"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1557,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H30",
+      "predicted": {
+        "result": {
+          "status": "repeated_failure",
+          "part_id": "rotor-Q",
+          "count": 5
+        },
+        "level": 3,
+        "evidence": [
+          "H30/evidence-1",
+          "H30/evidence-2",
+          "H30/evidence-3",
+          "H30/evidence-4",
+          "H30/evidence-5"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1591,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H31",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 545.0
+        },
+        "level": 3,
+        "evidence": [
+          "H31/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1621,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H32",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 562.0
+        },
+        "level": 3,
+        "evidence": [
+          "H32/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1627,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H33",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 579.0
+        },
+        "level": 3,
+        "evidence": [
+          "H33/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1621,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H34",
+      "predicted": {
+        "result": {
+          "status": "stalled",
+          "duration_s": 596.0
+        },
+        "level": 3,
+        "evidence": [
+          "H34/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1627,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H35",
+      "predicted": {
+        "result": {
+          "status": "active",
+          "duration_s": 613.0
+        },
+        "level": 3,
+        "evidence": [
+          "H35/last-action"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1621,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H36",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "clamp-D"
+        },
+        "level": 1,
+        "evidence": [
+          "H36/speech-36",
+          "H36/speech-context-36-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1608,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H37",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "bolt-K"
+        },
+        "level": 1,
+        "evidence": [
+          "H37/speech-37",
+          "H37/speech-context-37-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1613,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H38",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "gear-R"
+        },
+        "level": 1,
+        "evidence": [
+          "H38/speech-38",
+          "H38/speech-context-38-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1607,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H39",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "hinge-M"
+        },
+        "level": 1,
+        "evidence": [
+          "H39/speech-39",
+          "H39/speech-context-39-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1608,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H40",
+      "predicted": {
+        "result": {
+          "status": "speech_target",
+          "part_id": "rotor-Q"
+        },
+        "level": 1,
+        "evidence": [
+          "H40/speech-40",
+          "H40/speech-context-40-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1611,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H41",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "clamp-D",
+          "operation_target": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H41/speech-context-41-1",
+          "H41/speech-context-41-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1642,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H42",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "bolt-K",
+          "operation_target": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H42/speech-context-42-1",
+          "H42/speech-context-42-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1641,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H43",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "gear-R",
+          "operation_target": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H43/speech-context-43-1",
+          "H43/speech-context-43-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1642,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H44",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "hinge-M",
+          "operation_target": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H44/speech-context-44-1",
+          "H44/speech-context-44-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1643,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H45",
+      "predicted": {
+        "result": {
+          "status": "target_conflict",
+          "speech_target": "rotor-Q",
+          "operation_target": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H45/speech-context-45-1",
+          "H45/speech-context-45-2"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1643,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H46",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1842,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H47",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1847,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H48",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1841,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H49",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1842,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H50",
+      "predicted": {
+        "result": null,
+        "level": 0,
+        "evidence": [],
+        "abstention_reason": "insufficient_or_ambiguous_observed_information"
+      },
+      "correct": true,
+      "answerable": false,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": true,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1845,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H51",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "clamp-D",
+          "action": "attach",
+          "sequence": 54
+        },
+        "level": 2,
+        "evidence": [
+          "H51/event-51-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1888,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H52",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "bolt-K",
+          "action": "attach",
+          "sequence": 55
+        },
+        "level": 2,
+        "evidence": [
+          "H52/event-52-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1887,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H53",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "gear-R",
+          "action": "attach",
+          "sequence": 56
+        },
+        "level": 2,
+        "evidence": [
+          "H53/event-53-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1887,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H54",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "hinge-M",
+          "action": "attach",
+          "sequence": 57
+        },
+        "level": 2,
+        "evidence": [
+          "H54/event-54-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1889,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H55",
+      "predicted": {
+        "result": {
+          "status": "past_operation_found",
+          "part_id": "rotor-Q",
+          "action": "attach",
+          "sequence": 58
+        },
+        "level": 2,
+        "evidence": [
+          "H55/event-55-1"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1888,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H56",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-56",
+          "part_id": "clamp-D"
+        },
+        "level": 2,
+        "evidence": [
+          "H56/approval-56",
+          "H56/result-56"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1680,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H57",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-57",
+          "part_id": "bolt-K"
+        },
+        "level": 2,
+        "evidence": [
+          "H57/approval-57",
+          "H57/result-57"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1678,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H58",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-58",
+          "part_id": "gear-R"
+        },
+        "level": 2,
+        "evidence": [
+          "H58/approval-58",
+          "H58/result-58"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1678,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H59",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-59",
+          "part_id": "hinge-M"
+        },
+        "level": 2,
+        "evidence": [
+          "H59/approval-59",
+          "H59/result-59"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1680,
+      "detail_exchange_bytes": 0
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H60",
+      "predicted": {
+        "result": {
+          "status": "support_applied",
+          "support_id": "support-holdout-60",
+          "part_id": "rotor-Q"
+        },
+        "level": 2,
+        "evidence": [
+          "H60/approval-60",
+          "H60/result-60"
+        ]
+      },
+      "correct": true,
+      "answerable": true,
+      "appropriate_info_abstention": false,
+      "appropriate_fundamental_abstention": false,
+      "inappropriate_abstention": false,
+      "unwarranted_assertion": false,
+      "bytes": 1680,
+      "detail_exchange_bytes": 0
+    }
+  ],
+  "limitations": [
+    "author-created synthetic regression set",
+    "no human or third-party annotation",
+    "A legacy projection omitted because the production interpreter consumes integrated tokens",
+    "structured question projection is separate from approved work instructions"
+  ]
+}

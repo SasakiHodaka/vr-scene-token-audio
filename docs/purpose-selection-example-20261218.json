@@ -1,0 +1,307 @@
+{
+  "schema": "scene-token-purpose-selection-example/1",
+  "provenance": "synthetic unit-test fixture; not human or physical VR data",
+  "source_scene_token_contract": "F",
+  "sequence": 3,
+  "shared_scene_token_version": {
+    "session_id": "unit-fixture",
+    "clock_id": "unit-clock",
+    "at": 3,
+    "sequence": 8
+  },
+  "recipients": {
+    "learner_novice": {
+      "fragment": {
+        "format": "xyz",
+        "purpose": "position",
+        "subject": "A",
+        "version": {
+          "session_id": "unit-fixture",
+          "clock_id": "unit-clock",
+          "at": 3,
+          "sequence": 8
+        },
+        "precision": "xyz",
+        "value": {
+          "x": 1.1,
+          "y": 2.2,
+          "z": 3.3
+        },
+        "proof": "state",
+        "evidence": {
+          "ids": [
+            "unit/6"
+          ]
+        }
+      },
+      "decision": {
+        "purpose": "position",
+        "context": {
+          "task": "assembly",
+          "role": "learner",
+          "skill": "novice",
+          "stage": "during"
+        },
+        "selection_basis": {
+          "precision": "recipient_default",
+          "proof": "recipient_default"
+        },
+        "precision": "xyz",
+        "proof": "state",
+        "selected": "xyz",
+        "reason": "smallest-eligible-batch",
+        "rejected": {
+          "horizontal-side": "insufficient-spatial-precision"
+        }
+      }
+    },
+    "learner_experienced": {
+      "fragment": {
+        "format": "xyz",
+        "purpose": "position",
+        "subject": "A",
+        "version": {
+          "session_id": "unit-fixture",
+          "clock_id": "unit-clock",
+          "at": 3,
+          "sequence": 8
+        },
+        "precision": "xyz",
+        "value": {
+          "x": 1.1,
+          "y": 2.2,
+          "z": 3.3
+        },
+        "proof": "root",
+        "evidence": {
+          "ids": [
+            "unit/6"
+          ],
+          "records": {
+            "unit/6": {
+              "actor_id": "",
+              "clock_id": "unit-clock",
+              "coordinate_frame": "unity_world",
+              "event_id": "unit/6",
+              "execution_mode": "unity_pc_automation",
+              "has_position": true,
+              "kind": "pose",
+              "known": true,
+              "object_id": "A",
+              "observed_at_s": 2,
+              "position": {
+                "x": 1.1,
+                "y": 2.2,
+                "z": 3.3
+              },
+              "schema": "unity-scene-observation/1",
+              "sequence": 7,
+              "session_id": "unit-fixture",
+              "source": "python_unit_fixture_not_unity_acquisition"
+            }
+          }
+        }
+      },
+      "decision": {
+        "purpose": "position",
+        "context": {
+          "task": "assembly",
+          "role": "learner",
+          "skill": "experienced",
+          "stage": "during"
+        },
+        "selection_basis": {
+          "precision": "recipient_default",
+          "proof": "recipient_default"
+        },
+        "precision": "xyz",
+        "proof": "root",
+        "selected": "xyz",
+        "reason": "smallest-eligible-batch",
+        "rejected": {
+          "horizontal-side": "insufficient-spatial-precision"
+        }
+      }
+    },
+    "expert": {
+      "fragment": {
+        "format": "xyz",
+        "purpose": "position",
+        "subject": "A",
+        "version": {
+          "session_id": "unit-fixture",
+          "clock_id": "unit-clock",
+          "at": 3,
+          "sequence": 8
+        },
+        "precision": "xyz",
+        "value": {
+          "x": 1.1,
+          "y": 2.2,
+          "z": 3.3
+        },
+        "proof": "root",
+        "evidence": {
+          "ids": [
+            "unit/6"
+          ],
+          "records": {
+            "unit/6": {
+              "actor_id": "",
+              "clock_id": "unit-clock",
+              "coordinate_frame": "unity_world",
+              "event_id": "unit/6",
+              "execution_mode": "unity_pc_automation",
+              "has_position": true,
+              "kind": "pose",
+              "known": true,
+              "object_id": "A",
+              "observed_at_s": 2,
+              "position": {
+                "x": 1.1,
+                "y": 2.2,
+                "z": 3.3
+              },
+              "schema": "unity-scene-observation/1",
+              "sequence": 7,
+              "session_id": "unit-fixture",
+              "source": "python_unit_fixture_not_unity_acquisition"
+            }
+          }
+        }
+      },
+      "decision": {
+        "purpose": "position",
+        "context": {
+          "task": "assembly",
+          "role": "expert",
+          "skill": "unknown",
+          "stage": "during"
+        },
+        "selection_basis": {
+          "precision": "recipient_default",
+          "proof": "recipient_default"
+        },
+        "precision": "xyz",
+        "proof": "root",
+        "selected": "xyz",
+        "reason": "smallest-eligible-batch",
+        "rejected": {
+          "horizontal-side": "insufficient-spatial-precision"
+        }
+      }
+    },
+    "ai": {
+      "fragment": {
+        "format": "xyz",
+        "purpose": "position",
+        "subject": "A",
+        "version": {
+          "session_id": "unit-fixture",
+          "clock_id": "unit-clock",
+          "at": 3,
+          "sequence": 8
+        },
+        "precision": "xyz",
+        "value": {
+          "x": 1.1,
+          "y": 2.2,
+          "z": 3.3
+        },
+        "proof": "root",
+        "evidence": {
+          "ids": [
+            "unit/6"
+          ],
+          "records": {
+            "unit/6": {
+              "actor_id": "",
+              "clock_id": "unit-clock",
+              "coordinate_frame": "unity_world",
+              "event_id": "unit/6",
+              "execution_mode": "unity_pc_automation",
+              "has_position": true,
+              "kind": "pose",
+              "known": true,
+              "object_id": "A",
+              "observed_at_s": 2,
+              "position": {
+                "x": 1.1,
+                "y": 2.2,
+                "z": 3.3
+              },
+              "schema": "unity-scene-observation/1",
+              "sequence": 7,
+              "session_id": "unit-fixture",
+              "source": "python_unit_fixture_not_unity_acquisition"
+            }
+          }
+        }
+      },
+      "decision": {
+        "purpose": "position",
+        "context": {
+          "task": "assembly",
+          "role": "ai",
+          "skill": "unknown",
+          "stage": "during"
+        },
+        "selection_basis": {
+          "precision": "recipient_default",
+          "proof": "recipient_default"
+        },
+        "precision": "xyz",
+        "proof": "root",
+        "selected": "xyz",
+        "reason": "smallest-eligible-batch",
+        "rejected": {
+          "horizontal-side": "insufficient-spatial-precision"
+        }
+      }
+    },
+    "observer": {
+      "fragment": {
+        "format": "horizontal-side",
+        "purpose": "position",
+        "subject": "A",
+        "version": {
+          "session_id": "unit-fixture",
+          "clock_id": "unit-clock",
+          "at": 3,
+          "sequence": 8
+        },
+        "precision": "side",
+        "value": "positive-x",
+        "proof": "reference",
+        "evidence": {
+          "ids": [
+            "unit/6"
+          ],
+          "references": {
+            "unit/6": "ab7095fa4bf0b390c15d81fd77000b0dcb59a29b5017e0629ba333c0f2b75f92"
+          }
+        }
+      },
+      "decision": {
+        "purpose": "position",
+        "context": {
+          "task": "assembly",
+          "role": "observer",
+          "skill": "unknown",
+          "stage": "during"
+        },
+        "selection_basis": {
+          "precision": "recipient_default",
+          "proof": "recipient_default"
+        },
+        "precision": "side",
+        "proof": "reference",
+        "selected": "horizontal-side",
+        "reason": "smallest-eligible-batch",
+        "rejected": {
+          "xyz": "eligible-but-not-selected"
+        }
+      }
+    }
+  }
+}

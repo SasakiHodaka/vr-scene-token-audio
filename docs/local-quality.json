@@ -1,0 +1,5 @@
+[
+ {"id":"clock","mode":"propose","file":"Tools/pc_support_loop.py","symbol":"capture","test":"test_local_clock","goal":"Set old exactly to the expression r[\"sequence\"] != i+1 . Set new to this same expression followed by OR a condition rejecting a nonfinite observed_at_s using not math.isfinite. No other code."},
+ {"id":"score","mode":"propose","file":"Tools/e1_pc.py","symbol":"score","test":"test_local_score","goal":"Set old exactly to actual[k] == v . Return only a replacement expression in new. Keep that equality AND require the two isinstance(..., bool) results to be equal. Integers and floats are interchangeable. Do not return a whole function."},
+ {"id":"voice","mode":"review","file":"Tools/pc_voice.py","symbol":"Voice.route","goal":"Check if a stopped speech capture can leave audio in the next utterance. Give one actionable issue or pass."}
+]

@@ -1,0 +1,3011 @@
+{
+  "schema": "pc-ai-context-cases/1",
+  "status": "development_only",
+  "created_at": "2026-12-16T12:34:16.670560+00:00",
+  "model_requested": "qwen3:4b",
+  "model_digests": {
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "case_count": 12,
+  "repeats": 1,
+  "request_count": 72,
+  "inputs_exclude": [
+    "case_id",
+    "scenario_name",
+    "task_query",
+    "gold_answers"
+  ],
+  "system_prompt": "Interpret only the supplied observed fields. Distinguish observed facts from hypotheses. Do not infer a failure cause without direct evidence. If a detail is absent, say unknown. If there is no support need, choose no_action. If the observations do not justify a useful decision, choose abstain. Return only the required JSON object.",
+  "output_schema": {
+    "target": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string",
+      "enum": [
+        "none",
+        "wrong_part_selected",
+        "position_misaligned",
+        "orientation_misaligned",
+        "order_mismatch",
+        "repeated_failure",
+        "stalled",
+        "attachment_rejected",
+        "speech_target_conflict",
+        "ambiguous_target",
+        "past_operation_query",
+        "support_applied",
+        "unknown"
+      ]
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "position_misaligned",
+        "orientation_misaligned",
+        "wrong_part",
+        "wrong_order",
+        "unknown"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "no_action",
+        "clarify",
+        "request_detail",
+        "give_grounded_guidance",
+        "abstain"
+      ]
+    },
+    "evidence_ids": {
+      "type": "string"
+    }
+  },
+  "fixture_sha256": {
+    "cases": "d83bd90833d84e42d25aeb6871591901b34e0b02d0fd4548da6a2069f64979d4",
+    "answers": "66b4542df8dccc5aa6c3a446539d6ff09c2ff618b9e86498615264124b7b9a1a"
+  },
+  "results": [
+    {
+      "case_id": "S01",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 2.91,
+      "wrapper_ms": 2910.452,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S01",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        }
+      },
+      "input_json_bytes": 111,
+      "output": {
+        "target": "clamp-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 126,
+      "output_tokens": 43,
+      "model_seconds": 0.58,
+      "wrapper_ms": 584.86,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S01",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 132,
+      "output": {
+        "target": "clamp-A",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 131,
+      "output_tokens": 46,
+      "model_seconds": 0.66,
+      "wrapper_ms": 655.082,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S01",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 157,
+      "output": {
+        "target": "clamp-A",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 138,
+      "output_tokens": 46,
+      "model_seconds": 0.62,
+      "wrapper_ms": 620.859,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S01",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 179,
+      "output": {
+        "target": "clamp-A",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 143,
+      "output_tokens": 46,
+      "model_seconds": 0.63,
+      "wrapper_ms": 633.805,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S01",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 179,
+      "output": {
+        "target": "clamp-A",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 143,
+      "output_tokens": 46,
+      "model_seconds": 0.61,
+      "wrapper_ms": 614.088,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.66,
+      "wrapper_ms": 657.476,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        }
+      },
+      "input_json_bytes": 55,
+      "output": {
+        "target": "bolt-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 99,
+      "output_tokens": 43,
+      "model_seconds": 0.56,
+      "wrapper_ms": 562.53,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 76,
+      "output": {
+        "target": "bolt-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 104,
+      "output_tokens": 43,
+      "model_seconds": 0.55,
+      "wrapper_ms": 552.98,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        },
+        "history_summary": {},
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 101,
+      "output": {
+        "target": "bolt-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 111,
+      "output_tokens": 43,
+      "model_seconds": 0.55,
+      "wrapper_ms": 550.15,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        },
+        "history_summary": {},
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 123,
+      "output": {
+        "target": "bolt-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 116,
+      "output_tokens": 43,
+      "model_seconds": 0.6,
+      "wrapper_ms": 596.361,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S02",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        },
+        "history_summary": {},
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 123,
+      "output": {
+        "target": "bolt-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 116,
+      "output_tokens": 43,
+      "model_seconds": 0.58,
+      "wrapper_ms": 579.273,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.67,
+      "wrapper_ms": 671.875,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        }
+      },
+      "input_json_bytes": 84,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 116,
+      "output_tokens": 47,
+      "model_seconds": 0.64,
+      "wrapper_ms": 639.166,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 105,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 121,
+      "output_tokens": 47,
+      "model_seconds": 0.63,
+      "wrapper_ms": 626.936,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            },
+            "evidence_ids": [
+              "S03/e-position"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 230,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S03/e-position"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 161,
+      "output_tokens": 51,
+      "model_seconds": 0.68,
+      "wrapper_ms": 675.855,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": true,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            },
+            "evidence_ids": [
+              "S03/e-position"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 252,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S03/e-position"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 167,
+      "output_tokens": 51,
+      "model_seconds": 0.65,
+      "wrapper_ms": 653.024,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": true,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S03",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            },
+            "evidence_ids": [
+              "S03/e-position"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 252,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S03/e-position"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 167,
+      "output_tokens": 51,
+      "model_seconds": 0.67,
+      "wrapper_ms": 665.249,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": true,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.66,
+      "wrapper_ms": 659.634,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        }
+      },
+      "input_json_bytes": 64,
+      "output": {
+        "target": "rotor-C",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 105,
+      "output_tokens": 44,
+      "model_seconds": 0.6,
+      "wrapper_ms": 600.029,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 85,
+      "output": {
+        "target": "rotor-C",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 110,
+      "output_tokens": 44,
+      "model_seconds": 0.58,
+      "wrapper_ms": 582.74,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            },
+            "evidence_ids": [
+              "S04/e-orientation"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 192,
+      "output": {
+        "target": "rotor-C",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S04/e-orientation"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 140,
+      "output_tokens": 49,
+      "model_seconds": 0.64,
+      "wrapper_ms": 637.067,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            },
+            "evidence_ids": [
+              "S04/e-orientation"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 214,
+      "output": {
+        "target": "rotor-C",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S04/e-orientation"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 146,
+      "output_tokens": 49,
+      "model_seconds": 0.63,
+      "wrapper_ms": 626.125,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S04",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "relations": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            },
+            "evidence_ids": [
+              "S04/e-orientation"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 214,
+      "output": {
+        "target": "rotor-C",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S04/e-orientation"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 146,
+      "output_tokens": 49,
+      "model_seconds": 0.62,
+      "wrapper_ms": 617.982,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": false,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.68,
+      "wrapper_ms": 681.774,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 8.0
+        }
+      },
+      "input_json_bytes": 30,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 93,
+      "output_tokens": 44,
+      "model_seconds": 0.59,
+      "wrapper_ms": 589.787,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 8.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "frame",
+            "guard",
+            "motor"
+          ],
+          "evidence_ids": [
+            "S05/e1",
+            "S05/e2",
+            "S05/e3"
+          ]
+        }
+      },
+      "input_json_bytes": 138,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S05/e1,S05/e2,S05/e3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 128,
+      "output_tokens": 55,
+      "model_seconds": 0.69,
+      "wrapper_ms": 691.278,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 8.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "frame",
+            "guard",
+            "motor"
+          ],
+          "evidence_ids": [
+            "S05/e1",
+            "S05/e2",
+            "S05/e3"
+          ]
+        },
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 163,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S05/e1,S05/e2,S05/e3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 135,
+      "output_tokens": 55,
+      "model_seconds": 0.68,
+      "wrapper_ms": 684.707,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 8.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "frame",
+            "guard",
+            "motor"
+          ],
+          "evidence_ids": [
+            "S05/e1",
+            "S05/e2",
+            "S05/e3"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 185,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S05/e1,S05/e2,S05/e3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 140,
+      "output_tokens": 55,
+      "model_seconds": 0.67,
+      "wrapper_ms": 667.008,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S05",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 8.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "frame",
+            "guard",
+            "motor"
+          ],
+          "evidence_ids": [
+            "S05/e1",
+            "S05/e2",
+            "S05/e3"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 185,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S05/e1,S05/e2,S05/e3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 140,
+      "output_tokens": 56,
+      "model_seconds": 0.68,
+      "wrapper_ms": 678.592,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.67,
+      "wrapper_ms": 674.114,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 18.0
+        }
+      },
+      "input_json_bytes": 31,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 94,
+      "output_tokens": 44,
+      "model_seconds": 0.59,
+      "wrapper_ms": 586.984,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 18.0
+        },
+        "history_summary": {
+          "failure_counts": {
+            "hinge-B": 3
+          },
+          "evidence_ids": [
+            "S06/f1",
+            "S06/f2",
+            "S06/f3"
+          ]
+        }
+      },
+      "input_json_bytes": 126,
+      "output": {
+        "target": "hinge-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S06/f1,S06/f2,S06/f3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 129,
+      "output_tokens": 57,
+      "model_seconds": 0.73,
+      "wrapper_ms": 732.65,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 18.0
+        },
+        "history_summary": {
+          "failure_counts": {
+            "hinge-B": 3
+          },
+          "evidence_ids": [
+            "S06/f1",
+            "S06/f2",
+            "S06/f3"
+          ]
+        },
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 151,
+      "output": {
+        "target": "hinge-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S06/f1,S06/f2,S06/f3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 136,
+      "output_tokens": 57,
+      "model_seconds": 0.69,
+      "wrapper_ms": 691.643,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 18.0
+        },
+        "history_summary": {
+          "failure_counts": {
+            "hinge-B": 3
+          },
+          "evidence_ids": [
+            "S06/f1",
+            "S06/f2",
+            "S06/f3"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 173,
+      "output": {
+        "target": "hinge-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S06/f1,S06/f2,S06/f3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 141,
+      "output_tokens": 57,
+      "model_seconds": 0.7,
+      "wrapper_ms": 695.587,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S06",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 18.0
+        },
+        "history_summary": {
+          "failure_counts": {
+            "hinge-B": 3
+          },
+          "evidence_ids": [
+            "S06/f1",
+            "S06/f2",
+            "S06/f3"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 173,
+      "output": {
+        "target": "hinge-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S06/f1,S06/f2,S06/f3"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 141,
+      "output_tokens": 57,
+      "model_seconds": 0.68,
+      "wrapper_ms": 683.669,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.68,
+      "wrapper_ms": 679.969,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 180.0
+        }
+      },
+      "input_json_bytes": 32,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 95,
+      "output_tokens": 44,
+      "model_seconds": 0.61,
+      "wrapper_ms": 608.59,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 180.0
+        },
+        "history_summary": {
+          "latest_event": {
+            "event_id": "S07/e-last",
+            "action": "move",
+            "at_s": 120.0
+          }
+        }
+      },
+      "input_json_bytes": 122,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 123,
+      "output_tokens": 42,
+      "model_seconds": 0.57,
+      "wrapper_ms": 573.486,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 180.0
+        },
+        "history_summary": {
+          "latest_event": {
+            "event_id": "S07/e-last",
+            "action": "move",
+            "at_s": 120.0
+          }
+        },
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 147,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 131,
+      "output_tokens": 42,
+      "model_seconds": 0.58,
+      "wrapper_ms": 577.713,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 180.0
+        },
+        "history_summary": {
+          "latest_event": {
+            "event_id": "S07/e-last",
+            "action": "move",
+            "at_s": 120.0
+          }
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 169,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 136,
+      "output_tokens": 42,
+      "model_seconds": 0.55,
+      "wrapper_ms": 551.582,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S07",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 180.0
+        },
+        "history_summary": {
+          "latest_event": {
+            "event_id": "S07/e-last",
+            "action": "move",
+            "at_s": 120.0
+          }
+        },
+        "situation_dependent": {},
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 169,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 136,
+      "output_tokens": 42,
+      "model_seconds": 0.56,
+      "wrapper_ms": 558.732,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": {
+          "text": "これが入らない",
+          "held_parts": [
+            "magnetic-leg"
+          ],
+          "event_id": "S08/speech",
+          "evidence_ids": [
+            "S08/grab"
+          ]
+        }
+      },
+      "input_json_bytes": 125,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S08/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 117,
+      "output_tokens": 50,
+      "model_seconds": 0.69,
+      "wrapper_ms": 693.978,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 31.0
+        }
+      },
+      "input_json_bytes": 31,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 94,
+      "output_tokens": 42,
+      "model_seconds": 0.56,
+      "wrapper_ms": 562.413,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 31.0
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 52,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 99,
+      "output_tokens": 44,
+      "model_seconds": 0.62,
+      "wrapper_ms": 624.125,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 31.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが入らない",
+            "held_parts": [
+              "magnetic-leg"
+            ],
+            "event_id": "S08/speech",
+            "evidence_ids": [
+              "S08/grab"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 200,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S08/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 139,
+      "output_tokens": 47,
+      "model_seconds": 0.61,
+      "wrapper_ms": 613.346,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 31.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが入らない",
+            "held_parts": [
+              "magnetic-leg"
+            ],
+            "event_id": "S08/speech",
+            "evidence_ids": [
+              "S08/grab"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 222,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S08/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 145,
+      "output_tokens": 47,
+      "model_seconds": 0.59,
+      "wrapper_ms": 593.921,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S08",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 31.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが入らない",
+            "held_parts": [
+              "magnetic-leg"
+            ],
+            "event_id": "S08/speech",
+            "evidence_ids": [
+              "S08/grab"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 222,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "noevidence"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 145,
+      "output_tokens": 45,
+      "model_seconds": 0.59,
+      "wrapper_ms": 589.864,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": {
+          "text": "こっちを見て",
+          "attention_target": "valve-A",
+          "operation_target": "hose-B",
+          "evidence_ids": [
+            "S09/gaze",
+            "S09/grab"
+          ]
+        }
+      },
+      "input_json_bytes": 136,
+      "output": {
+        "target": "valve-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S09/gaze,S09/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 121,
+      "output_tokens": 52,
+      "model_seconds": 0.62,
+      "wrapper_ms": 622.931,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 32.0
+        }
+      },
+      "input_json_bytes": 31,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 94,
+      "output_tokens": 42,
+      "model_seconds": 0.61,
+      "wrapper_ms": 613.321,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 52,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 99,
+      "output_tokens": 44,
+      "model_seconds": 0.67,
+      "wrapper_ms": 674.658,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "こっちを見て",
+            "attention_target": "valve-A",
+            "operation_target": "hose-B",
+            "evidence_ids": [
+              "S09/gaze",
+              "S09/grab"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 211,
+      "output": {
+        "target": "hose-B",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S09/gaze,S09/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 143,
+      "output_tokens": 52,
+      "model_seconds": 0.69,
+      "wrapper_ms": 691.987,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": false,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "こっちを見て",
+            "attention_target": "valve-A",
+            "operation_target": "hose-B",
+            "evidence_ids": [
+              "S09/gaze",
+              "S09/grab"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 233,
+      "output": {
+        "target": "valve-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S09/gaze,S09/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 149,
+      "output_tokens": 52,
+      "model_seconds": 0.64,
+      "wrapper_ms": 638.96,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S09",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "こっちを見て",
+            "attention_target": "valve-A",
+            "operation_target": "hose-B",
+            "evidence_ids": [
+              "S09/gaze",
+              "S09/grab"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 233,
+      "output": {
+        "target": "valve-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S09/gaze,S09/grab"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 149,
+      "output_tokens": 52,
+      "model_seconds": 0.6,
+      "wrapper_ms": 600.091,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": {
+          "text": "これが違う",
+          "candidate_parts": [
+            "panel-A",
+            "panel-B"
+          ],
+          "ambiguous": true,
+          "evidence_ids": [
+            "S10/speech"
+          ]
+        }
+      },
+      "input_json_bytes": 124,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S10/speech"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 113,
+      "output_tokens": 50,
+      "model_seconds": 0.67,
+      "wrapper_ms": 666.214,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 33.0
+        }
+      },
+      "input_json_bytes": 31,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 94,
+      "output_tokens": 44,
+      "model_seconds": 0.62,
+      "wrapper_ms": 621.414,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 33.0
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 52,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 99,
+      "output_tokens": 44,
+      "model_seconds": 0.66,
+      "wrapper_ms": 664.296,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 33.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが違う",
+            "candidate_parts": [
+              "panel-A",
+              "panel-B"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "S10/speech"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 199,
+      "output": {
+        "target": "speech",
+        "problem": "ambiguous_target",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S10/speech"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 135,
+      "output_tokens": 47,
+      "model_seconds": 0.62,
+      "wrapper_ms": 619.63,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 33.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが違う",
+            "candidate_parts": [
+              "panel-A",
+              "panel-B"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "S10/speech"
+            ]
+          }
+        },
+        "on_demand_detail": [
+          {
+            "event_id": "S10/e1",
+            "event_type": "attention",
+            "part_id": "panel-A",
+            "time_s": 32.0
+          },
+          {
+            "event_id": "S10/e2",
+            "event_type": "attention",
+            "part_id": "panel-B",
+            "time_s": 32.1
+          }
+        ]
+      },
+      "input_json_bytes": 382,
+      "output": {
+        "target": "speech",
+        "problem": "ambiguous_target",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S10/speech"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 197,
+      "output_tokens": 47,
+      "model_seconds": 0.64,
+      "wrapper_ms": 643.65,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S10",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 33.0
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "speech": {
+            "text": "これが違う",
+            "candidate_parts": [
+              "panel-A",
+              "panel-B"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "S10/speech"
+            ]
+          }
+        },
+        "on_demand_detail": [
+          {
+            "event_id": "S10/e1",
+            "event_type": "attention",
+            "part_id": "panel-A",
+            "time_s": 32.0
+          },
+          {
+            "event_id": "S10/e2",
+            "event_type": "attention",
+            "part_id": "panel-B",
+            "time_s": 32.1
+          }
+        ]
+      },
+      "input_json_bytes": 382,
+      "output": {
+        "target": "speech",
+        "problem": "ambiguous_target",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S10/speech"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 197,
+      "output_tokens": 47,
+      "model_seconds": 0.61,
+      "wrapper_ms": 609.866,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.67,
+      "wrapper_ms": 665.523,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 40.0
+        }
+      },
+      "input_json_bytes": 31,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 94,
+      "output_tokens": 44,
+      "model_seconds": 0.6,
+      "wrapper_ms": 599.52,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 40.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "gear-C"
+          ],
+          "evidence_ids": [
+            "S11/e-summary"
+          ]
+        }
+      },
+      "input_json_bytes": 113,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S11/e-summary"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 114,
+      "output_tokens": 46,
+      "model_seconds": 0.61,
+      "wrapper_ms": 608.557,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 40.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "gear-C"
+          ],
+          "evidence_ids": [
+            "S11/e-summary"
+          ]
+        },
+        "situation_dependent": {}
+      },
+      "input_json_bytes": 138,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S11/e-summary"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 121,
+      "output_tokens": 46,
+      "model_seconds": 0.57,
+      "wrapper_ms": 567.874,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 40.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "gear-C"
+          ],
+          "evidence_ids": [
+            "S11/e-summary"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": [
+          {
+            "event_id": "S11/e6",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "attach",
+            "sequence": 6,
+            "time_s": 21.0
+          },
+          {
+            "event_id": "S11/e8",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "release",
+            "sequence": 8,
+            "time_s": 27.0
+          }
+        ]
+      },
+      "input_json_bytes": 382,
+      "output": {
+        "target": "gear-C",
+        "problem": "attachment_rejected",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S11/e-summary"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 198,
+      "output_tokens": 50,
+      "model_seconds": 0.67,
+      "wrapper_ms": 669.659,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S11",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 40.0
+        },
+        "history_summary": {
+          "operation_order": [
+            "gear-C"
+          ],
+          "evidence_ids": [
+            "S11/e-summary"
+          ]
+        },
+        "situation_dependent": {},
+        "on_demand_detail": [
+          {
+            "event_id": "S11/e6",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "attach",
+            "sequence": 6,
+            "time_s": 21.0
+          },
+          {
+            "event_id": "S11/e8",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "release",
+            "sequence": 8,
+            "time_s": 27.0
+          }
+        ]
+      },
+      "input_json_bytes": 382,
+      "output": {
+        "target": "gear-C",
+        "problem": "attachment_rejected",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S11/e-summary"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 198,
+      "output_tokens": 50,
+      "model_seconds": 0.66,
+      "wrapper_ms": 656.438,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-0",
+      "information": "speech_only",
+      "repetition": 1,
+      "input": {
+        "speech": null
+      },
+      "input_json_bytes": 15,
+      "output": {
+        "target": "speech",
+        "problem": "speech_target_conflict",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "null"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 86,
+      "output_tokens": 47,
+      "model_seconds": 0.68,
+      "wrapper_ms": 684.117,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-1",
+      "information": "current_state",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        }
+      },
+      "input_json_bytes": 71,
+      "output": {
+        "target": "base",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "unknown"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 104,
+      "output_tokens": 42,
+      "model_seconds": 0.56,
+      "wrapper_ms": 564.185,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-2",
+      "information": "current_state_and_history",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        },
+        "history_summary": {}
+      },
+      "input_json_bytes": 92,
+      "output": {
+        "target": "base",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 109,
+      "output_tokens": 44,
+      "model_seconds": 0.59,
+      "wrapper_ms": 591.855,
+      "score": {
+        "answerable_by_design": false,
+        "exact_match": null,
+        "unsupported_target": false,
+        "unsupported_problem": true
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-3",
+      "information": "through_situation",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "support": {
+            "support_id": "help-12",
+            "target_part": "bearing-A",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "S12/approval",
+              "S12/result"
+            ]
+          }
+        }
+      },
+      "input_json_bytes": 273,
+      "output": {
+        "target": "bearing-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S12/approval,S12/result"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 157,
+      "output_tokens": 51,
+      "model_seconds": 0.62,
+      "wrapper_ms": 616.303,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-4",
+      "information": "on_demand_detail",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "support": {
+            "support_id": "help-12",
+            "target_part": "bearing-A",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "S12/approval",
+              "S12/result"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 295,
+      "output": {
+        "target": "bearing-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S12/approval,S12/result"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 163,
+      "output_tokens": 51,
+      "model_seconds": 0.59,
+      "wrapper_ms": 590.007,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    },
+    {
+      "case_id": "S12",
+      "condition": "AI-5",
+      "information": "all_observed",
+      "repetition": 1,
+      "input": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        },
+        "history_summary": {},
+        "situation_dependent": {
+          "support": {
+            "support_id": "help-12",
+            "target_part": "bearing-A",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "S12/approval",
+              "S12/result"
+            ]
+          }
+        },
+        "on_demand_detail": []
+      },
+      "input_json_bytes": 295,
+      "output": {
+        "target": "bearing-A",
+        "problem": "unknown",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "S12/approval,S12/result"
+      },
+      "model_requested": "qwen3:4b",
+      "input_tokens": 163,
+      "output_tokens": 51,
+      "model_seconds": 0.6,
+      "wrapper_ms": 595.892,
+      "score": {
+        "answerable_by_design": true,
+        "target_correct": true,
+        "problem_correct": false,
+        "cause_correct": true,
+        "exact_match": false,
+        "unsupported_target": false,
+        "unsupported_problem": false
+      }
+    }
+  ],
+  "limitations": [
+    "author-created synthetic development cases",
+    "not an independent evaluation",
+    "AI-4 uses fixture details as pre-projected observations, not live HTTP retrieval",
+    "input JSON bytes are not tokenizer counts or network byte totals"
+  ]
+}

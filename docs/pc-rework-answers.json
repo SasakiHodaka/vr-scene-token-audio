@@ -1,0 +1,51 @@
+{
+  "scope": "developer-authored script expectations, not independent human annotations",
+  "shared": {
+    "mount": "board-slot",
+    "part": "upper-board",
+    "phase": "completed",
+    "leg_xyz": [
+      0,
+      0,
+      0
+    ],
+    "board_xyz": [
+      1,
+      0,
+      0
+    ],
+    "yaw": 90,
+    "question": "Which socket?",
+    "detached": true,
+    "relation": "magnetic-leg"
+  },
+  "cases": {
+    "a": {
+      "rejected": false,
+      "pause": false
+    },
+    "b": {
+      "rejected": true,
+      "pause": false
+    },
+    "c": {
+      "rejected": false,
+      "pause": true
+    },
+    "d": {
+      "rejected": true,
+      "pause": true
+    },
+    "e": {
+      "rejected": false,
+      "pause": false
+    }
+  },
+  "extra_grabs": {
+    "a": 4,
+    "b": 4,
+    "c": 4,
+    "d": 4,
+    "e": 5
+  }
+}

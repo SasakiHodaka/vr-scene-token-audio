@@ -1,0 +1,59 @@
+{
+  "schema": "scene-token-detail-http-demo/1",
+  "status": "synthetic_pc_workbench_loopback_process_exchange",
+  "request": {
+    "schema": "scene-token-detail-request/1",
+    "session_id": "98a65dbee91f4a7ba1ae71604035a055",
+    "token_id": "b26509e396412db26befe596710a21bdf0496737668211181bfa0c6f8697aea3",
+    "sequence": 7,
+    "fields": [
+      "events"
+    ],
+    "query": {
+      "event_type": "grab",
+      "part_id": "magnetic-leg",
+      "at_or_before_sequence": 7,
+      "fields": [
+        "action",
+        "event_id",
+        "event_type",
+        "part_id",
+        "sequence",
+        "time_s"
+      ]
+    },
+    "request_id": "c0145882fe2d45a2430c3fe71bf4e362be35817819b34f0ceb74f879073fe7f1"
+  },
+  "response": {
+    "fields": {
+      "events": [
+        {
+          "action": "grab",
+          "event_id": "98a65dbee91f4a7ba1ae71604035a055/7",
+          "event_type": "grab",
+          "part_id": "magnetic-leg",
+          "sequence": 7,
+          "time_s": 1.75
+        }
+      ]
+    },
+    "request_id": "c0145882fe2d45a2430c3fe71bf4e362be35817819b34f0ceb74f879073fe7f1",
+    "schema": "scene-token-detail-response/1",
+    "sequence": 7,
+    "session_id": "98a65dbee91f4a7ba1ae71604035a055",
+    "token_id": "b26509e396412db26befe596710a21bdf0496737668211181bfa0c6f8697aea3"
+  },
+  "returned_event_count": 1,
+  "request_bytes": 435,
+  "response_bytes": 421,
+  "round_trip_bytes": 856,
+  "client_http_elapsed_ms": 19.598300001234747,
+  "server_processing_ms": 0.1142999972216785,
+  "enriched_detail_status": "observed",
+  "limitations": [
+    "synthetic PC workbench",
+    "localhost only",
+    "not consumed by runtime support interpretation",
+    "not two-device network measurement"
+  ]
+}

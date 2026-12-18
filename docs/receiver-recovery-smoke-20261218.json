@@ -1,0 +1,455 @@
+{
+  "schema": "pc-integrated-receiver-recovery-smoke/1",
+  "provenance": "synthetic_pc_workbench; injected_process_exit_and_queue_timeout; no_physical_work",
+  "generated_utc": "2026-12-18T12:57:13.769034+00:00",
+  "work_definition": {
+    "id": "",
+    "version": ""
+  },
+  "iterations": 60,
+  "first_sequence": 7,
+  "final_sequence": 66,
+  "injections": [
+    "process_exit",
+    "process_exit",
+    "process_exit",
+    "response_timeout_injected",
+    "process_exit",
+    "process_exit",
+    "process_exit"
+  ],
+  "restart_audit_events": 7,
+  "restoration_sequence_gaps": 0,
+  "send_and_restore_latency_ms": {
+    "median": 30.918,
+    "p95": 131.768,
+    "max": 159.586
+  },
+  "samples": [
+    {
+      "iteration": 1,
+      "sequence": 7,
+      "elapsed_ms": 9.584,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 2,
+      "sequence": 8,
+      "elapsed_ms": 9.383,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 3,
+      "sequence": 9,
+      "elapsed_ms": 10.03,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 4,
+      "sequence": 10,
+      "elapsed_ms": 24.954,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 5,
+      "sequence": 11,
+      "elapsed_ms": 30.318,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 6,
+      "sequence": 12,
+      "elapsed_ms": 31.559,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 7,
+      "sequence": 13,
+      "elapsed_ms": 31.052,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 8,
+      "sequence": 14,
+      "elapsed_ms": 30.94,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 9,
+      "sequence": 15,
+      "elapsed_ms": 31.917,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 10,
+      "sequence": 16,
+      "elapsed_ms": 130.425,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 11,
+      "sequence": 17,
+      "elapsed_ms": 24.551,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 12,
+      "sequence": 18,
+      "elapsed_ms": 31.413,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 13,
+      "sequence": 19,
+      "elapsed_ms": 30.096,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 14,
+      "sequence": 20,
+      "elapsed_ms": 29.746,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 15,
+      "sequence": 21,
+      "elapsed_ms": 30.282,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 16,
+      "sequence": 22,
+      "elapsed_ms": 30.994,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 17,
+      "sequence": 23,
+      "elapsed_ms": 32.341,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 18,
+      "sequence": 24,
+      "elapsed_ms": 30.656,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 19,
+      "sequence": 25,
+      "elapsed_ms": 65.207,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 20,
+      "sequence": 26,
+      "elapsed_ms": 106.942,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 21,
+      "sequence": 27,
+      "elapsed_ms": 29.718,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 22,
+      "sequence": 28,
+      "elapsed_ms": 31.021,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 23,
+      "sequence": 29,
+      "elapsed_ms": 30.862,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 24,
+      "sequence": 30,
+      "elapsed_ms": 30.318,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 25,
+      "sequence": 31,
+      "elapsed_ms": 30.895,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 26,
+      "sequence": 32,
+      "elapsed_ms": 9.291,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 27,
+      "sequence": 33,
+      "elapsed_ms": 21.412,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 28,
+      "sequence": 34,
+      "elapsed_ms": 31.313,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 29,
+      "sequence": 35,
+      "elapsed_ms": 30.148,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 30,
+      "sequence": 36,
+      "elapsed_ms": 131.768,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 31,
+      "sequence": 37,
+      "elapsed_ms": 135.761,
+      "injection": "response_timeout_injected",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 32,
+      "sequence": 38,
+      "elapsed_ms": 31.088,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 33,
+      "sequence": 39,
+      "elapsed_ms": 31.323,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 34,
+      "sequence": 40,
+      "elapsed_ms": 30.025,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 35,
+      "sequence": 41,
+      "elapsed_ms": 30.974,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 36,
+      "sequence": 42,
+      "elapsed_ms": 32.33,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 37,
+      "sequence": 43,
+      "elapsed_ms": 31.789,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 38,
+      "sequence": 44,
+      "elapsed_ms": 30.723,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 39,
+      "sequence": 45,
+      "elapsed_ms": 9.191,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 40,
+      "sequence": 46,
+      "elapsed_ms": 121.204,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 41,
+      "sequence": 47,
+      "elapsed_ms": 24.036,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 42,
+      "sequence": 48,
+      "elapsed_ms": 30.851,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 43,
+      "sequence": 49,
+      "elapsed_ms": 30.697,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 44,
+      "sequence": 50,
+      "elapsed_ms": 32.272,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 45,
+      "sequence": 51,
+      "elapsed_ms": 31.104,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 46,
+      "sequence": 52,
+      "elapsed_ms": 31.022,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 47,
+      "sequence": 53,
+      "elapsed_ms": 9.473,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 48,
+      "sequence": 54,
+      "elapsed_ms": 20.812,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 49,
+      "sequence": 55,
+      "elapsed_ms": 30.753,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 50,
+      "sequence": 56,
+      "elapsed_ms": 159.586,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    },
+    {
+      "iteration": 51,
+      "sequence": 57,
+      "elapsed_ms": 27.198,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 52,
+      "sequence": 58,
+      "elapsed_ms": 31.299,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 53,
+      "sequence": 59,
+      "elapsed_ms": 30.638,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 54,
+      "sequence": 60,
+      "elapsed_ms": 30.775,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 55,
+      "sequence": 61,
+      "elapsed_ms": 32.121,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 56,
+      "sequence": 62,
+      "elapsed_ms": 29.922,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 57,
+      "sequence": 63,
+      "elapsed_ms": 31.478,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 58,
+      "sequence": 64,
+      "elapsed_ms": 31.718,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 59,
+      "sequence": 65,
+      "elapsed_ms": 31.499,
+      "injection": null,
+      "receiver_restarted": false
+    },
+    {
+      "iteration": 60,
+      "sequence": 66,
+      "elapsed_ms": 130.188,
+      "injection": "process_exit",
+      "receiver_restarted": true
+    }
+  ],
+  "limits": [
+    "localhost PC process recovery only",
+    "timeout is injected at the receiver call boundary",
+    "not a Quest, LAN/TLS, Unity frame-rate, or user-support measurement"
+  ]
+}

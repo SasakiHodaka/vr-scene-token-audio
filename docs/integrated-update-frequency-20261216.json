@@ -1,0 +1,90 @@
+{
+  "schema": "integrated-scene-scheduled-frequency-benchmark/1",
+  "updates_per_rate": 8,
+  "results": [
+    {
+      "input_rate_hz": 1,
+      "scheduled_updates": 8,
+      "processed_updates": 8,
+      "median_send_ms": 27.844,
+      "p95_send_ms": 43.813,
+      "max_send_ms": 43.813,
+      "mean_arrival_interval_ms": 995.713,
+      "max_schedule_lag_ms": 61.062,
+      "updates_later_than_next_deadline": 0,
+      "http_body_bytes": 37944,
+      "rss_before_bytes": null,
+      "rss_after_bytes": null,
+      "final_sequence": 15,
+      "limitations": [
+        "synthetic PC workbench",
+        "localhost",
+        "synchronous input scheduler",
+        "no Unity or remote network"
+      ]
+    },
+    {
+      "input_rate_hz": 5,
+      "scheduled_updates": 8,
+      "processed_updates": 8,
+      "median_send_ms": 29.067,
+      "p95_send_ms": 53.15,
+      "max_send_ms": 53.15,
+      "mean_arrival_interval_ms": 200.014,
+      "max_schedule_lag_ms": 53.339,
+      "updates_later_than_next_deadline": 0,
+      "http_body_bytes": 37944,
+      "rss_before_bytes": null,
+      "rss_after_bytes": null,
+      "final_sequence": 15,
+      "limitations": [
+        "synthetic PC workbench",
+        "localhost",
+        "synchronous input scheduler",
+        "no Unity or remote network"
+      ]
+    },
+    {
+      "input_rate_hz": 10,
+      "scheduled_updates": 8,
+      "processed_updates": 8,
+      "median_send_ms": 28.085,
+      "p95_send_ms": 39.471,
+      "max_send_ms": 39.471,
+      "mean_arrival_interval_ms": 100.014,
+      "max_schedule_lag_ms": 39.839,
+      "updates_later_than_next_deadline": 0,
+      "http_body_bytes": 37944,
+      "rss_before_bytes": null,
+      "rss_after_bytes": null,
+      "final_sequence": 15,
+      "limitations": [
+        "synthetic PC workbench",
+        "localhost",
+        "synchronous input scheduler",
+        "no Unity or remote network"
+      ]
+    },
+    {
+      "input_rate_hz": 20,
+      "scheduled_updates": 8,
+      "processed_updates": 8,
+      "median_send_ms": 27.04,
+      "p95_send_ms": 33.354,
+      "max_send_ms": 33.354,
+      "mean_arrival_interval_ms": 50.041,
+      "max_schedule_lag_ms": 33.66,
+      "updates_later_than_next_deadline": 0,
+      "http_body_bytes": 37944,
+      "rss_before_bytes": null,
+      "rss_after_bytes": null,
+      "final_sequence": 15,
+      "limitations": [
+        "synthetic PC workbench",
+        "localhost",
+        "synchronous input scheduler",
+        "no Unity or remote network"
+      ]
+    }
+  ]
+}

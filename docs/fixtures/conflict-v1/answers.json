@@ -1,0 +1,66 @@
+{
+  "paint-a": {
+    "last": "palette",
+    "second": "palette",
+    "pause": false,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": false
+  },
+  "paint-b": {
+    "last": "palette",
+    "second": "rag",
+    "pause": false,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": false
+  },
+  "paint-c": {
+    "last": "brush",
+    "second": "palette",
+    "pause": false,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": false
+  },
+  "paint-d": {
+    "last": "brush",
+    "second": "brush",
+    "pause": false,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": false
+  },
+  "paint-e": {
+    "last": "brush",
+    "second": "brush",
+    "pause": true,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": true
+  },
+  "paint-f": {
+    "last": "brush",
+    "second": "rag",
+    "pause": true,
+    "referent": "rag",
+    "destination": "bin",
+    "offer": true
+  },
+  "paint-g": {
+    "last": "rag",
+    "second": "palette",
+    "pause": false,
+    "referent": "palette",
+    "destination": "shelf",
+    "offer": false
+  },
+  "paint-h": {
+    "last": "rag",
+    "second": "rag",
+    "pause": false,
+    "referent": "palette",
+    "destination": "shelf",
+    "offer": false
+  }
+}

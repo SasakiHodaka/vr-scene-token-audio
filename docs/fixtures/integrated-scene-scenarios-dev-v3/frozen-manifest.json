@@ -1,0 +1,53 @@
+{
+  "schema": "scene-token-study-freeze/1",
+  "frozen_at_utc": "2026-12-16T09:51:50.909024+00:00",
+  "study_status": "author-created synthetic development evaluation; not an independent third-party evaluation",
+  "scoring_protocol": "integrated_scenario_matrix.evaluate; exact match + evidence subset; shared answerable-case coverage is computed separately",
+  "files": [
+    {
+      "path": "Tools/integrated_scenario_matrix.py",
+      "sha256": "7b3e564bd5beaa2fef3b39086e1305faa5c556d625742aac651f5b8af2d631ec",
+      "bytes": 27680
+    },
+    {
+      "path": "Tools/scene_token_detail_protocol.py",
+      "sha256": "57006ac696ff0ea3cf26f3623e5b9aed102ce7322f307931e975e95d7aed2c68",
+      "bytes": 6501
+    },
+    {
+      "path": "Tools/scene_token_integrated.py",
+      "sha256": "9819facb1d674d290a40525cdc6e718fcb9aeec3b2f08d4dd7645e1205aae246",
+      "bytes": 26851
+    },
+    {
+      "path": "docs/fixtures/scene-token-integrated-v1.schema.json",
+      "sha256": "4dc607152e2e08d10623fbb533d5b1ff22d848e9ab0385cd3cd3b8d9c781af12",
+      "bytes": 4210
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-dev-v3/cases.json",
+      "sha256": "d83bd90833d84e42d25aeb6871591901b34e0b02d0fd4548da6a2069f64979d4",
+      "bytes": 8651
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-dev-v3/answers.json",
+      "sha256": "f24141b62ef889b388d80df1e323eb7ec8666804fdf1ed5138029be5da5f865b",
+      "bytes": 3464
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-dev-v3/README.md",
+      "sha256": "77d729e3ff72574f4788624ff31ce42229a42a99233074abbc6b8521b966422c",
+      "bytes": 3902
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-dev-v3/results/run-1.json",
+      "sha256": "b28820689be381e3ebb928fbdbbb0e922dabd3a7c0015fc8bba7565aa6d4b6ab",
+      "bytes": 84171
+    },
+    {
+      "path": "Tools/tests/test_integrated_scenario_matrix.py",
+      "sha256": "6e1d87b4569cffc76666cac622d650e9ca31fb46c0bfe09f05cbecf1a8be9eb1",
+      "bytes": 5250
+    }
+  ]
+}

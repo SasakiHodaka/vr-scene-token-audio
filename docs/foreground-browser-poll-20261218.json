@@ -1,0 +1,35 @@
+{
+  "schema": "pc-foreground-browser-poll/1",
+  "acquired_at": "2026-12-18",
+  "origin": "synthetic_development_session",
+  "environment": {
+    "server": "Tools/pc_support_loop.py --no-ai --synthetic-head --port 8766",
+    "browser": "Playwright foreground tab, local PC application",
+    "updates": "20 sequential wait events, 50 ms spacing requested",
+    "session_folder": "SceneTokenLogs/pc-loop-20261218-171642-947444"
+  },
+  "poll_measurement": {
+    "stimulated_updates": 20,
+    "wall_ms": 2089.1,
+    "ui_polls": 20,
+    "mean_interval_ms": 105.326,
+    "p95_interval_ms": 111.5,
+    "max_interval_ms": 139.7,
+    "observed_rate_hz": 9.574,
+    "requested_rate_hz": 20.0
+  },
+  "render_diagnostics": {
+    "ack_every_updates": 5,
+    "acks_for_last_20_updates": 4,
+    "sampled_ack_mean_ms": 39.578,
+    "sampled_draw_mean_ms": 13.35,
+    "sampled_draw_ms": [13.0, 14.0, 14.3, 12.1]
+  },
+  "interpretation": "The 33 ms configured timer did not produce 30 Hz browser state polls under this local harness. The measured active update rate was about 9.6 Hz. The 2 s idle interval is the server's unchanged-state long-poll timeout, not an observed continuous update rate.",
+  "limitations": [
+    "synthetic wait events, not hand-tracked Quest input",
+    "local loopback only; no Wi-Fi, packet-loss, or remote endpoint effects",
+    "only 20 active updates; not a sustained-load or human-use evaluation",
+    "draw durations are sampled at one in five changed updates"
+  ]
+}

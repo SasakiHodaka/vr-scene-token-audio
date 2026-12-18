@@ -9,6 +9,7 @@
     "metadata": {
       "type": "object",
       "additionalProperties": false,
+      "dependentRequired": {"update_sequence": ["token_id"], "token_id": ["update_sequence"]},
       "required": ["session_id", "clock_id", "coordinate_frame", "execution_mode", "catalog_version", "catalog_complete", "catalog_basis", "effective_catalog_version", "effective_catalog_complete", "rule_version", "physical_event_times_available", "index", "at_s", "last_sequence", "observation_gap", "evidence"],
       "properties": {
         "session_id": {"$ref": "#/$defs/id"},
@@ -25,6 +26,9 @@
         "index": {"type": "integer", "minimum": 0},
         "at_s": {"$ref": "#/$defs/time"},
         "last_sequence": {"type": "integer", "minimum": 0},
+        "support_condition": {"enum": ["none", "baseline", "proposed"]},
+        "update_sequence": {"type": "integer", "minimum": 1},
+        "token_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "observation_gap": {"type": "boolean"},
         "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/observation"}}
       }
@@ -65,7 +69,9 @@
       "properties": {
         "value": {},
         "observation_status": {"enum": ["not_applicable", "conflict"]},
+        "audio_at_s": {"$ref": "#/$defs/time"},
         "conflicting_evidence_id": {"$ref": "#/$defs/id"},
+        "previous_evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
         "observed_at_s": {"$ref": "#/$defs/time"},
         "evidence_id": {"$ref": "#/$defs/id"},
         "valid_until_s": {"$ref": "#/$defs/time"}

@@ -1,0 +1,151 @@
+{
+  "schema": "scene-token-workflow-priority-example/1",
+  "provenance": "synthetic PC unit-test case; no physical operation",
+  "assembly_definition_ref": {
+    "definition_id": "priority-kit",
+    "version": "1"
+  },
+  "assembly_progress": {
+    "schema": "scene-token-assembly-progress/1",
+    "status": "available",
+    "frame": "world",
+    "completed_phases": [],
+    "derivation": "observed_attachments_and_versioned_definition",
+    "definition_id": "priority-kit",
+    "definition_version": "1",
+    "physically_attached_phases": [],
+    "invalidated_steps": [],
+    "misattached_steps": [],
+    "ready_steps": [
+      {
+        "phase": "base-phase",
+        "part": "base",
+        "mount": "base-slot",
+        "repeatable": false,
+        "required_tools": [],
+        "tool_evidence_ids": []
+      },
+      {
+        "phase": "ready-phase",
+        "part": "ready-part",
+        "mount": "ready-slot",
+        "repeatable": false,
+        "required_tools": [],
+        "tool_evidence_ids": []
+      }
+    ],
+    "tool_blocked_steps": [],
+    "active_phase": null,
+    "blocked_steps": [
+      {
+        "phase": "blocked-phase",
+        "missing_prerequisites": [
+          "base-phase"
+        ],
+        "physical_attachment_present": false,
+        "observed_target": null,
+        "required_tools": []
+      }
+    ]
+  },
+  "current_trigger_event": "current-trigger",
+  "ranked_failures": [
+    {
+      "part": "blocked-part",
+      "target_id": "wrong-slot",
+      "event_id": "older-blocker",
+      "at_s": 1.0,
+      "status": "observed",
+      "age_s": 1.0,
+      "freshness": "fresh",
+      "work_impact": "prerequisite_blocked",
+      "phase": "blocked-phase",
+      "missing_prerequisite_ids": [
+        "base-phase"
+      ],
+      "priority_reason": "workflow_prerequisite_gap",
+      "priority": "coexisting",
+      "priority_rank": 1
+    },
+    {
+      "part": "ready-part",
+      "target_id": "wrong-slot",
+      "event_id": "current-trigger",
+      "at_s": 2.0,
+      "status": "observed",
+      "age_s": 0.0,
+      "freshness": "fresh",
+      "work_impact": "ready_phase",
+      "phase": "ready-phase",
+      "missing_prerequisite_ids": [],
+      "priority_reason": "current_trigger",
+      "priority": "current_trigger",
+      "priority_rank": 2
+    }
+  ],
+  "assessment": {
+    "schema": "scene-token-support-assessment/1",
+    "observed": {
+      "kind": "attachment_rejected",
+      "part": "ready-part",
+      "evidence_ids": [
+        "current-trigger"
+      ],
+      "coexisting_failures": [
+        {
+          "part": "blocked-part",
+          "target_id": "wrong-slot",
+          "event_id": "older-blocker",
+          "at_s": 1.0,
+          "status": "observed",
+          "age_s": 1.0,
+          "freshness": "fresh",
+          "work_impact": "prerequisite_blocked",
+          "phase": "blocked-phase",
+          "missing_prerequisite_ids": [
+            "base-phase"
+          ],
+          "priority_reason": "workflow_prerequisite_gap",
+          "priority": "coexisting",
+          "priority_rank": 1
+        },
+        {
+          "part": "ready-part",
+          "target_id": "wrong-slot",
+          "event_id": "current-trigger",
+          "at_s": 2.0,
+          "status": "observed",
+          "age_s": 0.0,
+          "freshness": "fresh",
+          "work_impact": "ready_phase",
+          "phase": "ready-phase",
+          "missing_prerequisite_ids": [],
+          "priority_reason": "current_trigger",
+          "priority": "current_trigger",
+          "priority_rank": 2
+        }
+      ],
+      "target_id": "wrong-slot"
+    },
+    "inference": {
+      "assistance_need": "support_needed",
+      "missing_information": [
+        "position_or_orientation"
+      ],
+      "source": "event_rules",
+      "support_candidate_order": "workflow_impact_then_trigger_then_recency",
+      "support_priority_basis": {
+        "primary": "workflow_impact_when_definition_matches",
+        "secondary": [
+          "current_trigger",
+          "observed_evidence",
+          "observation_recency"
+        ],
+        "current_work_impact": "linked_to_current_definition",
+        "freshness_window_s": 10.0,
+        "freshness_policy": "provisional_rule_not_empirically_tuned"
+      },
+      "causal_effect": "not_applicable"
+    }
+  }
+}

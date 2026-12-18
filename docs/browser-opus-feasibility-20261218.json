@@ -1,0 +1,46 @@
+{
+  "schema": "browser-opus-feasibility/1",
+  "captured_at": "2026-12-18",
+  "environment": {
+    "browser": "HeadlessChrome 159.0.0.0",
+    "platform": "Windows x64",
+    "api": "WebCodecs AudioEncoder and AudioDecoder",
+    "execution_mode": "local_synthetic_tone"
+  },
+  "input": {
+    "signal": "440 Hz sine, amplitude 0.1",
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "frames": 3200,
+    "duration_ms": 200,
+    "pcm16_bytes": 6400
+  },
+  "encoder": {
+    "codec": "opus",
+    "bitrate_bps": 16000,
+    "supported": true,
+    "encoded_chunks": 11,
+    "encoded_bytes": 467,
+    "compression_ratio_pcm16_to_opus": 13.7045,
+    "decoder_config_description_bytes": 19,
+    "last_output_timestamp_us": 200000
+  },
+  "round_trip": {
+    "decode_succeeded": true,
+    "decoded_sample_rate_hz": 48000,
+    "decoded_samples": 10456,
+    "decoded_duration_ms": 217.833,
+    "first_frame_timestamp_us": 0,
+    "first_frame_duration_us": 17833,
+    "last_frame_timestamp_us": 197833,
+    "last_frame_duration_us": 20000
+  },
+  "decision": "Browser-side Opus encoding and decoding are feasible in this tested browser. The transport protocol and Unity decoder are not yet compatible or verified; retain PCM16 until both endpoints exchange codec configuration and packet timing correctly.",
+  "limitations": [
+    "one synthetic tone only; no speech quality or intelligibility test",
+    "headless browser only; Quest browser/runtime not tested",
+    "no network transfer or packet loss was injected",
+    "PCM16 comparison is raw payload size and excludes protocol metadata",
+    "decoder sample rate changed to 48000 Hz and output duration includes codec delay"
+  ]
+}

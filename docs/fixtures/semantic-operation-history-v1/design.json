@@ -1,0 +1,106 @@
+{
+  "provenance": "Independently authored operation-history, failed fitting and recovery with a held distractor; synthetic only.",
+  "conditions": [
+    {
+      "id": "history_full",
+      "kinds": [
+        "gap",
+        "native",
+        "operation",
+        "process",
+        "session_end",
+        "session_start",
+        "speech"
+      ],
+      "direct_context": true,
+      "token_fields": "all",
+      "operation_history_intent": true
+    },
+    {
+      "id": "history_purpose",
+      "kinds": [
+        "gap",
+        "native",
+        "operation",
+        "process",
+        "session_end",
+        "session_start",
+        "speech"
+      ],
+      "direct_context": true,
+      "token_fields": [
+        "operation",
+        "work",
+        "speech",
+        "history"
+      ],
+      "operation_history_intent": true
+    },
+    {
+      "id": "history_no_events",
+      "kinds": [
+        "gap",
+        "native",
+        "operation",
+        "process",
+        "session_end",
+        "session_start",
+        "speech"
+      ],
+      "direct_context": true,
+      "token_fields": [
+        "operation",
+        "work",
+        "speech"
+      ],
+      "operation_history_intent": true
+    }
+  ],
+  "labels": [
+    {
+      "speaker_id": "trainee",
+      "utterance_id": "reattached",
+      "intent": "ask_operation_history",
+      "target": "coupler",
+      "required_root_groups": [
+        [
+          "history/9"
+        ],
+        [
+          "history/4"
+        ],
+        [
+          "history/5"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "trainee",
+      "utterance_id": "recovered",
+      "intent": "ask_operation_history",
+      "target": "spacer",
+      "required_root_groups": [
+        [
+          "history/18"
+        ],
+        [
+          "history/12"
+        ],
+        [
+          "history/14"
+        ]
+      ]
+    },
+    {
+      "speaker_id": "trainee",
+      "utterance_id": "missing-before-gap",
+      "intent": "ask_operation_history",
+      "target": null,
+      "required_root_groups": [
+        [
+          "history/22"
+        ]
+      ]
+    }
+  ]
+}

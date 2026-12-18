@@ -1,0 +1,56 @@
+{
+  "schema": "integrated-support-method-comparison/1",
+  "input_sha256": "03a225838290a75b59bd6ca44f7514dbff34e3eb50073c080f8765be4f557ee8",
+  "input_schema": "scene-token-integrated/1",
+  "input_basis": "same integrated-token-only fact for both methods",
+  "fact": {
+    "kind": "question",
+    "text": "これが入らない",
+    "part": "magnetic-leg",
+    "target_basis": "current-observed-operation",
+    "count": false,
+    "evidence": [
+      "f0d2fe15b7304c05b18b117f450a7ffc/12",
+      "f0d2fe15b7304c05b18b117f450a7ffc/7",
+      "f0d2fe15b7304c05b18b117f450a7ffc/9"
+    ],
+    "related_failure": {
+      "at_s": 2.25,
+      "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+      "part": "magnetic-leg",
+      "target_id": "board-slot"
+    },
+    "input_basis": "integrated-token",
+    "detail_available": false
+  },
+  "models_present": {
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "rule_based": {
+    "status": "candidate",
+    "text": "magnetic-legのboard-slotへの取付拒否が記録されています。向きと位置のどちらを確認しますか？",
+    "evidence_ids": [
+      "f0d2fe15b7304c05b18b117f450a7ffc/12",
+      "f0d2fe15b7304c05b18b117f450a7ffc/7",
+      "f0d2fe15b7304c05b18b117f450a7ffc/9"
+    ],
+    "specificity_level": 2
+  },
+  "local_qwen3": {
+    "status": "abstained",
+    "text": null,
+    "raw_text": "これが入らない",
+    "rejection_reason": "repeated_learner_utterance",
+    "evidence_ids": [
+      "f0d2fe15b7304c05b18b117f450a7ffc/12",
+      "f0d2fe15b7304c05b18b117f450a7ffc/7",
+      "f0d2fe15b7304c05b18b117f450a7ffc/9"
+    ],
+    "approval_required": true,
+    "model_requested": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "elapsed_ms": 308.365
+  },
+  "scoring_note": "Synthetic development case; outputs require expert review; no efficacy claim."
+}

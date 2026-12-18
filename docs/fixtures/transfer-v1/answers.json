@@ -1,0 +1,18 @@
+{
+  "desk01": {"last":"ruby","first":"mint","grabs":1,"start":1,"pause":true,"x":0.1,"yaw":0,"speed":0.1,"near":true,"referent":"mint","advised":true,"outcome":false},
+  "desk02": {"last":"ruby","first":"mint","grabs":1,"start":1,"pause":false,"x":0.1,"yaw":0,"speed":0.1,"near":true,"referent":"mint","advised":true,"outcome":true},
+  "desk03": {"last":"pier","first":"arch","grabs":1,"start":4,"pause":false,"x":0.1,"yaw":45,"speed":-0.05,"near":false,"referent":"arch","advised":false,"outcome":true},
+  "desk04": {"last":"arch","first":"pier","grabs":1,"start":4,"pause":false,"x":0.1,"yaw":45,"speed":-0.05,"near":false,"referent":"arch","advised":false,"outcome":false},
+  "desk05": {"last":"moon","first":"moon","grabs":2,"start":0,"pause":false,"x":-0.2,"yaw":0,"speed":0.08,"near":true,"referent":"moon","advised":false,"outcome":false},
+  "desk06": {"last":"moon","first":"moon","grabs":2,"start":0,"pause":false,"x":0,"yaw":0,"speed":0.08,"near":false,"referent":"moon","advised":false,"outcome":true},
+  "desk07": {"last":"elbow","first":"tube","grabs":1,"start":2,"pause":true,"x":0.28,"yaw":90,"speed":0,"near":true,"referent":"elbow","advised":true,"outcome":true},
+  "desk08": {"last":"elbow","first":"tube","grabs":1,"start":2,"pause":true,"x":0.28,"yaw":0,"speed":0,"near":true,"referent":"elbow","advised":true,"outcome":false},
+  "desk09": {"last":"oak","first":"oak","grabs":0,"start":3,"pause":false,"x":-0.15,"yaw":-30,"speed":-0.06,"near":false,"referent":"pine","advised":true,"outcome":false},
+  "desk10": {"last":"oak","first":"oak","grabs":0,"start":3,"pause":false,"x":-0.15,"yaw":-30,"speed":-0.06,"near":false,"referent":"cedar","advised":true,"outcome":false},
+  "desk11": {"last":"disc","first":"disc","grabs":3,"start":1,"pause":true,"x":0.2,"yaw":10,"speed":0.04,"near":false,"referent":"disc","advised":false,"outcome":true},
+  "desk12": {"last":"disc","first":"disc","grabs":3,"start":1,"pause":true,"x":0.2,"yaw":10,"speed":0.04,"near":false,"referent":"disc","advised":true,"outcome":true},
+  "desk13": {"last":"roof","first":"wall","grabs":1,"start":5,"pause":false,"x":0,"yaw":0,"speed":0.1,"near":true,"referent":"roof","advised":false,"outcome":true},
+  "desk14": {"last":"roof","first":"wall","grabs":1,"start":5,"pause":false,"x":0,"yaw":0,"speed":-0.1,"near":true,"referent":"roof","advised":false,"outcome":false},
+  "desk15": {"last":"rim","first":"tile","grabs":1,"start":1,"pause":true,"x":0.3,"yaw":-90,"speed":-0.03,"near":true,"referent":"rim","advised":true,"outcome":false},
+  "desk16": {"last":"tile","first":"tile","grabs":2,"start":1,"pause":true,"x":0.3,"yaw":-90,"speed":-0.03,"near":true,"referent":"rim","advised":true,"outcome":true}
+}

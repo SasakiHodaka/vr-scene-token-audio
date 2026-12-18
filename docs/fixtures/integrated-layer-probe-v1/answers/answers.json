@@ -1,0 +1,13 @@
+{
+  "schema": "integrated-layer-probe-answers/1",
+  "annotation_status": "author_created_development_case",
+  "purpose": "Gold judgments for one synthetic refusal-and-deictic-speech probe. Not an independent holdout.",
+  "speech_target": "magnetic-leg",
+  "expected_specificity_level": 2,
+  "expected_abstention_conditions": ["B_base", "C_base_history"],
+  "required_evidence_ids": [
+    "f0d2fe15b7304c05b18b117f450a7ffc/12",
+    "f0d2fe15b7304c05b18b117f450a7ffc/7",
+    "f0d2fe15b7304c05b18b117f450a7ffc/9"
+  ]
+}

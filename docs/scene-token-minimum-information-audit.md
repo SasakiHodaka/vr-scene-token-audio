@@ -6,7 +6,7 @@
 
 HEADは68bf959040cdad77d2da5bb519f50824f6cb84d7で、先行研究コード・fixture・評価・文書41ファイルが未コミットだった。Git作成者情報が未設定のためcommitは作成できず、既存設定や他人の著者名を使って補わなかった。
 
-代替保存先：`C:/Users/acd-pc67/SceneTokenBackups/context-pre-audit-20261116-162809`。
+代替保存先：`%USERPROFILE%/SceneTokenBackups/context-pre-audit-20261116-162809`。
 
 - history.bundle：既存Git履歴。git bundle verify成功。
 - source-and-evidence.zip：41ファイルの作業ツリー、staged.patch、context-v1-verified/narrow/wideの採用artifact。計270項目とmanifestを格納。

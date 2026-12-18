@@ -4,7 +4,7 @@
 
 ## 実機での試行
 
-PC側ではUnity 6000.0.58f2で `C:/Users/acd-pc67/Downloads/fusion-vr-training-2.0.6` を通常起動する。対象シーンは `Assets/Training/Scene/Drone Training Capture.unity`。実験管理の研究コード設定が `C:/Users/acd-pc67/vr-scene-token-audio` を指すこと、Play前に `Scene Token → Trial → Record detailed poses (1 Hz)` が有効なことを確認する。Unity自動操作は別の起動経路で、`python -B Tools/run_fusion_persona_session.py "<Unity.exe>" "<Fusionプロジェクト>" "<新規出力先>" --persona "<設定JSON>"` を使用する。同じプロジェクトを開いているEditorを閉じてから自動操作を実行する。
+PC側ではUnity 6000.0.58f2で `%USERPROFILE%/Downloads/fusion-vr-training-2.0.6` を通常起動する。対象シーンは `Assets/Training/Scene/Drone Training Capture.unity`。実験管理の研究コード設定が `%USERPROFILE%/vr-scene-token-audio` を指すこと、Play前に `Scene Token → Trial → Record detailed poses (1 Hz)` が有効なことを確認する。Unity自動操作は別の起動経路で、`python -B Tools/run_fusion_persona_session.py "<Unity.exe>" "<Fusionプロジェクト>" "<新規出力先>" --persona "<設定JSON>"` を使用する。同じプロジェクトを開いているEditorを閉じてから自動操作を実行する。
 
 1. Quest 3を装着しQuest Linkホームが表示されることを確認する。Unity 6000.0.58f2でFusionプロジェクトの `Drone Training Capture` を開く。
 2. `Scene Token → 実験管理` で「支援なし」を選び，「実験開始」を押す。作業台・左右眼の表示・頭部追跡・左右コントローラーを確認する。表示が不安定なら操作を中止し，実験管理のXR診断とUnityログを保存する。

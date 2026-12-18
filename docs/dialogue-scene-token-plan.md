@@ -10,7 +10,7 @@
 
 ## ローカルソースの一次調査
 
-調査対象：`C:\Users\acd-pc67\scene-token-source-audit`。これは調査用ソースであり、現在Unityで実行しているプロジェクトと同一であることは未確認。
+調査対象：`%USERPROFILE%\scene-token-source-audit`。これは調査用ソースであり、現在Unityで実行しているプロジェクトと同一であることは未確認。
 
 - `Assets/Training/Scripts/Learning/LearningParticipant.cs`：作業台の生成に`Runner.Spawn`、参加者登録に`Runner.SetPlayerObject`を使用。学習者IDと工程管理を関連付けている。
 - `Assets/Training/Scripts/Learning/ActivityTemplates/ActivityMagnetStructureAttachment.cs`：取付・取外しをリスナーで検出し、`Object.HasStateAuthority`の条件下で進捗を更新する。操作ログの接続候補。

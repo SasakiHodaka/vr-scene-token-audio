@@ -243,7 +243,7 @@ Q13の操作は同じ話者・対象部品について発話マーカー直前�
 
 研究リポジトリのAssets/Scripts/SceneTokenAudio/Capture/SceneObservationRecorder.csはSDKに依存しない。Integrations/UnityCapture/SceneTokenCaptureAdapter.csは既存AssemblyCaptureRecorderに型付きで接続する実操作用アダプター。Tools/Install-UnityObservationCapture.ps1で既存モジュールをZIPバックアップし、観測・表示とそのテストのソースおよびmetaを導入する。
 
-導入先：C:/Users/acd-pc67/Downloads/fusion-vr-training-2.0.6/Assets/SceneTokenResearchIntegration。実行時、アクティブなDrone Training Captureシーンの既存レコーダーへアダプターを追加する。型/メンバー探索の既存性能修正を置換していない。
+導入先：%USERPROFILE%/Downloads/fusion-vr-training-2.0.6/Assets/SceneTokenResearchIntegration。実行時、アクティブなDrone Training Captureシーンの既存レコーダーへアダプターを追加する。型/メンバー探索の既存性能修正を置換していない。
 
 |対象|取得・意味|
 |---|---|

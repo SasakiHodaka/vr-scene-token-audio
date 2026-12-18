@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Integrated four-layer Scene Token v1 view",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "identity", "layers", "transport", "extensions"],
+  "properties": {
+    "schema": {"const": "scene-token-integrated/1"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "layers": {"$ref": "#/$defs/layers"},
+    "transport": {"$ref": "#/$defs/transport"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "tagged": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["status", "value"],
+         "properties": {"status": {"const": "observed"}, "value": {}}},
+        {"type": "object", "additionalProperties": false, "required": ["status"],
+         "properties": {"status": {"enum": ["not_acquired", "not_applicable", "unknown", "retrieval_failed"]}}}
+      ]
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["token_id", "session_id", "clock_id", "coordinate_frame", "sequence", "observed_at_s", "generated_at_utc", "source_schema", "source_id"],
+      "properties": {
+        "token_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "session_id": {"$ref": "#/$defs/id"},
+        "clock_id": {"$ref": "#/$defs/tagged"},
+        "coordinate_frame": {"$ref": "#/$defs/tagged"},
+        "sequence": {"type": "integer", "minimum": 0},
+        "observed_at_s": {"type": "number", "minimum": 0},
+        "generated_at_utc": {"$ref": "#/$defs/tagged"},
+        "source_schema": {"$ref": "#/$defs/id"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_update_sequence": {"$ref": "#/$defs/tagged"}
+      }
+    },
+    "layers": {
+      "type": "object", "additionalProperties": false,
+      "required": ["base", "history_summary", "situation_dependent", "on_demand_detail"],
+      "properties": {
+        "base": {"type": "object", "additionalProperties": false,
+          "required": ["state", "processes", "catalog"],
+          "properties": {"state": {"$ref": "#/$defs/tagged"}, "processes": {"$ref": "#/$defs/tagged"}, "catalog": {"$ref": "#/$defs/tagged"}, "checkpoint_state": {"$ref": "#/$defs/tagged"}}},
+        "history_summary": {"type": "object", "additionalProperties": false,
+          "required": ["operation_order", "operation_order_scope", "operation_counts", "latest_event"],
+          "properties": {"operation_order": {"$ref": "#/$defs/tagged"}, "operation_order_scope": {"$ref": "#/$defs/tagged"}, "operation_counts": {"$ref": "#/$defs/tagged"}, "latest_event": {"$ref": "#/$defs/tagged"}, "previous_event_id": {"$ref": "#/$defs/tagged"}, "checkpoint_tail": {"$ref": "#/$defs/tagged"}}},
+        "situation_dependent": {"type": "object", "additionalProperties": false,
+          "required": ["failures", "stalls", "speech", "support", "relations"],
+          "properties": {"failures": {"$ref": "#/$defs/tagged"}, "stalls": {"$ref": "#/$defs/tagged"}, "speech": {"$ref": "#/$defs/tagged"}, "support": {"$ref": "#/$defs/tagged"}, "relations": {"$ref": "#/$defs/tagged"}, "forecast": {"$ref": "#/$defs/tagged"}}},
+        "on_demand_detail": {"type": "object", "additionalProperties": false,
+          "required": ["events", "evidence", "references"],
+          "properties": {"events": {"$ref": "#/$defs/tagged"}, "latest_event": {"$ref": "#/$defs/tagged"}, "evidence": {"$ref": "#/$defs/tagged"}, "evidence_refs": {"$ref": "#/$defs/tagged"}, "references": {"$ref": "#/$defs/tagged"}}}
+      }
+    },
+    "transport": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "source_version", "update_sequence", "checkpoint_id", "checkpoint_sequence", "based_on_token_id", "observation_gap"],
+      "properties": {
+        "mode": {"enum": ["snapshot", "source_update", "delta", "checkpoint"]},
+        "source_version": {"$ref": "#/$defs/tagged"},
+        "update_sequence": {"$ref": "#/$defs/tagged"},
+        "checkpoint_id": {"$ref": "#/$defs/tagged"},
+        "checkpoint_sequence": {"$ref": "#/$defs/tagged"},
+        "based_on_token_id": {"$ref": "#/$defs/tagged"},
+        "observation_gap": {"$ref": "#/$defs/tagged"}
+      }
+    }
+  }
+}

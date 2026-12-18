@@ -1,0 +1,188 @@
+{
+  "schema": "pc-support/1",
+  "f2": {
+    "schema": "scene-token-f2-operations/2",
+    "version": {
+      "session_id": "f0d2fe15b7304c05b18b117f450a7ffc",
+      "clock_id": "simulation-clock",
+      "at": 3,
+      "sequence": 12
+    },
+    "target_order": {
+      "magnetic-leg": {
+        "targets": [
+          null
+        ],
+        "evidence_ids": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/7"
+        ]
+      }
+    },
+    "speech_context": {
+      "held_parts": {
+        "magnetic-leg": "f0d2fe15b7304c05b18b117f450a7ffc/7"
+      },
+      "latest_rejection": {
+        "part": "magnetic-leg",
+        "target_id": "board-slot",
+        "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+        "at_s": 2.25
+      },
+      "recent_rejections": [
+        {
+          "part": "magnetic-leg",
+          "target_id": "board-slot",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+          "at_s": 2.25
+        }
+      ]
+    },
+    "speech_summary": {
+      "schema": "scene-token-speech-summary/1",
+      "current_target": {
+        "part": "magnetic-leg",
+        "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/7",
+        "at_s": 1.75
+      },
+      "held_parts": [
+        {
+          "part": "magnetic-leg",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/7"
+        }
+      ],
+      "recent_rejections": [
+        {
+          "part": "magnetic-leg",
+          "target_id": "board-slot",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+          "at_s": 2.25
+        }
+      ],
+      "failure_ambiguous": false
+    }
+  },
+  "session_id": "f0d2fe15b7304c05b18b117f450a7ffc",
+  "clock_id": "simulation-clock",
+  "coordinate_frame": "simulated_workbench",
+  "sequence": 12,
+  "version": "55ab24f9b562cb0b9b8447201da349a4a6f67d8b47ca50a6109d2417ca384c04",
+  "at_s": 3.0,
+  "event": {
+    "kind": "native",
+    "action": "speech_transcript",
+    "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/12"
+  },
+  "interval": 0.25,
+  "previous": "f0d2fe15b7304c05b18b117f450a7ffc/11",
+  "scene": {
+    "time": 3,
+    "points": [
+      {
+        "domain": "object",
+        "name": "magnetic-leg",
+        "xyz": [
+          1,
+          0,
+          0
+        ],
+        "id": "f0d2fe15b7304c05b18b117f450a7ffc/8",
+        "source": "persona_simulation",
+        "time": 2.0
+      },
+      {
+        "domain": "object",
+        "name": "upper-board",
+        "xyz": [
+          1,
+          0,
+          1
+        ],
+        "id": "f0d2fe15b7304c05b18b117f450a7ffc/5",
+        "source": "persona_simulation",
+        "time": 1.25
+      }
+    ],
+    "withheld": 0,
+    "events": [
+      {
+        "known": true,
+        "seq": 9,
+        "kind": "native",
+        "evidence": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+        "detail": "attachment_rejected · magnetic-leg",
+        "time": 2.25
+      },
+      {
+        "known": true,
+        "seq": 10,
+        "kind": "speech",
+        "evidence": "f0d2fe15b7304c05b18b117f450a7ffc/10",
+        "detail": "start",
+        "time": 2.5
+      },
+      {
+        "known": true,
+        "seq": 11,
+        "kind": "speech",
+        "evidence": "f0d2fe15b7304c05b18b117f450a7ffc/11",
+        "detail": "end",
+        "time": 2.75
+      },
+      {
+        "known": true,
+        "seq": 12,
+        "kind": "native",
+        "evidence": "f0d2fe15b7304c05b18b117f450a7ffc/12",
+        "detail": "speech_transcript",
+        "time": 3.0
+      }
+    ],
+    "processes": [
+      {
+        "name": "landing-leg",
+        "value": "started",
+        "id": "f0d2fe15b7304c05b18b117f450a7ffc/6"
+      }
+    ],
+    "gap": false
+  },
+  "valid": true,
+  "tracking": {},
+  "forecast": null,
+  "attachments": {},
+  "rotation": {},
+  "speech": {
+    "q9": [
+      {
+        "text": "これが入らない",
+        "actor_id": "learner",
+        "start_s": 2.5,
+        "end_s": 2.75,
+        "source": "persona_simulation",
+        "audio_sha256": null
+      },
+      "f0d2fe15b7304c05b18b117f450a7ffc/12",
+      3.0
+    ]
+  },
+  "changes": [
+    [
+      10,
+      "f0d2fe15b7304c05b18b117f450a7ffc/10",
+      "start",
+      null
+    ],
+    [
+      11,
+      "f0d2fe15b7304c05b18b117f450a7ffc/11",
+      "end",
+      null
+    ],
+    [
+      12,
+      "f0d2fe15b7304c05b18b117f450a7ffc/12",
+      "speech_transcript",
+      null
+    ]
+  ]
+}

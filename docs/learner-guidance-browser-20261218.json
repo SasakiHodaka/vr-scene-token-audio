@@ -1,0 +1,33 @@
+{
+  "schema": "learner-guidance-browser-check/1",
+  "captured_at": "2026-12-18",
+  "execution_mode": "local_python_workbench_playwright",
+  "session_id": "8374e93c051e4e8faa9dd27e20352071",
+  "accepted_guidance": {
+    "support_id": "c06db9f1e6654caca243b060d41a8b91",
+    "scene_token_version": "552103df6cf2aa3e5f0696de41639e6a32489a4086fe26a841f41096370b8655",
+    "part": "magnetic-leg",
+    "mount": "leg-socket",
+    "coordinate_frame": "simulated_workbench",
+    "translation_delta_cm": [2.5, 0, 0],
+    "yaw_correction_deg": -90,
+    "evidence_ids": [
+      "8374e93c051e4e8faa9dd27e20352071/16",
+      "8374e93c051e4e8faa9dd27e20352071/12",
+      "8374e93c051e4e8faa9dd27e20352071/14"
+    ],
+    "rendered_canvas_label": "承認済み案内: magnetic-leg  移動 2.5cm / 0.0cm / 0.0cm  回転 -90.0°"
+  },
+  "invalidation_check": {
+    "next_action": "wait",
+    "accepted_new_scene_token_version": "e658a0531c52d9b56bb20baa09b7d4c879e9dab538f7a5f58007619c96696bb7",
+    "old_guidance_present_in_state": false,
+    "old_guidance_rendered_after_change": false
+  },
+  "screenshot": "learner-guidance-browser-20261218.png",
+  "limitations": [
+    "synthetic PC workbench, not Unity or Quest",
+    "fixed simulated_workbench frame",
+    "one pose correction scenario"
+  ]
+}

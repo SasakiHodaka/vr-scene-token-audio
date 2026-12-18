@@ -1,0 +1,54 @@
+{
+  "schema": "unity-csharp-static-smoke/1",
+  "recorded_at_utc": "2026-12-18T15:55:17Z",
+  "unity_editor_version": "6000.0.58f2",
+  "compiler": "Roslyn 4.11.0-3.25569.22 via .NET SDK",
+  "checks": [
+    {
+      "name": "support_delivery_compile_and_contract",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/pc_support_delivery_static_compile.ps1 -DeliveryArtifact docs/ollama-pc-e2e-smoke-20261219-target-id-rejection-final.json",
+      "exit_code": 0,
+      "compiled_sources": [
+        "Assets/Scripts/SceneTokenAudio/Runtime/PcReceiverView.cs",
+        "Assets/Scripts/SceneTokenAudio/Capture/SceneTokenWorkSupportView.cs",
+        "Assets/Scripts/SceneTokenAudio/Capture/SceneTokenHttpBridge.cs"
+      ],
+      "unity_managed_assemblies": true,
+      "scene_observation_recorder": "stubbed",
+      "contract_cases_passed": [
+        "pose guide accepted",
+        "translation-only guide accepted",
+        "zero and oversized quaternion rejected",
+        "foreign and missing clock rejected",
+        "non-finite target origin rejected",
+        "expired guide rejected"
+      ],
+      "real_ollama_delivery_json_parsed": {
+        "passed": 2,
+        "scenarios": ["drone", "panel-kit"]
+      },
+      "compiler_warnings": "CS0649 on serialized DTO fields; the standalone harness uses System.Text.Json and does not exercise Unity JsonUtility; compilation exited successfully"
+    },
+    {
+      "name": "receiver_static_compile_and_stub_harness",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/pc_receiver_static_compile.ps1",
+      "exit_code": 0,
+      "passed": 5,
+      "ignored": 0,
+      "failed": 0,
+      "cases": [
+        "Recorded32PartsApplyBothFrames",
+        "PythonCaptureReachesUnityAndRejectsOldVersion",
+        "NewSessionResetsReceiverAndRetiredSessionCannotReplay",
+        "MalformedReplacementSessionDoesNotClearCurrentState",
+        "AssemblyToolReadinessSurvivesReceiverJsonProjection"
+      ],
+      "unity_and_nunit_apis": "mocked"
+    }
+  ],
+  "limits": [
+    "This is source compilation and standalone contract execution; Unity Editor was not launched.",
+    "Unity JsonUtility serialization, Editor EditMode/PlayMode, scene behavior, Quest behavior, and device networking were not tested.",
+    "The support-delivery harness stubs SceneObservationRecorder and does not compile the complete Unity project."
+  ]
+}

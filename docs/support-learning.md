@@ -101,3 +101,18 @@ python Tools/evaluate_support_learning.py <journal.jsonl> --split test --candida
 段階1の永続履歴・ルールによる履歴適応・比較器と、将来の更新に必要な版／レビュー／ロールバックAPIを実装した。学習済みモデル、強化学習、初心者AI／熟練者AIの自動実験はまだ導入しない。合成テストは記録・適応・分離の正しさを確認するもので、人の上達や支援効果の証明ではない。
 
 次は実VR操作と実測Scene Tokenを対応付け、熟練者が確認した評価基準で結果を記録する。固定方式と履歴適応方式の同条件比較を実施し、未知の場面での自立操作・技能保持を評価する。Scene Tokenの情報欠落や復元誤りと、支援方針の選択誤りを別々に分析する。
+
+## イベント中心の熟練者支援と個人別方策
+
+Unityの「Scene Token → 実験管理」で「提案手法」を選ぶ。「詳細設定」で「イベント中心の収録・支援」「熟練者が支援を承認」を有効にし、安定した仮名IDを入力する。熟練者画面では工程・対象部品・根拠・操作履歴・支援候補を確認し、承認した候補を提示する。画面の利用者名は viewer で、実験管理のボタンからパスワードをコピーする。
+
+UnityはSDKの作業イベントをその発生時に記録し、背景の姿勢取得を1 Hzにする。Python側はイベント行を読み次第評価し、位置や姿勢は周期処理にまとめる。処理時間、受信画面までの遅延、XRフレーム時間は、実機で同条件にして比較する。背景姿勢の低頻度化により高速な手の動きの再現精度が下がる可能性がある。
+
+学習には作業者IDを付けた収録を使う。試行ごとに、承認・提示・提示後の観測を既存の export で結び付け、独立レビューのラベルを付ける。複数試行のJSONL行を連結し、次のように学習する。
+
+    python -B Tools/scene_token_learning.py train reviewed-episodes.jsonl learner-policy.json --learner-id learner-A
+    python -B Tools/scene_token_learning.py evaluate held-out-episodes.jsonl learner-policy.json
+
+同じ作業者の2試行以上で一致した支援要否、行動、構成だけを採用する。個人別方策は工程・操作状態を含む観測文脈に一致する場合に使い、対象が不明な場合は確認可能な候補に制限する。学習に用いた試行への適用は拒否する。方策JSONを次の試行で実験管理の「学習済み方策JSON」に指定できる。
+
+別PCから接続する場合は、同じ収録を二重に起動せず、既存の `run_scene_token_session.py` に `--listen`、`--cert`、`--key` と確認済みの `--knowledge` を渡す。イベント中心・個人別条件には `--event-driven`、`--learner-id`、`--learned-policy` を追加する。

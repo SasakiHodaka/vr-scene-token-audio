@@ -1,0 +1,59 @@
+[
+  {
+    "utterance_id": "past-rework",
+    "query": {
+      "kind": "reattachments"
+    },
+    "actions": [
+      "attach",
+      "detach"
+    ],
+    "modes": [
+      "fixed_time",
+      "fixed_count",
+      "object_index",
+      "operation_index",
+      "world_query",
+      "unrestricted_archive"
+    ],
+    "speaker_id": "operator",
+    "object_scope": "inlet-seat"
+  },
+  {
+    "utterance_id": "next-check",
+    "query": {
+      "kind": "next_phases"
+    },
+    "modes": [
+      "fixed_time",
+      "fixed_count",
+      "world_query"
+    ],
+    "speaker_id": "operator"
+  },
+  {
+    "utterance_id": "new-reference",
+    "query": {
+      "kind": "speech_part",
+      "speech": "new-reference"
+    },
+    "modes": [
+      "fixed_time",
+      "fixed_count",
+      "relation_index",
+      "world_query"
+    ],
+    "speaker_id": "operator"
+  },
+  {
+    "utterance_id": "gap-question",
+    "query": {
+      "kind": "history"
+    },
+    "modes": [
+      "fixed_time",
+      "world_query"
+    ],
+    "speaker_id": "operator"
+  }
+]

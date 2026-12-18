@@ -1,0 +1,155 @@
+{
+  "schema": "integrated-scene-scenario-answers/1",
+  "annotation_status": "author_created_development_gold",
+  "cases": {
+    "S01": {
+      "result": {
+        "status": "pose_restored",
+        "part_id": "clamp-A",
+        "position_m": [
+          0.12,
+          0.24,
+          0.36
+        ],
+        "yaw_deg": 0,
+        "attached": false
+      },
+      "level": 1,
+      "minimum_condition": "B_base",
+      "evidence": []
+    },
+    "S02": {
+      "result": {
+        "status": "wrong_part_selected",
+        "selected_part": "bolt-B",
+        "required_part": "bolt-A"
+      },
+      "level": 2,
+      "minimum_condition": "B_base",
+      "evidence": []
+    },
+    "S03": {
+      "result": {
+        "status": "position_misaligned",
+        "part_id": "magnetic-leg"
+      },
+      "level": 3,
+      "minimum_condition": "D_situation",
+      "evidence": [
+        "S03/e-position"
+      ]
+    },
+    "S04": {
+      "result": {
+        "status": "orientation_misaligned",
+        "part_id": "rotor-C"
+      },
+      "level": 3,
+      "minimum_condition": "D_situation",
+      "evidence": [
+        "S04/e-orientation"
+      ]
+    },
+    "S05": {
+      "result": {
+        "status": "order_mismatch",
+        "observed_order": [
+          "frame",
+          "guard",
+          "motor"
+        ]
+      },
+      "level": 3,
+      "minimum_condition": "C_base_history",
+      "evidence": [
+        "S05/e1",
+        "S05/e2",
+        "S05/e3"
+      ]
+    },
+    "S06": {
+      "result": {
+        "status": "repeated_failure",
+        "part_id": "hinge-B",
+        "count": 3
+      },
+      "level": 3,
+      "minimum_condition": "C_base_history",
+      "evidence": [
+        "S06/f1",
+        "S06/f2",
+        "S06/f3"
+      ]
+    },
+    "S07": {
+      "result": {
+        "status": "stalled",
+        "duration_s": 60.0
+      },
+      "level": 3,
+      "minimum_condition": "C_base_history",
+      "evidence": [
+        "S07/e-last"
+      ]
+    },
+    "S08": {
+      "result": {
+        "status": "speech_target",
+        "part_id": "magnetic-leg"
+      },
+      "level": 1,
+      "minimum_condition": "D_situation",
+      "evidence": [
+        "S08/speech",
+        "S08/grab"
+      ]
+    },
+    "S09": {
+      "result": {
+        "status": "target_conflict",
+        "speech_target": "valve-A",
+        "operation_target": "hose-B"
+      },
+      "level": 2,
+      "minimum_condition": "D_situation",
+      "evidence": [
+        "S09/gaze",
+        "S09/grab"
+      ]
+    },
+    "S10": {
+      "result": null,
+      "level": 0,
+      "evidence": [
+        "S10/speech"
+      ],
+      "abstain": true
+    },
+    "S11": {
+      "result": {
+        "status": "past_operation_found",
+        "part_id": "gear-C",
+        "action": "attach",
+        "sequence": 6
+      },
+      "level": 2,
+      "minimum_condition": "E_on_demand",
+      "evidence": [
+        "S11/e6"
+      ]
+    },
+    "S12": {
+      "result": {
+        "status": "support_applied",
+        "support_id": "help-12",
+        "part_id": "bearing-A"
+      },
+      "level": 2,
+      "minimum_condition": "D_situation",
+      "evidence": [
+        "S12/approval",
+        "S12/result"
+      ]
+    }
+  }
+}

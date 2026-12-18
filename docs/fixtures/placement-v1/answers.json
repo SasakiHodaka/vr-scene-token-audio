@@ -1,0 +1,18 @@
+{
+  "B01":{"last":"BK-A7","second":"BK-A7","pause":false,"referent":"BK-A7","destination":"SH-1","offer":false},
+  "B02":{"last":"BK-D9","second":"BK-D9","pause":false,"referent":"BK-D9","destination":"SH-2","offer":false},
+  "B03":{"last":"BK-E3","second":"BK-F8","pause":false,"referent":"BK-E3","destination":"SH-3","offer":false},
+  "B04":{"last":"BK-H1","second":"BK-H1","pause":false,"referent":"BK-H1","destination":"SH-4","offer":false},
+  "B05":{"last":"BK-J6","second":"BK-J6","pause":false,"referent":"BK-J6","destination":"SH-5","offer":false},
+  "B06":{"last":"BK-M7","second":"BK-M7","pause":false,"referent":"BK-M7","destination":"SH-6","offer":false},
+  "B07":{"last":"BK-N4","second":"BK-N4","pause":false,"referent":"BK-N4","destination":"SH-7","offer":false},
+  "B08":{"last":"BK-R6","second":"BK-R6","pause":false,"referent":"BK-R6","destination":"SH-8","offer":false},
+  "E01":{"last":"EX-A1","second":"EX-A1","pause":false,"referent":"EX-A1","destination":"PL-1","offer":false},
+  "E02":{"last":"EX-D4","second":"EX-D4","pause":false,"referent":"EX-D4","destination":"PL-2","offer":false},
+  "E03":{"last":"EX-E5","second":"EX-F6","pause":false,"referent":"EX-E5","destination":"PL-3","offer":false},
+  "E04":{"last":"EX-H8","second":"EX-H8","pause":false,"referent":"EX-H8","destination":"PL-4","offer":false},
+  "E05":{"last":"EX-J9","second":"EX-J9","pause":false,"referent":"EX-J9","destination":"PL-5","offer":false},
+  "E06":{"last":"EX-M3","second":"EX-M3","pause":false,"referent":"EX-M3","destination":"PL-6","offer":false},
+  "E07":{"last":"EX-N4","second":"EX-N4","pause":false,"referent":"EX-N4","destination":"PL-7","offer":false},
+  "E08":{"last":"EX-R7","second":"EX-R7","pause":false,"referent":"EX-R7","destination":"PL-8","offer":false}
+}

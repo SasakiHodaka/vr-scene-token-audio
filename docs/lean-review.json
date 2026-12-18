@@ -1,0 +1,5 @@
+﻿[
+ {"id":"summarize","mode":"propose","symbol":"summarize","docstring":true,"file":"Tools/transport_study.py","goal":"Describe how per-update byte counts are aggregated, in one sentence."},
+ {"id":"derive","mode":"review","symbol":"shortest","file":"Tools/scene_token_semantic_delivery.py","goal":"Check exact reconstruction fallback. Report one actionable issue or pass."},
+ {"id":"forecast","mode":"review","symbol":"evaluate","file":"Tools/forecast_pilot.py","goal":"Check leakage before label resolution. Report one actionable issue or pass."}
+]

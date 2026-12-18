@@ -1,0 +1,33 @@
+{
+  "schema": "scene-token-study-freeze/1",
+  "frozen_at_utc": "2026-12-16T10:02:24.203987+00:00",
+  "study_status": "synthetic implementation smoke run; loopback HTTP and separate client process, not network study",
+  "scoring_protocol": "integrated_scenario_matrix.evaluate; exact match + evidence subset; shared answerable-case coverage is computed separately",
+  "files": [
+    {
+      "path": "Tools/run_scene_token_detail_http_demo.py",
+      "sha256": "408d70337d8a6c3abda930bd3856b4dcae9b0ec5de1a54cf62fd4726674ffc37",
+      "bytes": 3009
+    },
+    {
+      "path": "Tools/scene_token_detail_http_client.py",
+      "sha256": "ba0bd2e839461b4b497125afc35a21675bb3dce850eacf61b9c2b957cc7cb317",
+      "bytes": 2105
+    },
+    {
+      "path": "Tools/scene_token_detail_protocol.py",
+      "sha256": "57006ac696ff0ea3cf26f3623e5b9aed102ce7322f307931e975e95d7aed2c68",
+      "bytes": 6501
+    },
+    {
+      "path": "Tools/pc_support_loop.py",
+      "sha256": "dfa27df1093393b17a885d8e9616d0ed3fc07f0266b39834d58b73735cbd07f8",
+      "bytes": 32350
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v2/results/detail-http-demo-run-1.json",
+      "sha256": "17f70e3816a48466935b8c0e0081a1e02ec73e4a4df8aaa439eb58363335caa9",
+      "bytes": 1773
+    }
+  ]
+}

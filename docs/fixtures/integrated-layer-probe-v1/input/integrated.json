@@ -1,0 +1,277 @@
+{
+  "extensions": {
+    "source_f2_schema": "scene-token-f2-operations/2",
+    "source_f2_version": {
+      "at": 3,
+      "clock_id": "simulation-clock",
+      "sequence": 12,
+      "session_id": "f0d2fe15b7304c05b18b117f450a7ffc"
+    },
+    "source_valid": {
+      "status": "observed",
+      "value": true
+    }
+  },
+  "identity": {
+    "clock_id": {
+      "status": "observed",
+      "value": "simulation-clock"
+    },
+    "coordinate_frame": {
+      "status": "observed",
+      "value": "simulated_workbench"
+    },
+    "generated_at_utc": {
+      "status": "not_acquired"
+    },
+    "observed_at_s": 3.0,
+    "sequence": 12,
+    "session_id": "f0d2fe15b7304c05b18b117f450a7ffc",
+    "source_id": "55ab24f9b562cb0b9b8447201da349a4a6f67d8b47ca50a6109d2417ca384c04",
+    "source_schema": "pc-support/1",
+    "token_id": "9def63fb92b384d317511720c8b1949a1a8ad416ac1b38fa0d4a2e56638f4c5e"
+  },
+  "layers": {
+    "base": {
+      "catalog": {
+        "status": "not_acquired"
+      },
+      "processes": {
+        "status": "not_acquired"
+      },
+      "state": {
+        "status": "observed",
+        "value": {
+          "attachments": {
+            "status": "observed",
+            "value": {}
+          },
+          "rotation": {
+            "status": "observed",
+            "value": {}
+          },
+          "scene": {
+            "status": "observed",
+            "value": {
+              "gap": false,
+              "points": [
+                {
+                  "domain": "object",
+                  "id": "f0d2fe15b7304c05b18b117f450a7ffc/8",
+                  "name": "magnetic-leg",
+                  "source": "persona_simulation",
+                  "time": 2.0,
+                  "xyz": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "domain": "object",
+                  "id": "f0d2fe15b7304c05b18b117f450a7ffc/5",
+                  "name": "upper-board",
+                  "source": "persona_simulation",
+                  "time": 1.25,
+                  "xyz": [
+                    1,
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "processes": [
+                {
+                  "id": "f0d2fe15b7304c05b18b117f450a7ffc/6",
+                  "name": "landing-leg",
+                  "value": "started"
+                }
+              ],
+              "time": 3,
+              "withheld": 0
+            }
+          }
+        }
+      }
+    },
+    "history_summary": {
+      "latest_event": {
+        "status": "observed",
+        "value": {
+          "action": "speech_transcript",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "kind": "native"
+        }
+      },
+      "operation_counts": {
+        "status": "not_acquired"
+      },
+      "operation_order": {
+        "status": "observed",
+        "value": {
+          "magnetic-leg": {
+            "evidence_ids": [
+              "f0d2fe15b7304c05b18b117f450a7ffc/7"
+            ],
+            "targets": [
+              null
+            ]
+          }
+        }
+      },
+      "operation_order_scope": {
+        "status": "observed",
+        "value": "session_spine"
+      },
+      "previous_event_id": {
+        "status": "observed",
+        "value": "f0d2fe15b7304c05b18b117f450a7ffc/11"
+      }
+    },
+    "on_demand_detail": {
+      "events": {
+        "status": "not_acquired"
+      },
+      "evidence": {
+        "status": "not_acquired"
+      },
+      "evidence_refs": {
+        "status": "observed",
+        "value": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/7"
+        ]
+      },
+      "latest_event": {
+        "status": "observed",
+        "value": {
+          "action": "speech_transcript",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "kind": "native"
+        }
+      },
+      "references": {
+        "status": "not_acquired"
+      }
+    },
+    "situation_dependent": {
+      "failures": {
+        "status": "observed",
+        "value": [
+          {
+            "at_s": 2.25,
+            "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+            "part": "magnetic-leg",
+            "target_id": "board-slot"
+          }
+        ]
+      },
+      "relations": {
+        "status": "not_acquired"
+      },
+      "speech": {
+        "status": "observed",
+        "value": {
+          "failures": [
+            {
+              "at_s": 2.25,
+              "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+              "part": "magnetic-leg",
+              "target_id": "board-slot"
+            }
+          ],
+          "held_parts": {
+            "magnetic-leg": "f0d2fe15b7304c05b18b117f450a7ffc/7"
+          },
+          "speech": {
+            "q9": [
+              {
+                "actor_id": "learner",
+                "audio_sha256": null,
+                "end_s": 2.75,
+                "source": "persona_simulation",
+                "start_s": 2.5,
+                "text": "これが入らない"
+              },
+              "f0d2fe15b7304c05b18b117f450a7ffc/12",
+              3.0
+            ]
+          },
+          "speech_context": {
+            "held_parts": {
+              "magnetic-leg": "f0d2fe15b7304c05b18b117f450a7ffc/7"
+            },
+            "latest_rejection": {
+              "at_s": 2.25,
+              "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+              "part": "magnetic-leg",
+              "target_id": "board-slot"
+            },
+            "recent_rejections": [
+              {
+                "at_s": 2.25,
+                "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+                "part": "magnetic-leg",
+                "target_id": "board-slot"
+              }
+            ]
+          },
+          "speech_summary": {
+            "current_target": {
+              "at_s": 1.75,
+              "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/7",
+              "part": "magnetic-leg"
+            },
+            "failure_ambiguous": false,
+            "held_parts": [
+              {
+                "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/7",
+                "part": "magnetic-leg"
+              }
+            ],
+            "recent_rejections": [
+              {
+                "at_s": 2.25,
+                "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+                "part": "magnetic-leg",
+                "target_id": "board-slot"
+              }
+            ],
+            "schema": "scene-token-speech-summary/1"
+          }
+        }
+      },
+      "stalls": {
+        "status": "observed",
+        "value": 0.25
+      },
+      "support": {
+        "status": "not_acquired"
+      }
+    }
+  },
+  "schema": "scene-token-integrated/1",
+  "transport": {
+    "based_on_token_id": {
+      "status": "not_acquired"
+    },
+    "checkpoint_id": {
+      "status": "not_acquired"
+    },
+    "checkpoint_sequence": {
+      "status": "not_acquired"
+    },
+    "mode": "snapshot",
+    "observation_gap": {
+      "status": "observed",
+      "value": false
+    },
+    "source_version": {
+      "status": "observed",
+      "value": "55ab24f9b562cb0b9b8447201da349a4a6f67d8b47ca50a6109d2417ca384c04"
+    },
+    "update_sequence": {
+      "status": "observed",
+      "value": 12
+    }
+  }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "utterance_id": "past-rework",
+    "intent": "ask_operation_history",
+    "target": "inlet-ring",
+    "required_root_groups": [
+      [
+        "pump/13"
+      ],
+      [
+        "pump/6"
+      ],
+      [
+        "pump/8"
+      ]
+    ],
+    "speaker_id": "operator"
+  },
+  {
+    "utterance_id": "next-check",
+    "intent": "ask_progress",
+    "target": null,
+    "required_root_groups": [
+      [
+        "pump/18"
+      ],
+      [
+        "pump/3"
+      ],
+      [
+        "pump/4"
+      ],
+      [
+        "pump/14"
+      ]
+    ],
+    "speaker_id": "operator"
+  },
+  {
+    "utterance_id": "new-reference",
+    "intent": "ask_orientation",
+    "target": "test-collar",
+    "required_root_groups": [
+      [
+        "pump/29"
+      ],
+      [
+        "pump/27"
+      ]
+    ],
+    "speaker_id": "operator"
+  },
+  {
+    "utterance_id": "gap-question",
+    "intent": "ask_operation_history",
+    "target": null,
+    "required_root_groups": [
+      [
+        "pump/33"
+      ]
+    ],
+    "speaker_id": "operator"
+  }
+]

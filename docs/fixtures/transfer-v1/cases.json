@@ -1,0 +1,146 @@
+[
+  {
+    "id": "desk01",
+    "ops": [[1,"grab","mint"],[3,"release","mint"],[13,"grab","ruby"],[15,"release","ruby"]],
+    "motion": [[13,-0.1,20],[14,0,15],[15,0.1,0]],
+    "socket_x": 0,
+    "speech": [[12,"mint","薄緑の積み木を見て。"],[14,"","それを裏返すの？"]],
+    "support": [["ruby","印を上に向けて。"]],
+    "focus": "ruby"
+  },
+  {
+    "id": "desk02",
+    "ops": [[1,"grab","mint"],[3.1,"release","mint"],[13,"grab","ruby"],[15,"release","ruby"]],
+    "motion": [[13,-0.1,20],[14,0,15],[15,0.1,0]],
+    "socket_x": 0,
+    "speech": [[12,"mint","薄緑の積み木を見て。"],[14,"","それを裏返すの？"]],
+    "support": [["ruby","印を上に向けて。"]],
+    "focus": "ruby"
+  },
+  {
+    "id": "desk03",
+    "ops": [[4,"grab","arch"],[6,"release","arch"],[7,"grab","pier"],[9,"release","pier"]],
+    "motion": [[6,0.35,45],[8,0.15,45],[9,0.1,45]],
+    "socket_x": -0.15,
+    "speech": [[7,"arch","橋のアーチが気になる。"],[10,"","それはどの段に載せる？"]],
+    "support": [["pier","橋脚は縦に置いて。"]],
+    "focus": "arch"
+  },
+  {
+    "id": "desk04",
+    "ops": [[4,"grab","pier"],[6,"release","pier"],[7,"grab","arch"],[9,"release","arch"]],
+    "motion": [[6,0.35,45],[8,0.15,45],[9,0.1,45]],
+    "socket_x": -0.15,
+    "speech": [[7,"arch","橋のアーチが気になる。"],[10,"","それはどの段に載せる？"]],
+    "support": [["pier","橋脚は縦に置いて。"]],
+    "focus": "arch"
+  },
+  {
+    "id": "desk05",
+    "ops": [[0,"grab","moon"],[2,"release","moon"],[5,"grab","moon"]],
+    "motion": [[5,-0.32,-15],[5.5,-0.24,-5],[6,-0.2,0]],
+    "socket_x": -0.16,
+    "speech": [[4,"star","星のピースは置いておくね。"],[5,"moon","三日月のピースを取ったよ。"],[6,"","これをはめようか？"]],
+    "support": [["star","尖った角を上に。"]],
+    "focus": "moon"
+  },
+  {
+    "id": "desk06",
+    "ops": [[0,"grab","moon"],[2,"release","moon"],[5,"grab","moon"]],
+    "motion": [[5,-0.12,-15],[5.5,-0.04,-5],[6,0,0]],
+    "socket_x": -0.16,
+    "speech": [[4,"star","星のピースは置いておくね。"],[5,"moon","三日月のピースを取ったよ。"],[6,"","これをはめようか？"]],
+    "support": [["star","尖った角を上に。"]],
+    "focus": "moon"
+  },
+  {
+    "id": "desk07",
+    "ops": [[2,"grab","tube"],[3,"release","tube"],[17,"grab","elbow"]],
+    "motion": [[17,0.3,5],[18,0.28,20],[20,0.28,90]],
+    "socket_x": 0.3,
+    "speech": [[18,"elbow","曲がった継ぎ手の向きを見て。"],[20,"","これは横向き？"]],
+    "support": [["elbow","青い線を合わせて。"],["tube","長い管は奥に置いて。"]],
+    "focus": "elbow"
+  },
+  {
+    "id": "desk08",
+    "ops": [[2,"grab","tube"],[3,"release","tube"],[17,"grab","elbow"]],
+    "motion": [[17,0.3,5],[18,0.28,20],[20,0.28,0]],
+    "socket_x": 0.3,
+    "speech": [[18,"elbow","曲がった継ぎ手の向きを見て。"],[20,"","これは横向き？"]],
+    "support": [["elbow","青い線を合わせて。"],["tube","長い管は奥に置いて。"]],
+    "focus": "elbow"
+  },
+  {
+    "id": "desk09",
+    "ops": [[3,"grab","oak"],[8,"release","oak"]],
+    "motion": [[4,0.05,0],[6,-0.03,-20],[8,-0.15,-30]],
+    "socket_x": 0.05,
+    "speech": [[3,"oak","ナラの札を拾ったよ。"],[6,"pine","マツの札もあるよ。"],[9,"","それを手前に挿して。"]],
+    "support": [["pine","文字の面を正面に。"]],
+    "focus": "pine"
+  },
+  {
+    "id": "desk10",
+    "ops": [[3,"grab","oak"],[8,"release","oak"]],
+    "motion": [[4,0.05,0],[6,-0.03,-20],[8,-0.15,-30]],
+    "socket_x": 0.05,
+    "speech": [[3,"oak","ナラの札を拾ったよ。"],[6,"cedar","スギの札もあるよ。"],[9,"","それを手前に挿して。"]],
+    "support": [["pine","文字の面を正面に。"]],
+    "focus": "pine"
+  },
+  {
+    "id": "desk11",
+    "ops": [[1,"grab","disc"],[2,"release","disc"],[4,"grab","disc"],[7,"release","disc"],[19,"grab","disc"]],
+    "motion": [[19,0.1,60],[20,0.12,30],[22,0.2,10]],
+    "socket_x": 0.4,
+    "speech": [[17,"ring","輪っかはあとで使うよ。"],[20,"disc","黄色の円板を持ったよ。"],[22,"","これを重ねる？"]],
+    "support": [["ring","溝を下に向けて。"],["base","台を中央に置いて。"]],
+    "focus": "disc"
+  },
+  {
+    "id": "desk12",
+    "ops": [[1,"grab","disc"],[2,"release","disc"],[4,"grab","disc"],[7,"release","disc"],[19,"grab","disc"]],
+    "motion": [[19,0.1,60],[20,0.12,30],[22,0.2,10]],
+    "socket_x": 0.4,
+    "speech": [[17,"ring","輪っかはあとで使うよ。"],[20,"disc","黄色の円板を持ったよ。"],[22,"","これを重ねる？"]],
+    "support": [["disc","溝を下に向けて。"],["base","台を中央に置いて。"]],
+    "focus": "disc"
+  },
+  {
+    "id": "desk13",
+    "ops": [[5,"grab","wall"],[8,"release","wall"],[9,"grab","roof"]],
+    "motion": [[9,-0.2,50],[10,-0.1,30],[11,0,0]],
+    "socket_x": 0.03,
+    "speech": [[9,"roof","屋根を載せよう。"],[11,"","これで合うかな？"]],
+    "support": [["wall","窓を外に向けて。"]],
+    "focus": "roof"
+  },
+  {
+    "id": "desk14",
+    "ops": [[5,"grab","wall"],[8,"release","wall"],[9,"grab","roof"]],
+    "motion": [[9,-0.2,50],[10,0.1,30],[11,0,0]],
+    "socket_x": 0.03,
+    "speech": [[9,"roof","屋根を載せよう。"],[11,"","これで合うかな？"]],
+    "support": [["wall","窓を外に向けて。"]],
+    "focus": "roof"
+  },
+  {
+    "id": "desk15",
+    "ops": [[1,"grab","tile"],[12,"release","tile"],[13,"grab","rim"],[16,"release","rim"]],
+    "motion": [[12,0.4,-60],[14,0.36,-80],[16,0.3,-90]],
+    "socket_x": 0.25,
+    "speech": [[12,"tile","白いタイルを戻したよ。"],[15,"rim","次は縁のパーツだね。"],[16,"","それを左に付けよう。"]],
+    "support": [["tile","模様を揃えて。"]],
+    "focus": "tile"
+  },
+  {
+    "id": "desk16",
+    "ops": [[1,"grab","tile"],[12,"release","tile"],[13,"grab","tile"],[16,"release","tile"]],
+    "motion": [[12,0.4,-60],[14,0.36,-80],[16,0.3,-90]],
+    "socket_x": 0.25,
+    "speech": [[12,"tile","白いタイルを戻したよ。"],[15,"rim","次は縁のパーツだね。"],[16,"","それを左に付けよう。"]],
+    "support": [["tile","模様を揃えて。"]],
+    "focus": "tile"
+  }
+]

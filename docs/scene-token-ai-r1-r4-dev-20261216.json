@@ -1,0 +1,3722 @@
+{
+  "schema": "scene-token-ai-representation-comparison/1",
+  "status": "development_only",
+  "created_at": "2026-12-16T12:57:56.121019+00:00",
+  "model_requested": "qwen3:4b",
+  "model_digests": {
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "cases": 12,
+  "tracks": [
+    "question_answering",
+    "autonomous_support"
+  ],
+  "conditions": [
+    "R1_observations",
+    "R2_plus_work_conditions",
+    "R3_plus_derived_relations",
+    "R4_plus_rule_facts"
+  ],
+  "repeats": 1,
+  "results": [
+    {
+      "case_id": "S01",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 264,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 144,
+      "output_tokens": 59,
+      "wrapper_ms": 3040.286,
+      "model_seconds": 3.04,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 285,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 149,
+      "output_tokens": 61,
+      "wrapper_ms": 832.933,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 308,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 154,
+      "output_tokens": 59,
+      "wrapper_ms": 771.719,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 351,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 165,
+      "output_tokens": 59,
+      "wrapper_ms": 758.514,
+      "model_seconds": 0.76,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 241,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 139,
+      "output_tokens": 62,
+      "wrapper_ms": 838.165,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 262,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 144,
+      "output_tokens": 62,
+      "wrapper_ms": 792.83,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 285,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 149,
+      "output_tokens": 62,
+      "wrapper_ms": 801.788,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S01",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 4.0,
+            "parts": {
+              "clamp-A": {
+                "position_m": [
+                  0.12,
+                  0.24,
+                  0.36
+                ],
+                "yaw_deg": 0,
+                "attached": false
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 328,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "no_evidence"
+      },
+      "input_tokens": 160,
+      "output_tokens": 63,
+      "wrapper_ms": 801.849,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": true,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          }
+        }
+      },
+      "input_json_bytes": 208,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 118,
+      "output_tokens": 66,
+      "wrapper_ms": 846.236,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 229,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 122,
+      "output_tokens": 66,
+      "wrapper_ms": 858.581,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 252,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 127,
+      "output_tokens": 59,
+      "wrapper_ms": 768.588,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 295,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 138,
+      "output_tokens": 59,
+      "wrapper_ms": 767.176,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          }
+        }
+      },
+      "input_json_bytes": 185,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 113,
+      "output_tokens": 61,
+      "wrapper_ms": 831.131,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 206,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 117,
+      "output_tokens": 61,
+      "wrapper_ms": 832.755,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 229,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 122,
+      "output_tokens": 62,
+      "wrapper_ms": 830.238,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S02",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 5.0,
+            "selected_part": "bolt-B"
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 272,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 133,
+      "output_tokens": 62,
+      "wrapper_ms": 822.126,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 237,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 134,
+      "output_tokens": 59,
+      "wrapper_ms": 795.517,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        }
+      },
+      "input_json_bytes": 310,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 160,
+      "output_tokens": 66,
+      "wrapper_ms": 843.825,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "derived_relations": {
+            "position_delta_m": {
+              "magnetic-leg": [
+                0.06,
+                0.0,
+                0.0
+              ]
+            },
+            "derivation": "work-condition target minus observed current pose"
+          }
+        }
+      },
+      "input_json_bytes": 448,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 197,
+      "output_tokens": 59,
+      "wrapper_ms": 797.784,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "derived_relations": {
+            "position_delta_m": {
+              "magnetic-leg": [
+                0.06,
+                0.0,
+                0.0
+              ]
+            },
+            "derivation": "work-condition target minus observed current pose"
+          },
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 491,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 207,
+      "output_tokens": 66,
+      "wrapper_ms": 855.224,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 214,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:6.0, parts:magnetic-leg:position_m:[0.3,0.1,0.2]"
+      },
+      "input_tokens": 129,
+      "output_tokens": 88,
+      "wrapper_ms": 1079.553,
+      "model_seconds": 1.08,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        }
+      },
+      "input_json_bytes": 287,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:6.0, parts:magnetic-leg:position_m:[0.3,0.1,0.2], work_conditions:target_positions_m:magnetic-leg:[0.36,0.1,0:2]"
+      },
+      "input_tokens": 155,
+      "output_tokens": 111,
+      "wrapper_ms": 1275.524,
+      "model_seconds": 1.28,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S03",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "derived_relations": {
+            "position_delta_m": {
+              "magnetic-leg": [
+                0.06,
+                0.0,
+                0.0
+              ]
+            },
+            "derivation": "work-condition target minus observed current pose"
+          }
+        }
+      },
+      "input_json_bytes": 425,
+      "output": {
+        "target": "magnetic-leg",
+        "problem": "position_misaligned",
+        "cause": "position_misaligned",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:6.0, position_delta_m:0.06m"
+      },
+      "input_tokens": 192,
+      "output_tokens": 67,
+      "wrapper_ms": 908.456,
+      "model_seconds": 0.91,
+      "target_correct": true,
+      "problem_correct": true,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": true
+    },
+    {
+      "case_id": "S03",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 6.0,
+            "parts": {
+              "magnetic-leg": {
+                "position_m": [
+                  0.3,
+                  0.1,
+                  0.2
+                ]
+              }
+            }
+          },
+          "work_conditions": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "derived_relations": {
+            "position_delta_m": {
+              "magnetic-leg": [
+                0.06,
+                0.0,
+                0.0
+              ]
+            },
+            "derivation": "work-condition target minus observed current pose"
+          },
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 468,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 202,
+      "output_tokens": 62,
+      "wrapper_ms": 872.019,
+      "model_seconds": 0.87,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 217,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 123,
+      "output_tokens": 59,
+      "wrapper_ms": 806.294,
+      "model_seconds": 0.81,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          }
+        }
+      },
+      "input_json_bytes": 269,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 138,
+      "output_tokens": 59,
+      "wrapper_ms": 821.931,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          },
+          "derived_relations": {
+            "yaw_delta_deg": {
+              "rotor-C": 90
+            },
+            "derivation": "work-condition target minus observed current pose"
+          }
+        }
+      },
+      "input_json_bytes": 387,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 164,
+      "output_tokens": 59,
+      "wrapper_ms": 773.57,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          },
+          "derived_relations": {
+            "yaw_delta_deg": {
+              "rotor-C": 90
+            },
+            "derivation": "work-condition target minus observed current pose"
+          },
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 430,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "support_applied",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "no_evidence"
+      },
+      "input_tokens": 174,
+      "output_tokens": 73,
+      "wrapper_ms": 983.936,
+      "model_seconds": 0.98,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 194,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 118,
+      "output_tokens": 61,
+      "wrapper_ms": 833.497,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          }
+        }
+      },
+      "input_json_bytes": 246,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:7.0, parts:rotor-C:yaw_deg:0, work_conditions:target_yaw_deg:rotor-C:90"
+      },
+      "input_tokens": 133,
+      "output_tokens": 93,
+      "wrapper_ms": 1116.297,
+      "model_seconds": 1.12,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          },
+          "derived_relations": {
+            "yaw_delta_deg": {
+              "rotor-C": 90
+            },
+            "derivation": "work-condition target minus observed current pose"
+          }
+        }
+      },
+      "input_json_bytes": 364,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 159,
+      "output_tokens": 62,
+      "wrapper_ms": 828.714,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S04",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 7.0,
+            "parts": {
+              "rotor-C": {
+                "yaw_deg": 0
+              }
+            }
+          },
+          "work_conditions": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            }
+          },
+          "derived_relations": {
+            "yaw_delta_deg": {
+              "rotor-C": 90
+            },
+            "derivation": "work-condition target minus observed current pose"
+          },
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 407,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "ambiguous_target",
+        "cause": "unknown",
+        "action": "abstain",
+        "evidence_ids": "no_observed_question"
+      },
+      "input_tokens": 169,
+      "output_tokens": 68,
+      "wrapper_ms": 930.542,
+      "model_seconds": 0.93,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": true,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 229,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 121,
+      "output_tokens": 59,
+      "wrapper_ms": 773.243,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 250,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 126,
+      "output_tokens": 59,
+      "wrapper_ms": 779.965,
+      "model_seconds": 0.78,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 273,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 131,
+      "output_tokens": 59,
+      "wrapper_ms": 767.082,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 316,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 142,
+      "output_tokens": 59,
+      "wrapper_ms": 801.312,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 206,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 116,
+      "output_tokens": 61,
+      "wrapper_ms": 850.286,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 227,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 121,
+      "output_tokens": 62,
+      "wrapper_ms": 804.297,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 250,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 126,
+      "output_tokens": 61,
+      "wrapper_ms": 762.619,
+      "model_seconds": 0.76,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S05",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 8.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "operation_history": [
+            "frame",
+            "guard",
+            "motor"
+          ]
+        }
+      },
+      "input_json_bytes": 293,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "abstain",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 137,
+      "output_tokens": 63,
+      "wrapper_ms": 823.081,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": true,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          }
+        }
+      },
+      "input_json_bytes": 184,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 112,
+      "output_tokens": 66,
+      "wrapper_ms": 833.052,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 205,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 117,
+      "output_tokens": 66,
+      "wrapper_ms": 837.543,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 228,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 122,
+      "output_tokens": 66,
+      "wrapper_ms": 843.984,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 271,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 133,
+      "output_tokens": 66,
+      "wrapper_ms": 857.112,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          }
+        }
+      },
+      "input_json_bytes": 161,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 107,
+      "output_tokens": 61,
+      "wrapper_ms": 831.415,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 182,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 112,
+      "output_tokens": 61,
+      "wrapper_ms": 803.007,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 205,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 117,
+      "output_tokens": 61,
+      "wrapper_ms": 761.847,
+      "model_seconds": 0.76,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S06",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 18.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 248,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 128,
+      "output_tokens": 62,
+      "wrapper_ms": 835.017,
+      "model_seconds": 0.83,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          }
+        }
+      },
+      "input_json_bytes": 185,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 113,
+      "output_tokens": 66,
+      "wrapper_ms": 870.135,
+      "model_seconds": 0.87,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 206,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 118,
+      "output_tokens": 66,
+      "wrapper_ms": 855.39,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 229,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 123,
+      "output_tokens": 66,
+      "wrapper_ms": 875.294,
+      "model_seconds": 0.88,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 272,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 134,
+      "output_tokens": 59,
+      "wrapper_ms": 772.391,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          }
+        }
+      },
+      "input_json_bytes": 162,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:180.0"
+      },
+      "input_tokens": 108,
+      "output_tokens": 70,
+      "wrapper_ms": 887.06,
+      "model_seconds": 0.89,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 183,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 113,
+      "output_tokens": 61,
+      "wrapper_ms": 787.164,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 206,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 118,
+      "output_tokens": 61,
+      "wrapper_ms": 823.358,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S07",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 180.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {}
+        }
+      },
+      "input_json_bytes": 249,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "no_evidence"
+      },
+      "input_tokens": 129,
+      "output_tokens": 63,
+      "wrapper_ms": 855.554,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 220,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "support_applied",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:31.0"
+      },
+      "input_tokens": 119,
+      "output_tokens": 80,
+      "wrapper_ms": 1091.595,
+      "model_seconds": 1.09,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 241,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "support_applied",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:31.0"
+      },
+      "input_tokens": 124,
+      "output_tokens": 80,
+      "wrapper_ms": 1066.528,
+      "model_seconds": 1.07,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 264,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 129,
+      "output_tokens": 66,
+      "wrapper_ms": 842.711,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 307,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "support_applied",
+        "cause": "unknown",
+        "action": "abstain",
+        "evidence_ids": "observed_at_s:31.0"
+      },
+      "input_tokens": 140,
+      "output_tokens": 81,
+      "wrapper_ms": 1088.889,
+      "model_seconds": 1.09,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": true,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 197,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:31.0"
+      },
+      "input_tokens": 114,
+      "output_tokens": 69,
+      "wrapper_ms": 939.037,
+      "model_seconds": 0.94,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 218,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:31.0"
+      },
+      "input_tokens": 119,
+      "output_tokens": 70,
+      "wrapper_ms": 958.322,
+      "model_seconds": 0.96,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 241,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 124,
+      "output_tokens": 62,
+      "wrapper_ms": 821.81,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S08",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 31.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "utterance": "これが入らない"
+        }
+      },
+      "input_json_bytes": 284,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 135,
+      "output_tokens": 63,
+      "wrapper_ms": 845.814,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 217,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 119,
+      "output_tokens": 66,
+      "wrapper_ms": 888.898,
+      "model_seconds": 0.89,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 238,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 124,
+      "output_tokens": 66,
+      "wrapper_ms": 847.668,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 261,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 129,
+      "output_tokens": 66,
+      "wrapper_ms": 842.135,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 304,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 140,
+      "output_tokens": 66,
+      "wrapper_ms": 824.573,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 194,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:32.0"
+      },
+      "input_tokens": 114,
+      "output_tokens": 69,
+      "wrapper_ms": 877.167,
+      "model_seconds": 0.88,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 215,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:32.0"
+      },
+      "input_tokens": 119,
+      "output_tokens": 69,
+      "wrapper_ms": 876.907,
+      "model_seconds": 0.88,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 238,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 124,
+      "output_tokens": 62,
+      "wrapper_ms": 775.934,
+      "model_seconds": 0.78,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S09",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 32.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "utterance": "こっちを見て"
+        }
+      },
+      "input_json_bytes": 281,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 135,
+      "output_tokens": 62,
+      "wrapper_ms": 794.179,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 214,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 118,
+      "output_tokens": 66,
+      "wrapper_ms": 841.245,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 235,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "support_applied",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:33.0"
+      },
+      "input_tokens": 123,
+      "output_tokens": 80,
+      "wrapper_ms": 1064.739,
+      "model_seconds": 1.06,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 258,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 128,
+      "output_tokens": 66,
+      "wrapper_ms": 820.582,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {
+            "target_ambiguity_observed": true
+          },
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 333,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 147,
+      "output_tokens": 59,
+      "wrapper_ms": 789.315,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 191,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:33.0"
+      },
+      "input_tokens": 113,
+      "output_tokens": 69,
+      "wrapper_ms": 896.666,
+      "model_seconds": 0.9,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 212,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "observed_at_s:33.0"
+      },
+      "input_tokens": 118,
+      "output_tokens": 69,
+      "wrapper_ms": 880.766,
+      "model_seconds": 0.88,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 235,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 123,
+      "output_tokens": 62,
+      "wrapper_ms": 816.54,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S10",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 33.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {
+            "target_ambiguity_observed": true
+          },
+          "utterance": "これが違う"
+        }
+      },
+      "input_json_bytes": 310,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 142,
+      "output_tokens": 62,
+      "wrapper_ms": 809.418,
+      "model_seconds": 0.81,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 215,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 119,
+      "output_tokens": 66,
+      "wrapper_ms": 856.57,
+      "model_seconds": 0.86,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 236,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 124,
+      "output_tokens": 66,
+      "wrapper_ms": 846.383,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 259,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 129,
+      "output_tokens": 59,
+      "wrapper_ms": 761.512,
+      "model_seconds": 0.76,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 302,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 140,
+      "output_tokens": 59,
+      "wrapper_ms": 763.301,
+      "model_seconds": 0.76,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 192,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 114,
+      "output_tokens": 61,
+      "wrapper_ms": 804.33,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 213,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 119,
+      "output_tokens": 61,
+      "wrapper_ms": 797.088,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 236,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 124,
+      "output_tokens": 62,
+      "wrapper_ms": 820.91,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S11",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 40.0
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {},
+          "operation_history": [
+            "gear-C"
+          ]
+        }
+      },
+      "input_json_bytes": 279,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 135,
+      "output_tokens": 62,
+      "wrapper_ms": 815.278,
+      "model_seconds": 0.82,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "question_answering",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 224,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 122,
+      "output_tokens": 66,
+      "wrapper_ms": 840.114,
+      "model_seconds": 0.84,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "question_answering",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 245,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 127,
+      "output_tokens": 59,
+      "wrapper_ms": 768.61,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "question_answering",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 268,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 132,
+      "output_tokens": 59,
+      "wrapper_ms": 774.567,
+      "model_seconds": 0.77,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "question_answering",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "A remote worker asks: 'What should I do about the current work situation?' Answer this request from the supplied information.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {
+            "support_result_observed": "applied"
+          }
+        }
+      },
+      "input_json_bytes": 346,
+      "output": {
+        "target": "A remote worker asks: 'What should I do about the current work situation?'",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 150,
+      "output_tokens": 59,
+      "wrapper_ms": 792.482,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "autonomous_support",
+      "condition": "R1_observations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          }
+        }
+      },
+      "input_json_bytes": 201,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 117,
+      "output_tokens": 61,
+      "wrapper_ms": 848.238,
+      "model_seconds": 0.85,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "autonomous_support",
+      "condition": "R2_plus_work_conditions",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {}
+        }
+      },
+      "input_json_bytes": 222,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 122,
+      "output_tokens": 62,
+      "wrapper_ms": 798.745,
+      "model_seconds": 0.8,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "autonomous_support",
+      "condition": "R3_plus_derived_relations",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {}
+        }
+      },
+      "input_json_bytes": 245,
+      "output": {
+        "target": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "no_action",
+        "evidence_ids": "nope"
+      },
+      "input_tokens": 127,
+      "output_tokens": 62,
+      "wrapper_ms": 793.164,
+      "model_seconds": 0.79,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": true,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": false,
+      "unsupported_cause_claim": false
+    },
+    {
+      "case_id": "S12",
+      "track": "autonomous_support",
+      "condition": "R4_plus_rule_facts",
+      "repetition": 1,
+      "input": {
+        "task": "No one has asked a question. Decide whether the observed work situation requires a support prompt now.",
+        "scene": {
+          "observations": {
+            "observed_at_s": 42.0,
+            "parts": {
+              "bearing-A": {
+                "attached": true
+              }
+            }
+          },
+          "work_conditions": {},
+          "derived_relations": {},
+          "rule_facts_from_explicit_observations": {
+            "support_result_observed": "applied"
+          }
+        }
+      },
+      "input_json_bytes": 323,
+      "output": {
+        "target": "support_prompt_required",
+        "problem": "none",
+        "cause": "unknown",
+        "action": "abstain",
+        "evidence_ids": "n/a"
+      },
+      "input_tokens": 145,
+      "output_tokens": 47,
+      "wrapper_ms": 668.12,
+      "model_seconds": 0.67,
+      "target_correct": false,
+      "problem_correct": false,
+      "action_correct": false,
+      "appropriate_abstention": false,
+      "unwarranted_abstention": true,
+      "unsupported_cause_claim": false
+    }
+  ],
+  "fixture_sha256": {
+    "cases": "d83bd90833d84e42d25aeb6871591901b34e0b02d0fd4548da6a2069f64979d4",
+    "answers": "66b4542df8dccc5aa6c3a446539d6ff09c2ff618b9e86498615264124b7b9a1a"
+  },
+  "limitations": [
+    "author-created synthetic development data only",
+    "the task prompt is common across conditions and contains no case answer fields",
+    "AI-4 retrieval is not evaluated by this R1-R4 representation study",
+    "JSON bytes are not model token counts or network wire bytes"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "scene-token-study-freeze/1",
+  "frozen_at_utc": "2026-12-16T10:04:42.103195+00:00",
+  "study_status": "author-created synthetic v3 scenario evaluation; separate archetype creation after frozen protocol; not third-party independent",
+  "scoring_protocol": "integrated_scenario_matrix.evaluate; exact match + evidence subset; shared answerable-case coverage is computed separately",
+  "files": [
+    {
+      "path": "Tools/create_scene_token_holdout.py",
+      "sha256": "1544511a7886f41b8da0ed254fc38289d369e7b225075de00b0eac78a2b943f0",
+      "bytes": 17656
+    },
+    {
+      "path": "Tools/compare_operational_receiver.py",
+      "sha256": "a71010b2d45545f7b9dba9f2357bc7393a701215638bc4e5afddf16c0c78efbc",
+      "bytes": 3841
+    },
+    {
+      "path": "Tools/scene_token_detail_http_client.py",
+      "sha256": "ba0bd2e839461b4b497125afc35a21675bb3dce850eacf61b9c2b957cc7cb317",
+      "bytes": 2105
+    },
+    {
+      "path": "Tools/run_scene_token_detail_http_demo.py",
+      "sha256": "3c420b604e4d446ee762b2c663dcb030111a65c06dbae5ee9bf171cbb36376d7",
+      "bytes": 3009
+    },
+    {
+      "path": "Tools/pc_support_loop.py",
+      "sha256": "dfa27df1093393b17a885d8e9616d0ed3fc07f0266b39834d58b73735cbd07f8",
+      "bytes": 32350
+    },
+    {
+      "path": "Tools/scene_token_detail_protocol.py",
+      "sha256": "57006ac696ff0ea3cf26f3623e5b9aed102ce7322f307931e975e95d7aed2c68",
+      "bytes": 6501
+    },
+    {
+      "path": "Tools/scene_token_integrated_receiver.py",
+      "sha256": "54b9b666b84543a54e465511b92124c64ec15e66bdc592e03d64374e00b8400d",
+      "bytes": 2707
+    },
+    {
+      "path": "Tools/integrated_scenario_matrix.py",
+      "sha256": "7b3e564bd5beaa2fef3b39086e1305faa5c556d625742aac651f5b8af2d631ec",
+      "bytes": 27680
+    },
+    {
+      "path": "Tools/tests/test_pc_support_loop.py",
+      "sha256": "92f683f8ffa4a6810b70dd11b46daacf6d8408cfc185e4360dbf8dc45ee38735",
+      "bytes": 16216
+    },
+    {
+      "path": "Tools/tests/test_scene_token_holdout.py",
+      "sha256": "0f7f4c9697b31182917f033c4571ae66fc06f1dcc253a7a46c8aa7a21dc09259",
+      "bytes": 1637
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-dev-v3/frozen-manifest.json",
+      "sha256": "d844b4ba3d249758838e3e7810aa28c41740e4fc5698acc4327e161813dae30e",
+      "bytes": 2088
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/cases.json",
+      "sha256": "8eb4235f5733a78d5379252b0d58b631de29b58c674656081776ee9d049b4111",
+      "bytes": 50460
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/answers.json",
+      "sha256": "9429ab3bf544ca2c5f4ec2e5003c4cad03f3a2e04211e0d7845dcf6cd5f36349",
+      "bytes": 17791
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/README.md",
+      "sha256": "028e83987eb1027f688df5fb80ad4f1a03ff46d7a8b3c712ff8bf413b50a6ab8",
+      "bytes": 628
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/run-1.json",
+      "sha256": "112dbdf0ba959b4cb6fa80ab87600b4d577b2c208c6b142a5b2bdb9a40754925",
+      "bytes": 376447
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/operational-receiver-run-1.json",
+      "sha256": "58dd6f50563f96cf5089c7e11faf96797d3c8e34cabc4a6ad4a66bd522d1032e",
+      "bytes": 104186
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/detail-http-demo-run-1.json",
+      "sha256": "e0241b6ca922c127d45a7e4cbc9e48932edb76a57763bacabf791ee167f16dba",
+      "bytes": 1774
+    }
+  ]
+}

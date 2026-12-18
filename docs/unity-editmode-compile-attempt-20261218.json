@@ -1,0 +1,29 @@
+{
+  "schema": "unity-editor-compile-attempt/1",
+  "date": "2026-12-18",
+  "unity_version": "6000.0.58f2",
+  "project_version": "6000.0.58f2",
+  "command_exit_code": 0,
+  "script_compilation_seconds": 6.313515,
+  "compiled_assemblies": [
+    {
+      "name": "SceneTokenAudio.dll",
+      "exists": true
+    },
+    {
+      "name": "SceneTokenAudio.EditModeTests.dll",
+      "exists": true
+    },
+    {
+      "name": "SceneTokenAudio.PlayModeTests.dll",
+      "exists": true
+    },
+    {
+      "name": "SceneTokenAudio.Editor.dll",
+      "exists": true
+    }
+  ],
+  "test_result_xml_exists": false,
+  "limitation": "Unity batch script compilation completed; EditMode tests did not run because the host has no com.unity.editor.headless entitlement. Process exit 0 is not a test-pass result.",
+  "provenance": "PC Unity Editor compile/import; not Quest or device verification"
+}

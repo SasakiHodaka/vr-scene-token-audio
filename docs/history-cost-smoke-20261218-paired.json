@@ -1,0 +1,86 @@
+{
+  "schema": "pc-history-cost-smoke/1",
+  "started_utc": "2026-12-18T11:00:42.970539+00:00",
+  "provenance": "synthetic_development_data",
+  "runtime": "CPython",
+  "method": "same synthetic archive and request; compare full event projection against bounded production sequence-window projection and assert response equivalence",
+  "cases": [
+    {
+      "events": 1000,
+      "archive_json_bytes": 257121,
+      "query": "operation AND part-0 over final 100 sequence values",
+      "query_window_events": 100,
+      "matches": 1,
+      "repetitions": 5,
+      "archive_restore_median_ms": 2.4792,
+      "full_projection_lookup_median_ms": 6.4968,
+      "bounded_projection_lookup_median_ms": 0.0703,
+      "lookup_reduction_pct": 98.92,
+      "detail_response_bytes": 442,
+      "coverage_complete": true
+    },
+    {
+      "events": 10000,
+      "archive_json_bytes": 2609338,
+      "query": "operation AND part-0 over final 100 sequence values",
+      "query_window_events": 100,
+      "matches": 1,
+      "repetitions": 5,
+      "archive_restore_median_ms": 26.5175,
+      "full_projection_lookup_median_ms": 74.1206,
+      "bounded_projection_lookup_median_ms": 0.101,
+      "lookup_reduction_pct": 99.86,
+      "detail_response_bytes": 451,
+      "coverage_complete": true
+    },
+    {
+      "events": 50000,
+      "archive_json_bytes": 13213605,
+      "query": "operation AND part-0 over final 100 sequence values",
+      "query_window_events": 100,
+      "matches": 2,
+      "repetitions": 5,
+      "archive_restore_median_ms": 142.3815,
+      "full_projection_lookup_median_ms": 464.7278,
+      "bounded_projection_lookup_median_ms": 0.1203,
+      "lookup_reduction_pct": 99.97,
+      "detail_response_bytes": 547,
+      "coverage_complete": true
+    },
+    {
+      "events": 50000,
+      "archive_json_bytes": 13213605,
+      "query": "operation AND part-0 over final 10 sequence values",
+      "query_window_events": 10,
+      "matches": 0,
+      "repetitions": 5,
+      "archive_restore_median_ms": 137.7314,
+      "full_projection_lookup_median_ms": 468.6849,
+      "bounded_projection_lookup_median_ms": 0.0779,
+      "lookup_reduction_pct": 99.98,
+      "detail_response_bytes": 362,
+      "coverage_complete": true
+    },
+    {
+      "events": 50000,
+      "archive_json_bytes": 13213605,
+      "query": "operation AND part-0 over final 1000 sequence values",
+      "query_window_events": 1000,
+      "matches": 17,
+      "repetitions": 5,
+      "archive_restore_median_ms": 139.2395,
+      "full_projection_lookup_median_ms": 488.2127,
+      "bounded_projection_lookup_median_ms": 0.4228,
+      "lookup_reduction_pct": 99.91,
+      "detail_response_bytes": 1942,
+      "coverage_complete": true
+    }
+  ],
+  "limitations": [
+    "not a Quest or Unity measurement",
+    "synthetic event distribution",
+    "does not measure network transfer, physical disk, or receiver apply_detail_response",
+    "development smoke only; not final research evaluation"
+  ],
+  "finished_utc": "2026-12-18T11:00:53.625130+00:00"
+}

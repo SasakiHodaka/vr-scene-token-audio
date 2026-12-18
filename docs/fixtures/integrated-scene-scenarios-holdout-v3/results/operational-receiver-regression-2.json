@@ -1,0 +1,4517 @@
+{
+  "schema": "operational-integrated-receiver-regression/2",
+  "status": "synthetic_regression_through_shared_runtime_interpreter; not an independent accuracy result",
+  "process": "Tools/scene_token_integrated_receiver.py",
+  "shared_engine": "Tools/scene_token_interpreter.py",
+  "case_count": 60,
+  "summary": {
+    "B_base": {
+      "case_count": 60,
+      "status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_counts": {
+        "0": 60
+      },
+      "detail_request_count": 0,
+      "errors": 0
+    },
+    "C_base_history": {
+      "case_count": 60,
+      "status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_counts": {
+        "0": 60
+      },
+      "detail_request_count": 0,
+      "errors": 0
+    },
+    "D_situation": {
+      "case_count": 60,
+      "status_counts": {
+        "needs_more_information": 50,
+        "candidate": 10
+      },
+      "specificity_counts": {
+        "0": 50,
+        "4": 10
+      },
+      "detail_request_count": 0,
+      "errors": 0
+    },
+    "E_on_demand_before_parent_retrieval": {
+      "case_count": 60,
+      "status_counts": {
+        "needs_more_information": 50,
+        "candidate": 10
+      },
+      "specificity_counts": {
+        "0": 50,
+        "4": 10
+      },
+      "detail_request_count": 0,
+      "errors": 0
+    },
+    "F_all_observations": {
+      "case_count": 60,
+      "status_counts": {
+        "needs_more_information": 50,
+        "candidate": 10
+      },
+      "specificity_counts": {
+        "0": 50,
+        "4": 10
+      },
+      "detail_request_count": 0,
+      "errors": 0
+    }
+  },
+  "rows": [
+    {
+      "condition": "B_base",
+      "case_id": "H01",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H02",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H03",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H04",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H05",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H06",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H07",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H08",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H09",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H10",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H11",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H12",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H13",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H14",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H15",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H16",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H17",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H18",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H19",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H20",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H21",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H22",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H23",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H24",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H25",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H26",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H27",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H28",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H29",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H30",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H31",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H32",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H33",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H34",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H35",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H36",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H37",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H38",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H39",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H40",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H41",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H42",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H43",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H44",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H45",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H46",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H47",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H48",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H49",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H50",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H51",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H52",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H53",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H54",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H55",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H56",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H57",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H58",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H59",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H60",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H01",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H02",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H03",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H04",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H05",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H06",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H07",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H08",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H09",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H10",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H11",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H12",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H13",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H14",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H15",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H16",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H17",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H18",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H19",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H20",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H21",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H22",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H23",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H24",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H25",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H26",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H27",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H28",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H29",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H30",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H31",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H32",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H33",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H34",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H35",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H36",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H37",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H38",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H39",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H40",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H41",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H42",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H43",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H44",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H45",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H46",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H47",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H48",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H49",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H50",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H51",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H52",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H53",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H54",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H55",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H56",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H57",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H58",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H59",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H60",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H01",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H02",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H03",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H04",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H05",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H06",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H07",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H08",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H09",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H10",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H11",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": [
+        0.27,
+        0.243,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H12",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": [
+        0.287,
+        0.227,
+        0.305
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H13",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": [
+        0.329,
+        0.2,
+        0.3
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H14",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": [
+        0.321,
+        0.234,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H15",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": [
+        0.338,
+        0.218,
+        0.284
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H16",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H17",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H18",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H19",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H20",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H21",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H22",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H23",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H24",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H25",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H26",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H27",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H28",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H29",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H30",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H31",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H32",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H33",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H34",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H35",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H36",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H37",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H38",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H39",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H40",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H41",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H42",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H43",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H44",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H45",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H46",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H47",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H48",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H49",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H50",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H51",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H52",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H53",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H54",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H55",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H56",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H57",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H58",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H59",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H60",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H01",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H02",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H03",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H04",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H05",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H06",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H07",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H08",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H09",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H10",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H11",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": [
+        0.27,
+        0.243,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H12",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": [
+        0.287,
+        0.227,
+        0.305
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H13",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": [
+        0.329,
+        0.2,
+        0.3
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H14",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": [
+        0.321,
+        0.234,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H15",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": [
+        0.338,
+        0.218,
+        0.284
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H16",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H17",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H18",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H19",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H20",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H21",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H22",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H23",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H24",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H25",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H26",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H27",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H28",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H29",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H30",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H31",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H32",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H33",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H34",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H35",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H36",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H37",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H38",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H39",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H40",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H41",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H42",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H43",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H44",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H45",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H46",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H47",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H48",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H49",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H50",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H51",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H52",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H53",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H54",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H55",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H56",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H57",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H58",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H59",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_parent_retrieval",
+      "case_id": "H60",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [
+        "detail_events"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H01",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H02",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H03",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H04",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H05",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H06",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H07",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H08",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H09",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H10",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H11",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": [
+        0.27,
+        0.243,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H12",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": [
+        0.287,
+        0.227,
+        0.305
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H13",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": [
+        0.329,
+        0.2,
+        0.3
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H14",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": [
+        0.321,
+        0.234,
+        0.29
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H15",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": [
+        0.338,
+        0.218,
+        0.284
+      ],
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H16",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "clamp-D",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H17",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "bolt-K",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H18",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "gear-R",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H19",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "hinge-M",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H20",
+      "status": "candidate",
+      "specificity_level": 4,
+      "part_id": "rotor-Q",
+      "suggested_position_m": null,
+      "cause_status": "unconfirmed",
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H21",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H22",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H23",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H24",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H25",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H26",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H27",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H28",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H29",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H30",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H31",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H32",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H33",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H34",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H35",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H36",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H37",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H38",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H39",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H40",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H41",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H42",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H43",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H44",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H45",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H46",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H47",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H48",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H49",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H50",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H51",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H52",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H53",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H54",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H55",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H56",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H57",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H58",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H59",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H60",
+      "status": "needs_more_information",
+      "specificity_level": 0,
+      "part_id": null,
+      "suggested_position_m": null,
+      "cause_status": null,
+      "detail_request": null,
+      "interpretation_fact": null,
+      "missing_information": [],
+      "error": null
+    }
+  ],
+  "limitations": [
+    "author-created synthetic scenarios",
+    "E rows are before parent HTTP detail retrieval",
+    "not human, third-party, Unity, two-device, or Quest evaluation"
+  ]
+}

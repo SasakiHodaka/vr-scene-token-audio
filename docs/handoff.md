@@ -395,11 +395,11 @@ Unityの明示マーカーに発話→部品と工程→部品の追加・更新
 
 > 2026-11-17後続：ユーザー指定のF/W/R受信条件比較を実装・実施済み。最新入口はdocs/reception-ablation-results.mdとdocs/RESUME.md先頭。採用SceneTokenLogs/reception-ablation-v1、全174投影hash照合。Python108/108成功。W最終区間、R上側中央値の中間通常区間1つ欠落、再送なし。R適用外4ケースを除外し分母63、F/W87。全情報/状態除去はF87/87、W56/37、R51/42、全18条件誤断定0。履歴不完全時のcount/historyは保守的棄権。運用形式・Unity・旧結果は変更せず、commit/pushなし。以下は以前の保存履歴。
 
-ユーザーの『いつでも始めれるように進捗保存』に対応。即時再開用docs/RESUME.mdに研究方針・到達点・採用ファイル・未検証事項・次の手順・コマンド・復元方法を集約し、README/AGENTSから案内した。最新保存先：C:\Users\acd-pc67\SceneTokenBackups\resume-ready-20261117-124658 。現在の全ソース・文書・実験証拠をZIP＋Git bundleに保存し、SHA256とbundleを検証する。最新保存先の外部案内はSceneTokenBackups/LATEST-vr-scene-token-audio.txt。今回は文書と保存のみ、実装/新実験/再テスト/commit/pushなし。HEADと未コミット作業を保持する。
+ユーザーの『いつでも始めれるように進捗保存』に対応。即時再開用docs/RESUME.mdに研究方針・到達点・採用ファイル・未検証事項・次の手順・コマンド・復元方法を集約し、README/AGENTSから案内した。最新保存先：%USERPROFILE%\SceneTokenBackups\resume-ready-20261117-124658 。現在の全ソース・文書・実験証拠をZIP＋Git bundleに保存し、SHA256とbundleを検証する。最新保存先の外部案内はSceneTokenBackups/LATEST-vr-scene-token-audio.txt。今回は文書と保存のみ、実装/新実験/再テスト/commit/pushなし。HEADと未コミット作業を保持する。
 
 # 保存チェックポイント（2026-11-17）
 
-ユーザーの保存指示により、現在のコード・仕様・入力/期待値・情報除去結果・Unity接続と試験記録をローカルに保存する。保存先：C:\Users\acd-pc67\SceneTokenBackups\information-ablation-session-20261117-124439 。source-and-evidence.zip、history.bundle、manifest.json、差分/状態記録を作成し、ZIP全ファイルのSHA256とbundleを検証する。Git著者は未設定のまま変更せず、commit/pushは行わない。作業ツリーを保持。今回の保存では新実験/再テストは実施せず、Python102/102と前回Unity69/69・15/15の記録を保持する。再開入口はdocs/information-ablation-results.md。
+ユーザーの保存指示により、現在のコード・仕様・入力/期待値・情報除去結果・Unity接続と試験記録をローカルに保存する。保存先：%USERPROFILE%\SceneTokenBackups\information-ablation-session-20261117-124439 。source-and-evidence.zip、history.bundle、manifest.json、差分/状態記録を作成し、ZIP全ファイルのSHA256とbundleを検証する。Git著者は未設定のまま変更せず、commit/pushは行わない。作業ツリーを保持。今回の保存では新実験/再テストは実施せず、Python102/102と前回Unity69/69・15/15の記録を保持する。再開入口はdocs/information-ablation-results.md。
 
 # 2026-11-17 構成要素の情報除去実験（現在の入口）
 
@@ -441,7 +441,7 @@ Tools/Run-UnityTests.ps1でEditMode69/69、PlayMode12/12成功、結果XMLを確
 
 ユーザーの「現状の進捗を保存して終了」により作業を終了する。コード・仕様/計画・論文概要・模擬入力/作者期待値・選別評価・採用wireと監査結果を、SceneTokenBackups/context-session-close-*のsource-and-evidence.zipとhistory.bundleへ保存する。manifestにHEAD・保存ファイルSHA256・作成先・未コミットの状態を記録し、ZIPの全項目とbundleを検証する。
 
-Git作成者情報が未設定のためcommitは作成せず、著者情報やグローバル設定は変更しない。HEADは68bf959。作業ツリーの未コミット変更と未追跡ファイルはそのまま保持する。GitHub pushなし。直前の検証済みアーカイブはC:/Users/acd-pc67/SceneTokenBackups/context-audit-complete-20261116-163847（275項目、SHA256 af40990d028ff578bb1422a12cc6bbde45c4a8e496860e0a979c8ef3565600ae）。
+Git作成者情報が未設定のためcommitは作成せず、著者情報やグローバル設定は変更しない。HEADは68bf959。作業ツリーの未コミット変更と未追跡ファイルはそのまま保持する。GitHub pushなし。直前の検証済みアーカイブは%USERPROFILE%/SceneTokenBackups/context-audit-complete-20261116-163847（275項目、SHA256 af40990d028ff578bb1422a12cc6bbde45c4a8e496860e0a979c8ef3565600ae）。
 
 再開入口はdocs/scene-token-minimum-information-audit.md。現状はcontext/1の最小実装と同情報比較、165445 bytesの重複監査まで完了。索引付きログへの優位性は未確認、A/B/Cの新形式・省略後の精度/欠落復旧実験は未実施。次は全履歴F/区間単独W/欠落復旧Rの受信契約と必要な問・鮮度・取得予算を決める。実測と模擬を混ぜず、未観測情報を補完しない。
 
@@ -451,7 +451,7 @@ Git作成者情報が未設定のためcommitは作成せず、著者情報や�
 
 最新ユーザー方針は、次の形式を追加する前に165445 bytesの内訳、重複、省略で失われる情報・低下条件、A差分/B必要関係/Ccheckpointの採用条件を明確にすること。今回A/B/Cや新decoderは実装せず、採用wireを読み取り専用で監査した。入口docs/scene-token-minimum-information-audit.md。
 
-作業前保存：HEAD68bf959、先行41ファイルが未コミット。git commitは著者情報未設定で失敗し、著者/グローバル設定は補わなかった。C:/Users/acd-pc67/SceneTokenBackups/context-pre-audit-20261116-162809にhistory.bundleとsource-and-evidence.zipを保存。41ファイル・staged.patch・採用context3出力の270項目をSHA256照合、bundle verify成功。一時stagingは元へ戻してworktree保持。Git commit/pushなし。終了時にはcontext-audit-complete-*の追加ローカルarchiveも作る。復元方法とZIPハッシュは入口文書参照。
+作業前保存：HEAD68bf959、先行41ファイルが未コミット。git commitは著者情報未設定で失敗し、著者/グローバル設定は補わなかった。%USERPROFILE%/SceneTokenBackups/context-pre-audit-20261116-162809にhistory.bundleとsource-and-evidence.zipを保存。41ファイル・staged.patch・採用context3出力の270項目をSHA256照合、bundle verify成功。一時stagingは元へ戻してworktree保持。Git commit/pushなし。終了時にはcontext-audit-complete-*の追加ローカルarchiveも作る。復元方法とZIPハッシュは入口文書参照。
 
 Tools/audit_context_payload.pyと新規7試験のみを追加。既存Token/比較器・入力5シナリオ・既存実測/性能結果は変更しない。UTF-8 canonical wireを部分木単位で排他的に分割、source reportとケース/合計を照合。state65413、event18500（raw8110/undo10390）、relation68348（history34164/cache34184）、metadata・構文13184、合計165445 bytes。
 
@@ -573,11 +573,11 @@ EditorのScene Token Audio > Create Training Support Previewで現在のシー�
 
 # 2026-11-12 実ログのScene Token処理
 
-Scene Token研究の正本は `C:\Users\acd-pc67\scene-token-papers` と判明し、同リポジトリのAGENTS/既存生成・復元・比較器を利用した。Tools/process_assembly_tokens.pyを追加、実収録24フレーム72関係から共通9項目を24/24一致で復元。初期状態17・その後の操作/工程変化7。発話未収録のため対話条件や支援候補は作成していない。工程進捗・姿勢等は現Token対象外と明記。同情報比較ではイベント10,082 bytes、明示関係23,571 bytesで優位性なし。Python72/72成功。結果・元証跡・Token・復元は研究正本のLogs/assembly-token-replay-20261112-130708-v1、説明はdocs/assembly-token-replay-20261112.md。今回C#/Unity変更なし。研究側旧Runtimeの再導入で、前節の実操作側遅延修正を上書きしないこと。両リポジトリとも今回commit/pushなし。
+Scene Token研究の正本は `%USERPROFILE%\scene-token-papers` と判明し、同リポジトリのAGENTS/既存生成・復元・比較器を利用した。Tools/process_assembly_tokens.pyを追加、実収録24フレーム72関係から共通9項目を24/24一致で復元。初期状態17・その後の操作/工程変化7。発話未収録のため対話条件や支援候補は作成していない。工程進捗・姿勢等は現Token対象外と明記。同情報比較ではイベント10,082 bytes、明示関係23,571 bytesで優位性なし。Python72/72成功。結果・元証跡・Token・復元は研究正本のLogs/assembly-token-replay-20261112-130708-v1、説明はdocs/assembly-token-replay-20261112.md。今回C#/Unity変更なし。研究側旧Runtimeの再導入で、前節の実操作側遅延修正を上書きしないこと。両リポジトリとも今回commit/pushなし。
 
 # 2026-11-12 現状保存（最新）
 
-ユーザーの保存依頼により、本リポジトリの遅延解析・修正差分・検証手順・研究引き継ぎと、研究正本scene-token-papersのToken処理を別々にローカルコミット保存する。GitHub pushなし。実操作側102ファイルに加え、採用Token出力・元収録・対応性能ログ・Passed XML等を `C:\Users\acd-pc67\SceneTokenBackups\20261112-145414-ab8ca4ee` へ保存し、コピーのハッシュを確認済み。コミット後のGit bundleも同所へ保存。研究正本のdocs/progress-checkpoint-20261112.mdを次回入口とする。次は保持対象の不足整理とQuestでの遅延対策後の確認。保存時のテスト再実行なし、既存のPython72/72・分離Unity2/2と16/16の結果を保持する。
+ユーザーの保存依頼により、本リポジトリの遅延解析・修正差分・検証手順・研究引き継ぎと、研究正本scene-token-papersのToken処理を別々にローカルコミット保存する。GitHub pushなし。実操作側102ファイルに加え、採用Token出力・元収録・対応性能ログ・Passed XML等を `%USERPROFILE%\SceneTokenBackups\20261112-145414-ab8ca4ee` へ保存し、コピーのハッシュを確認済み。コミット後のGit bundleも同所へ保存。研究正本のdocs/progress-checkpoint-20261112.mdを次回入口とする。次は保持対象の不足整理とQuestでの遅延対策後の確認。保存時のテスト再実行なし、既存のPython72/72・分離Unity2/2と16/16の結果を保持する。
 
 # 作業引き継ぎ
 
@@ -649,7 +649,7 @@ S01/S05は明示依頼により依存グラフなしでも解ける可能性、S
 
 ## 再開する場所
 
-- 作業ディレクトリ：`C:\Users\acd-pc67\vr-scene-token-audio`
+- 作業ディレクトリ：`%USERPROFILE%\vr-scene-token-audio`
 - origin：`https://github.com/SasakiHodaka/vr-scene-token-audio.git`
 - 研究の要求：[research-plan.md](research-plan.md)。ユーザーが提示した7項目の計画を保存。
 - 仕様：[dependency-audio.md](dependency-audio.md)。比較実験：[experiment-plan.md](experiment-plan.md)。
@@ -658,7 +658,7 @@ S01/S05は明示依頼により依存グラフなしでも解ける可能性、S
 再開時に確認するコマンド：
 
 ```powershell
-Set-Location C:\Users\acd-pc67\vr-scene-token-audio
+Set-Location %USERPROFILE%\vr-scene-token-audio
 git status --short
 git diff --stat
 Get-Content -Encoding UTF8 docs\handoff.md
@@ -726,7 +726,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Run-UnityTests.ps1
 
 ## 次回への依頼文
 
-「C:\Users\acd-pc67\vr-scene-token-audio のAGENTS.mdとdocs/handoff.mdの最新チェックポイントを読み、Gitの状態を確認してください。まずUnityのLocalResearchPreviewで画面・確認音の予備検証を行い、独立ラベルと既知の不要警告・見逃しを確認する段階から再開してください。」
+「%USERPROFILE%\vr-scene-token-audio のAGENTS.mdとdocs/handoff.mdの最新チェックポイントを読み、Gitの状態を確認してください。まずUnityのLocalResearchPreviewで画面・確認音の予備検証を行い、独立ラベルと既知の不要警告・見逃しを確認する段階から再開してください。」
 
 ## 2026-10-27 最新計画への更新（この節を優先）
 

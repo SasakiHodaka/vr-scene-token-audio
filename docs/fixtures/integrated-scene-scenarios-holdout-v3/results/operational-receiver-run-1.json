@@ -1,0 +1,3907 @@
+{
+  "schema": "operational-integrated-receiver-matrix/1",
+  "status": "standalone_receiver_process_observed; not an efficacy score",
+  "process": "Tools/scene_token_integrated_receiver.py",
+  "input": "integrated Scene Token only; no gold answers/archive/sender log",
+  "case_count": 60,
+  "conditions": {
+    "B_base": {
+      "case_count": 60,
+      "candidate_status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_level_counts": {
+        "0": 60
+      },
+      "error_count": 0
+    },
+    "C_base_history": {
+      "case_count": 60,
+      "candidate_status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_level_counts": {
+        "0": 60
+      },
+      "error_count": 0
+    },
+    "D_situation": {
+      "case_count": 60,
+      "candidate_status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_level_counts": {
+        "0": 60
+      },
+      "error_count": 0
+    },
+    "E_on_demand_before_retrieval": {
+      "case_count": 60,
+      "candidate_status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_level_counts": {
+        "0": 60
+      },
+      "error_count": 0
+    },
+    "F_all_observations": {
+      "case_count": 60,
+      "candidate_status_counts": {
+        "needs_more_information": 60
+      },
+      "specificity_level_counts": {
+        "0": 60
+      },
+      "error_count": 0
+    }
+  },
+  "rows": [
+    {
+      "condition": "B_base",
+      "case_id": "H01",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H02",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H03",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H04",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H05",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H06",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H07",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H08",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H09",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H10",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H11",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H12",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H13",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H14",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H15",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H16",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H17",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H18",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H19",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H20",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H21",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H22",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H23",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H24",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H25",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H26",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H27",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H28",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H29",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H30",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H31",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H32",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H33",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H34",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H35",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H36",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H37",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H38",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H39",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H40",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H41",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H42",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H43",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H44",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H45",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H46",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H47",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H48",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H49",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H50",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H51",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H52",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H53",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H54",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H55",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H56",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H57",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H58",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H59",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "B_base",
+      "case_id": "H60",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H01",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H02",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H03",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H04",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H05",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H06",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H07",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H08",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H09",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H10",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H11",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H12",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H13",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H14",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H15",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H16",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H17",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H18",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H19",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H20",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H21",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H22",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H23",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H24",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H25",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H26",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H27",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H28",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H29",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H30",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H31",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H32",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H33",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H34",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H35",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H36",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H37",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H38",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H39",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H40",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H41",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H42",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H43",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H44",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H45",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H46",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H47",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H48",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H49",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H50",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H51",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H52",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H53",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H54",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H55",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H56",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H57",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H58",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H59",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "C_base_history",
+      "case_id": "H60",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H01",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H02",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H03",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H04",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H05",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H06",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H07",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H08",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H09",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H10",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H11",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H12",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H13",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H14",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H15",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H16",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H17",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H18",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H19",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H20",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H21",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H22",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H23",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H24",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H25",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H26",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H27",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H28",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H29",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H30",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H31",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H32",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H33",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H34",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H35",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H36",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H37",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H38",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H39",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H40",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H41",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H42",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H43",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H44",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H45",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H46",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H47",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H48",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H49",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H50",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H51",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H52",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H53",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H54",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H55",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H56",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H57",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H58",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H59",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "D_situation",
+      "case_id": "H60",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H01",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H02",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H03",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H04",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H05",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H06",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H07",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H08",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H09",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H10",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H11",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H12",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H13",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H14",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H15",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H16",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H17",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H18",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H19",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H20",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H21",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H22",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H23",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H24",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H25",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H26",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H27",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H28",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H29",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H30",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H31",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H32",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H33",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H34",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H35",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H36",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H37",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H38",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H39",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H40",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H41",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H42",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H43",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H44",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H45",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H46",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H47",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H48",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H49",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H50",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H51",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H52",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H53",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H54",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H55",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H56",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H57",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H58",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H59",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "E_on_demand_before_retrieval",
+      "case_id": "H60",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H01",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H02",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H03",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H04",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H05",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H06",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H07",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H08",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H09",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H10",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H11",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H12",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H13",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H14",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H15",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H16",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H17",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H18",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H19",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H20",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H21",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H22",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H23",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H24",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H25",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H26",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H27",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H28",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H29",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H30",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H31",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H32",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H33",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H34",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H35",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H36",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H37",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H38",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H39",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H40",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H41",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H42",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H43",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H44",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H45",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H46",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H47",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H48",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H49",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H50",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H51",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H52",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H53",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H54",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H55",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H56",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H57",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H58",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H59",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    },
+    {
+      "condition": "F_all_observations",
+      "case_id": "H60",
+      "receiver_status": "needs_more_information",
+      "specificity_level": 0,
+      "evidence_ids": [],
+      "interpretation_fact": null,
+      "missing_information": [
+        "evidence_body"
+      ],
+      "error": null
+    }
+  ],
+  "limitations": [
+    "synthetic author-created holdout",
+    "no legacy A because this process accepts integrated schema only",
+    "E row is before any detail retrieval; no query was made in this matrix",
+    "not a human or LLM support-quality evaluation"
+  ]
+}

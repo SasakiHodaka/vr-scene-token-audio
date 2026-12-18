@@ -1,0 +1,5 @@
+[
+  {"id":"next-phase","at_s":3,"query":{"kind":"next_phases"},"required_ids":["fit/5","fit/6","fit/25"]},
+  {"id":"active-reference","at_s":6,"query":{"kind":"speech_part","speech":"reference"},"required_ids":["fit/31"]},
+  {"id":"withdrawn-reference","at_s":13,"query":{"kind":"speech_part","speech":"withdrawn"},"required_ids":["fit/58"]}
+]

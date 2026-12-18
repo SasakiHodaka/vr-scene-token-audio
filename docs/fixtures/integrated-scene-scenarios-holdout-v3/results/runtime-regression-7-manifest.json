@@ -1,0 +1,68 @@
+{
+  "schema": "scene-token-study-freeze/1",
+  "frozen_at_utc": "2026-12-16T11:07:47.900562+00:00",
+  "study_status": "existing author-created synthetic holdout used as regression; not third-party independent evaluation",
+  "scoring_protocol": "integrated_scenario_matrix.evaluate; exact match + evidence subset; shared answerable-case coverage is computed separately",
+  "files": [
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/cases.json",
+      "sha256": "8eb4235f5733a78d5379252b0d58b631de29b58c674656081776ee9d049b4111",
+      "bytes": 50460
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/answers.json",
+      "sha256": "9429ab3bf544ca2c5f4ec2e5003c4cad03f3a2e04211e0d7845dcf6cd5f36349",
+      "bytes": 17791
+    },
+    {
+      "path": "Tools/scene_token_interpreter.py",
+      "sha256": "bd0a1ded11db841e72bea73be7b840dcd9568f3c618f6e7e3921acd83d80d4a1",
+      "bytes": 37579
+    },
+    {
+      "path": "Tools/scene_token_integrated_receiver.py",
+      "sha256": "01fb2a995ead4bcd8437d7adff2985c82cabfe3638b58312d5f2fb97b15faf89",
+      "bytes": 2789
+    },
+    {
+      "path": "Tools/scene_token_integrated_delta.py",
+      "sha256": "65b07fdba339fbae8bc6520d920dc604fb9eab118cbe7b944247bdbce7868e88",
+      "bytes": 5531
+    },
+    {
+      "path": "Tools/scene_token_detail_protocol.py",
+      "sha256": "b32292b8e791c5491e80fbcfcb3f7b8abdf9cd3b1ea129fbb94fb6edd8f98837",
+      "bytes": 9493
+    },
+    {
+      "path": "Tools/pc_support_loop.py",
+      "sha256": "22ec5df4922d4a911a53027c9c05126dc6826470a8178fd77698ec0b7ed4f708",
+      "bytes": 37545
+    },
+    {
+      "path": "Tools/compare_operational_receiver_v2.py",
+      "sha256": "a00837c60c3bc9b0754e32accb7bfe39a7dad91a863a754ecfc2c41ec124a914",
+      "bytes": 5650
+    },
+    {
+      "path": "Tools/evaluate_shared_interpreter_regression.py",
+      "sha256": "9d11f96acd507ddd6e83e87d1105eda89b2a89dbc8c22a0943dfbf03f4a679d7",
+      "bytes": 5874
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/operational-receiver-regression-7.json",
+      "sha256": "069e2a4410c5025d4684fbbb847e324605049016e31560c5772354d5edbba00e",
+      "bytes": 198801
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/shared-interpreter-regression-7.json",
+      "sha256": "bc124277fbcfa85408af0e627a0f13fbc0f2011ec899a87a47cf2f3fe54d74c6",
+      "bytes": 186709
+    },
+    {
+      "path": "docs/fixtures/integrated-scene-scenarios-holdout-v3/results/detail-support-loop-count-demo-6.json",
+      "sha256": "802c206726119be5c19cb1e7330da0616ea37ea07650bcd5258a5dc1ea9bf845",
+      "bytes": 41874
+    }
+  ]
+}

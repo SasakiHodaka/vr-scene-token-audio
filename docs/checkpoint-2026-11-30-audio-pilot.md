@@ -9,7 +9,7 @@
 ## 現場環境の確認
 
 - Windowsの音声入力一覧に `Headset Microphone (Oculus Virt...)` が検出された。
-- Unity 6000.0.58f2 Editorは `C:\Users\acd-pc67\Downloads\fusion-vr-training-2.0.6` を開き、`Drone Training Capture.unity` をロードした記録がある。現在のEditor/Play状態は収録開始前に画面で再確認する。
+- Unity 6000.0.58f2 Editorは `%USERPROFILE%\Downloads\fusion-vr-training-2.0.6` を開き、`Drone Training Capture.unity` をロードした記録がある。現在のEditor/Play状態は収録開始前に画面で再確認する。
 - 実操作用の `SceneTokenCaptureAdapter` はUnity Play開始時にマイクを自動起動し、連続セッションWAVとVAD単位WAV、発話開始・終了を保存する構成。マイクエラーとASR未取込も観測に記録する。Quest/Oculusを含む名称の入力デバイスを優先する。
 - 既存の2サンプルには12秒WAVと手動の発話開始・終了が各1件あるが、capture metadataの文字起こしとaudio hashは空。片方はかなり小音量。ASR意味・発話対象の正解は得られていない。既存サンプルを新規人手収録と扱わない。
 
@@ -23,8 +23,8 @@
 
 ## 保存と検証の注意
 
-- 今回の保存点：`C:\Users\acd-pc67\SceneTokenBackups\research-checkpoint-20261130-172600-286459`。最新保存先ポインター：`C:\Users\acd-pc67\SceneTokenBackups\LATEST-vr-scene-token-audio.txt`。
+- 今回の保存点：`%USERPROFILE%\SceneTokenBackups\research-checkpoint-20261130-172600-286459`。最新保存先ポインター：`%USERPROFILE%\SceneTokenBackups\LATEST-vr-scene-token-audio.txt`。
 
 - 既存の多数の未コミット・未追跡変更を保つ。git reset、clean、上書き復元をしない。
-- 次のバックアップは `C:\Users\acd-pc67\SceneTokenBackups` にGit bundleとworkspace/fusion ZIPを作り、ハッシュ・ZIP内容を検証する。生収録・Unity Library等の大容量データは原本場所を保ち、保存先を記録する。
+- 次のバックアップは `%USERPROFILE%\SceneTokenBackups` にGit bundleとworkspace/fusion ZIPを作り、ハッシュ・ZIP内容を検証する。生収録・Unity Library等の大容量データは原本場所を保ち、保存先を記録する。
 - 研究概要は2ページ。PDFは生成確認済み。今回は文書編集と保存であり、テスト追加/実行、実機収録、Quest操作、commit/pushは行っていない。

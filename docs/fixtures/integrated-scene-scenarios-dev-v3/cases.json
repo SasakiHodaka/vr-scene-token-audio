@@ -1,0 +1,377 @@
+{
+  "schema": "integrated-scene-scenarios/1",
+  "status": "development",
+  "cases": [
+    {
+      "case_id": "S01",
+      "scenario": "normal_part_operation",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "clamp-A"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 4.0,
+          "parts": {
+            "clamp-A": {
+              "position_m": [
+                0.12,
+                0.24,
+                0.36
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history": {},
+        "situation": {},
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S02",
+      "scenario": "wrong_part_selection",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "bolt-A"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 5.0,
+          "selected_part": "bolt-B"
+        },
+        "history": {},
+        "situation": {},
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S03",
+      "scenario": "attachment_position_error",
+      "query": {
+        "kind": "position_error",
+        "part_id": "magnetic-leg",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 6.0,
+          "parts": {
+            "magnetic-leg": {
+              "position_m": [
+                0.3,
+                0.1,
+                0.2
+              ]
+            }
+          }
+        },
+        "history": {},
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "magnetic-leg": [
+                0.36,
+                0.1,
+                0.2
+              ]
+            },
+            "evidence_ids": [
+              "S03/e-position"
+            ]
+          }
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S04",
+      "scenario": "attachment_orientation_error",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "rotor-C",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 7.0,
+          "parts": {
+            "rotor-C": {
+              "yaw_deg": 0
+            }
+          }
+        },
+        "history": {},
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "rotor-C": 90
+            },
+            "evidence_ids": [
+              "S04/e-orientation"
+            ]
+          }
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S05",
+      "scenario": "operation_order_error",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "frame",
+          "motor",
+          "guard"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 8.0
+        },
+        "history": {
+          "operation_order": [
+            "frame",
+            "guard",
+            "motor"
+          ],
+          "evidence_ids": [
+            "S05/e1",
+            "S05/e2",
+            "S05/e3"
+          ]
+        },
+        "situation": {},
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S06",
+      "scenario": "repeated_failure",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "hinge-B",
+        "repeat_threshold": 2
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0
+        },
+        "history": {
+          "failure_counts": {
+            "hinge-B": 3
+          },
+          "evidence_ids": [
+            "S06/f1",
+            "S06/f2",
+            "S06/f3"
+          ]
+        },
+        "situation": {},
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S07",
+      "scenario": "work_stall",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 30
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 180.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "S07/e-last",
+            "action": "move",
+            "at_s": 120.0
+          }
+        },
+        "situation": {},
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S08",
+      "scenario": "ambiguous_deictic_speech",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 31.0
+        },
+        "history": {},
+        "situation": {
+          "speech": {
+            "text": "これが入らない",
+            "held_parts": [
+              "magnetic-leg"
+            ],
+            "event_id": "S08/speech",
+            "evidence_ids": [
+              "S08/grab"
+            ]
+          }
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S09",
+      "scenario": "speech_operation_target_conflict",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {},
+        "situation": {
+          "speech": {
+            "text": "こっちを見て",
+            "attention_target": "valve-A",
+            "operation_target": "hose-B",
+            "evidence_ids": [
+              "S09/gaze",
+              "S09/grab"
+            ]
+          }
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "S10",
+      "scenario": "multiple_unresolved_speech_targets",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 33.0
+        },
+        "history": {},
+        "situation": {
+          "speech": {
+            "text": "これが違う",
+            "candidate_parts": [
+              "panel-A",
+              "panel-B"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "S10/speech"
+            ]
+          }
+        },
+        "detail_events": [
+          {
+            "event_id": "S10/e1",
+            "event_type": "attention",
+            "part_id": "panel-A",
+            "time_s": 32.0
+          },
+          {
+            "event_id": "S10/e2",
+            "event_type": "attention",
+            "part_id": "panel-B",
+            "time_s": 32.1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "S11",
+      "scenario": "past_operation_query",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "gear-C",
+        "action": "attach",
+        "at_or_before_sequence": 7,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "gear-C",
+          "at_or_before_sequence": 7,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 40.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-C"
+          ],
+          "evidence_ids": [
+            "S11/e-summary"
+          ]
+        },
+        "situation": {},
+        "detail_events": [
+          {
+            "event_id": "S11/e6",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "attach",
+            "sequence": 6,
+            "time_s": 21.0
+          },
+          {
+            "event_id": "S11/e8",
+            "event_type": "operation",
+            "part_id": "gear-C",
+            "action": "release",
+            "sequence": 8,
+            "time_s": 27.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "S12",
+      "scenario": "post_support_work_result",
+      "query": {
+        "kind": "support_result",
+        "support_id": "help-12"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 42.0,
+          "parts": {
+            "bearing-A": {
+              "attached": true
+            }
+          }
+        },
+        "history": {},
+        "situation": {
+          "support": {
+            "support_id": "help-12",
+            "target_part": "bearing-A",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "S12/approval",
+              "S12/result"
+            ]
+          }
+        },
+        "detail_events": []
+      }
+    }
+  ]
+}

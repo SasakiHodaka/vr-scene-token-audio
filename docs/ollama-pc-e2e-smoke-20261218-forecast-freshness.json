@@ -1,0 +1,3658 @@
+{
+  "schema": "pc-ollama-e2e-smoke/1",
+  "provenance": "development smoke; synthetic PC workbench; not research evaluation",
+  "started_utc": "2026-12-18T14:28:42Z",
+  "finished_utc": "2026-12-18T14:28:43Z",
+  "runtime": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "model": "qwen3:4b",
+    "endpoint": "http://127.0.0.1:11434/api/chat"
+  },
+  "scenarios": [
+    {
+      "scenario": "drone",
+      "provenance": "synthetic_pc_workbench; local_ollama; no physical work observed",
+      "model": "qwen3:4b",
+      "provider": "Ollama http://127.0.0.1:11434/api/chat",
+      "model_choice": "check_socket",
+      "candidate_text_source": "validated_deterministic_guidance; not free-form model text",
+      "inference_elapsed_ms": 395.62570000998676,
+      "assembly_definition_ref": {
+        "definition_id": "drone-assembly",
+        "version": "1.0.0"
+      },
+      "scene_token_before_approval": {
+        "extensions": {
+          "assembly_definition_ref": {
+            "status": "observed",
+            "value": {
+              "definition_id": "drone-assembly",
+              "version": "1.0.0"
+            }
+          },
+          "source_f2_schema": "scene-token-f2-operations/2",
+          "source_f2_version": {
+            "at": 3,
+            "clock_id": "simulation-clock",
+            "sequence": 12,
+            "session_id": "d58abdc295d9405ea0e10e2d7d3ee347"
+          },
+          "source_valid": {
+            "status": "observed",
+            "value": true
+          }
+        },
+        "identity": {
+          "clock_id": {
+            "status": "observed",
+            "value": "simulation-clock"
+          },
+          "coordinate_frame": {
+            "status": "observed",
+            "value": "simulated_workbench"
+          },
+          "generated_at_utc": {
+            "status": "not_acquired"
+          },
+          "observed_at_s": 3.0,
+          "sequence": 12,
+          "session_id": "d58abdc295d9405ea0e10e2d7d3ee347",
+          "source_id": "aa5edc57ab6f6980ee30f585fd0c9e45b23fcf3c1ba1b859036109af97ed019b",
+          "source_schema": "pc-support/1",
+          "token_id": "75517c32e526de5bd325cb2a2ac3629b4ebed7fbbd324ec8f15864e92539328e"
+        },
+        "layers": {
+          "base": {
+            "catalog": {
+              "status": "observed",
+              "value": {
+                "assembly_definition_ref": {
+                  "status": "observed",
+                  "value": {
+                    "definition_id": "drone-assembly",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "processes": {
+              "status": "observed",
+              "value": {
+                "active_work_requirements": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase_observed": true,
+                    "active_phases": [
+                      "landing-leg"
+                    ],
+                    "definition_ref": {
+                      "definition_id": "drone-assembly",
+                      "version": "1.0.0"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": "leg-socket",
+                    "part": "magnetic-leg",
+                    "phase": "landing-leg",
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "ready",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "not_required",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "derived_assembly_progress": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase": "landing-leg",
+                    "blocked_steps": [
+                      {
+                        "missing_prerequisites": [
+                          "landing-leg"
+                        ],
+                        "mount": "board-slot",
+                        "observed_target": null,
+                        "part": "upper-board",
+                        "phase": "upper-board",
+                        "physical_attachment_present": false,
+                        "required_tools": []
+                      }
+                    ],
+                    "completed_phases": [],
+                    "definition_id": "drone-assembly",
+                    "definition_version": "1.0.0",
+                    "derivation": "observed_attachments_and_versioned_definition",
+                    "frame": "simulated_workbench",
+                    "invalidated_steps": [],
+                    "misattached_steps": [],
+                    "physically_attached_phases": [],
+                    "ready_steps": [
+                      {
+                        "mount": "leg-socket",
+                        "part": "magnetic-leg",
+                        "phase": "landing-leg",
+                        "repeatable": false,
+                        "required_tools": [],
+                        "tool_evidence_ids": []
+                      }
+                    ],
+                    "schema": "scene-token-assembly-progress/1",
+                    "status": "available",
+                    "tool_blocked_steps": []
+                  }
+                },
+                "observed_states": {
+                  "status": "observed",
+                  "value": [
+                    {
+                      "id": "d58abdc295d9405ea0e10e2d7d3ee347/6",
+                      "name": "landing-leg",
+                      "value": "started"
+                    }
+                  ]
+                }
+              }
+            },
+            "state": {
+              "status": "observed",
+              "value": {
+                "attachments": {
+                  "status": "observed",
+                  "value": {}
+                },
+                "rotation": {
+                  "status": "observed",
+                  "value": {
+                    "leg-socket": [
+                      {
+                        "w": 1.0,
+                        "x": 0,
+                        "y": 0.0,
+                        "z": 0
+                      },
+                      "d58abdc295d9405ea0e10e2d7d3ee347/11",
+                      3.0
+                    ],
+                    "magnetic-leg": [
+                      {
+                        "w": 0.7071067811865476,
+                        "x": 0,
+                        "y": 0.7071067811865476,
+                        "z": 0
+                      },
+                      "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                      3.0
+                    ]
+                  }
+                },
+                "scene": {
+                  "status": "observed",
+                  "value": {
+                    "gap": false,
+                    "points": [
+                      {
+                        "direction": {
+                          "id": "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                          "time": 3.0,
+                          "vector": [
+                            1.0000000000000002,
+                            0.0,
+                            -2.220446049250313e-16
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/8",
+                        "name": "magnetic-leg",
+                        "source": "persona_simulation",
+                        "time": 3.0,
+                        "xyz": [
+                          -0.025,
+                          0,
+                          0
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/3",
+                        "name": "upper-board",
+                        "source": "persona_simulation",
+                        "time": 0.75,
+                        "xyz": [
+                          1,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "direction": {
+                          "id": "d58abdc295d9405ea0e10e2d7d3ee347/11",
+                          "time": 3.0,
+                          "vector": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/10",
+                        "name": "leg-socket",
+                        "source": "persona_simulation",
+                        "time": 3.0,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ],
+                    "processes": [
+                      {
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/6",
+                        "name": "landing-leg",
+                        "value": "started"
+                      }
+                    ],
+                    "time": 3,
+                    "withheld": 0
+                  }
+                }
+              }
+            }
+          },
+          "history_summary": {
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "action": "attachment_rejected",
+                "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                "kind": "native",
+                "object_id": "magnetic-leg",
+                "source": "persona_simulation",
+                "target_id": "leg-socket"
+              }
+            },
+            "operation_counts": {
+              "status": "observed",
+              "value": {
+                "action_counts_by_part": {
+                  "magnetic-leg": {
+                    "grab": 1
+                  }
+                },
+                "coverage": {
+                  "complete": true,
+                  "event_chain_sha256": "5b4b5fdda2d32a80ab2c4f99d0d09611adfe81aa0cde06f62e3c64f279de1b4e",
+                  "event_count": 12,
+                  "from_sequence": 1,
+                  "scope": "complete_session",
+                  "through_sequence": 12
+                },
+                "failure_counts": {
+                  "magnetic-leg": 1
+                },
+                "grabs_by_part": {
+                  "magnetic-leg": 1
+                }
+              }
+            },
+            "operation_order": {
+              "status": "observed",
+              "value": {
+                "magnetic-leg": {
+                  "evidence_ids": [
+                    "d58abdc295d9405ea0e10e2d7d3ee347/7"
+                  ],
+                  "range": [
+                    7,
+                    7
+                  ],
+                  "targets": [
+                    null
+                  ]
+                }
+              }
+            },
+            "operation_order_scope": {
+              "status": "observed",
+              "value": "per_part_tail/256"
+            },
+            "previous_event_id": {
+              "status": "observed",
+              "value": "d58abdc295d9405ea0e10e2d7d3ee347/11"
+            }
+          },
+          "on_demand_detail": {
+            "events": {
+              "status": "not_acquired"
+            },
+            "evidence": {
+              "status": "not_acquired"
+            },
+            "evidence_refs": {
+              "status": "observed",
+              "value": [
+                "d58abdc295d9405ea0e10e2d7d3ee347/7"
+              ]
+            },
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "action": "attachment_rejected",
+                "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                "kind": "native",
+                "object_id": "magnetic-leg",
+                "source": "persona_simulation",
+                "target_id": "leg-socket"
+              }
+            },
+            "references": {
+              "status": "not_acquired"
+            }
+          },
+          "situation_dependent": {
+            "failures": {
+              "status": "observed",
+              "value": [
+                {
+                  "at_s": 3.0,
+                  "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                  "part": "magnetic-leg",
+                  "target_id": "leg-socket"
+                }
+              ]
+            },
+            "forecast": {
+              "status": "observed",
+              "value": {
+                "behavioral_prediction": {
+                  "status": "observed",
+                  "value": {
+                    "current_sequence": 12,
+                    "predictions": [],
+                    "source_as_of_sequence": 7,
+                    "status": "insufficient_history"
+                  }
+                },
+                "definition_derived_work": {
+                  "status": "observed",
+                  "value": {
+                    "as_of": {
+                      "at_s": 3.0,
+                      "sequence": 12,
+                      "token_version": "aa5edc57ab6f6980ee30f585fd0c9e45b23fcf3c1ba1b859036109af97ed019b"
+                    },
+                    "value": {
+                      "action": "attach",
+                      "active_phase": "landing-leg",
+                      "after_verified_attachment": [],
+                      "automatic_instruction": false,
+                      "blocked_steps": [
+                        {
+                          "missing_prerequisites": [
+                            "landing-leg"
+                          ],
+                          "mount": "board-slot",
+                          "observed_target": null,
+                          "part": "upper-board",
+                          "phase": "upper-board",
+                          "physical_attachment_present": false,
+                          "required_tools": []
+                        }
+                      ],
+                      "completed_phases": [],
+                      "definition_id": "drone-assembly",
+                      "definition_version": "1.0.0",
+                      "derivation": "observed_attachments_and_versioned_definition",
+                      "evidence_ids": [
+                        "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                        "d58abdc295d9405ea0e10e2d7d3ee347/7",
+                        "d58abdc295d9405ea0e10e2d7d3ee347/12"
+                      ],
+                      "frame": "simulated_workbench",
+                      "future_work": {
+                        "as_of": {
+                          "at_s": 3.0,
+                          "sequence": 12,
+                          "token_version": "aa5edc57ab6f6980ee30f585fd0c9e45b23fcf3c1ba1b859036109af97ed019b"
+                        },
+                        "behavioral_prediction": false,
+                        "candidates": [
+                          {
+                            "condition": "current_phase_verified_complete",
+                            "is_observed_fact": false,
+                            "mount": "board-slot",
+                            "part": "upper-board",
+                            "phase": "upper-board",
+                            "prerequisite_ids": [
+                              "landing-leg"
+                            ],
+                            "required_tool_ids": []
+                          }
+                        ],
+                        "condition": "current_phase_verified_complete",
+                        "evidence_ids": [
+                          "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                          "assembly-definition:drone-assembly@1.0.0"
+                        ],
+                        "expires_on_sequence_change": true,
+                        "expires_on_version_change": true,
+                        "invalidated_by": [
+                          "relevant_process_state_change",
+                          "definition_identity_change",
+                          "observation_gap"
+                        ],
+                        "is_observed_fact": false,
+                        "prediction_type": "definition_derived_conditional_candidates",
+                        "required_part_ids": [
+                          "upper-board"
+                        ],
+                        "required_tool_ids": [],
+                        "requires_recompute_on_update": true,
+                        "tool_availability": "not_assessed_until_phase_is_current"
+                      },
+                      "invalidated_steps": [],
+                      "misattached_steps": [],
+                      "mount": "leg-socket",
+                      "part": "magnetic-leg",
+                      "phase": "landing-leg",
+                      "physically_attached_phases": [],
+                      "prior_support_ids": [],
+                      "ready_steps": [
+                        {
+                          "mount": "leg-socket",
+                          "part": "magnetic-leg",
+                          "phase": "landing-leg",
+                          "repeatable": false,
+                          "required_tools": [],
+                          "tool_evidence_ids": []
+                        }
+                      ],
+                      "required_tools": [],
+                      "risks": [
+                        "前提工程が未完了の工程があります",
+                        "再試行前に取付先を確認"
+                      ],
+                      "schema": "scene-token-assembly-progress/1",
+                      "status": "available",
+                      "tool_blocked_steps": [],
+                      "tool_readiness": {
+                        "evidence_ids": [],
+                        "missing_tool_ids": [],
+                        "status": "not_required",
+                        "unknown_tool_ids": []
+                      },
+                      "uncertainty": "observations_and_definition_only"
+                    }
+                  }
+                },
+                "is_observed_fact": false,
+                "schema": "scene-token-situation-forecast/1"
+              }
+            },
+            "relations": {
+              "status": "not_acquired"
+            },
+            "speech": {
+              "status": "observed",
+              "value": {
+                "failures": [
+                  {
+                    "at_s": 3.0,
+                    "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                    "part": "magnetic-leg",
+                    "target_id": "leg-socket"
+                  }
+                ],
+                "held_parts": {
+                  "magnetic-leg": "d58abdc295d9405ea0e10e2d7d3ee347/7"
+                },
+                "speech": {},
+                "speech_context": {
+                  "held_parts": {
+                    "magnetic-leg": "d58abdc295d9405ea0e10e2d7d3ee347/7"
+                  },
+                  "latest_rejection": {
+                    "at_s": 3.0,
+                    "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                    "part": "magnetic-leg",
+                    "target_id": "leg-socket"
+                  },
+                  "recent_rejections": [
+                    {
+                      "at_s": 3.0,
+                      "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                      "part": "magnetic-leg",
+                      "target_id": "leg-socket"
+                    }
+                  ]
+                },
+                "speech_summary": {
+                  "current_target": {
+                    "at_s": 1.75,
+                    "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/7",
+                    "part": "magnetic-leg"
+                  },
+                  "failure_ambiguous": false,
+                  "held_parts": [
+                    {
+                      "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/7",
+                      "part": "magnetic-leg"
+                    }
+                  ],
+                  "recent_rejections": [
+                    {
+                      "at_s": 3.0,
+                      "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                      "part": "magnetic-leg",
+                      "target_id": "leg-socket"
+                    }
+                  ],
+                  "schema": "scene-token-speech-summary/1"
+                }
+              }
+            },
+            "stalls": {
+              "status": "observed",
+              "value": 0.0
+            },
+            "support": {
+              "status": "not_acquired"
+            }
+          }
+        },
+        "schema": "scene-token-integrated/1",
+        "transport": {
+          "based_on_token_id": {
+            "status": "observed",
+            "value": "f502a4b965cb070cf011de0438498ef56e33e6d5e51350f01e3688fe6aad6e83"
+          },
+          "checkpoint_id": {
+            "status": "not_acquired"
+          },
+          "checkpoint_sequence": {
+            "status": "not_acquired"
+          },
+          "mode": "delta",
+          "observation_gap": {
+            "status": "observed",
+            "value": false
+          },
+          "source_version": {
+            "status": "observed",
+            "value": "aa5edc57ab6f6980ee30f585fd0c9e45b23fcf3c1ba1b859036109af97ed019b"
+          },
+          "update_sequence": {
+            "status": "observed",
+            "value": 12
+          }
+        }
+      },
+      "input_event_count": 16,
+      "independent_pre_approval_receiver": {
+        "sequence": 12,
+        "support_candidate": {
+          "status": "candidate",
+          "text": "magnetic-legの取付拒否を確認しました。位置や向きを確認しますか？",
+          "evidence_ids": [
+            "d58abdc295d9405ea0e10e2d7d3ee347/12"
+          ],
+          "specificity_level": 2
+        }
+      },
+      "ai_candidate": {
+        "text": "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。",
+        "evidence": [
+          "d58abdc295d9405ea0e10e2d7d3ee347/12",
+          "d58abdc295d9405ea0e10e2d7d3ee347/8",
+          "d58abdc295d9405ea0e10e2d7d3ee347/9",
+          "assembly-definition:drone-assembly@1.0.0"
+        ],
+        "version": "aa5edc57ab6f6980ee30f585fd0c9e45b23fcf3c1ba1b859036109af97ed019b",
+        "origin": "local-ai",
+        "workflow_requirements": {
+          "schema": "scene-token-work-requirements/1",
+          "phase": "landing-leg",
+          "part": "magnetic-leg",
+          "mount": "leg-socket",
+          "prerequisite_ids": [],
+          "required_tool_ids": [],
+          "definition_ref": {
+            "definition_id": "drone-assembly",
+            "version": "1.0.0"
+          },
+          "definition_evidence_id": "assembly-definition:drone-assembly@1.0.0",
+          "is_observed_fact": false,
+          "status": "ready",
+          "missing_prerequisite_ids": [],
+          "tool_readiness": {
+            "status": "not_required",
+            "unknown_tool_ids": [],
+            "unavailable_tool_ids": [],
+            "evidence_ids": []
+          }
+        },
+        "situation_assessment": {
+          "schema": "scene-token-support-assessment/1",
+          "observed": {
+            "kind": "attachment_rejected",
+            "part": "magnetic-leg",
+            "evidence_ids": [
+              "d58abdc295d9405ea0e10e2d7d3ee347/12"
+            ],
+            "coexisting_failures": [
+              {
+                "at_s": 3.0,
+                "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                "part": "magnetic-leg",
+                "target_id": "leg-socket",
+                "status": "observed",
+                "priority": "current_trigger",
+                "work_impact": "active_phase",
+                "phase": "landing-leg",
+                "missing_prerequisite_ids": [],
+                "priority_reason": "active_work_phase",
+                "priority_rank": 1,
+                "age_s": 0.0,
+                "freshness": "fresh"
+              }
+            ],
+            "target_id": "leg-socket"
+          },
+          "inference": {
+            "assistance_need": "support_needed",
+            "missing_information": [],
+            "source": "event_rules",
+            "support_candidate_order": "workflow_impact_then_trigger_then_recency",
+            "support_priority_basis": {
+              "primary": "workflow_impact_when_definition_matches",
+              "secondary": [
+                "current_trigger",
+                "observed_evidence",
+                "observation_recency"
+              ],
+              "current_work_impact": "linked_to_current_definition",
+              "freshness_window_s": 10.0,
+              "freshness_policy": "provisional_rule_not_empirically_tuned"
+            },
+            "causal_effect": "not_applicable"
+          }
+        },
+        "rendering": "validated_choice_and_workbench_rules",
+        "grounding": {
+          "phase": "landing-leg",
+          "expected_part": "magnetic-leg",
+          "expected_mount": "leg-socket",
+          "attempted_target": "leg-socket",
+          "cause": "unknown",
+          "evidence_ids": [
+            "d58abdc295d9405ea0e10e2d7d3ee347/12",
+            "d58abdc295d9405ea0e10e2d7d3ee347/8",
+            "d58abdc295d9405ea0e10e2d7d3ee347/9",
+            "assembly-definition:drone-assembly@1.0.0"
+          ],
+          "basis": "scene-token-assembly-definition/1",
+          "correction": null,
+          "pose_correction": {
+            "status": "available",
+            "frame": "simulated_workbench",
+            "unit": "m",
+            "symmetry_index": 0,
+            "part_origin_target_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "part_rotation_target_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_socket_position_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "translation_delta_m": [
+              0.025,
+              0.0,
+              0.0
+            ],
+            "rotation_delta_xyzw": [
+              0.0,
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ],
+            "socket_error_m": 0.025,
+            "socket_error_deg": 0.0,
+            "within_tolerance": false,
+            "tolerances": {
+              "position_m": 0.005,
+              "rotation_deg": 3.0
+            },
+            "as_of_age_s": 0.0,
+            "rotation_axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "rotation_angle_deg": 90.0,
+            "observed_at_s": 3.0,
+            "evidence_ids": [
+              "d58abdc295d9405ea0e10e2d7d3ee347/8",
+              "d58abdc295d9405ea0e10e2d7d3ee347/9",
+              "assembly-definition:drone-assembly@1.0.0"
+            ],
+            "mount_id": "leg-socket",
+            "part_id": "magnetic-leg",
+            "definition_id": "drone-assembly",
+            "definition_version": "1.0.0",
+            "assembly_definition_ref": {
+              "definition_id": "drone-assembly",
+              "version": "1.0.0"
+            }
+          },
+          "problem": "pose_difference",
+          "text": "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。"
+        }
+      },
+      "ai_inference_trace": {},
+      "expert_decision": {
+        "action": "approve",
+        "support_id": "2c820e997100431ab5f8a700589258a3",
+        "evidence_ids": [
+          "d58abdc295d9405ea0e10e2d7d3ee347/12",
+          "d58abdc295d9405ea0e10e2d7d3ee347/8",
+          "d58abdc295d9405ea0e10e2d7d3ee347/9",
+          "assembly-definition:drone-assembly@1.0.0",
+          "d58abdc295d9405ea0e10e2d7d3ee347/10"
+        ]
+      },
+      "learner_delivery": {
+        "schema": "scene-token-support-delivery/1",
+        "status": "guide",
+        "worker_id": "pc-loop",
+        "session_id": "d58abdc295d9405ea0e10e2d7d3ee347",
+        "clock_id": "simulation-clock",
+        "sequence": 12,
+        "token_sequence": 12,
+        "at_s": 3.0,
+        "created_utc": "2026-12-18T14:28:43.209+00:00",
+        "support_id": "2c820e997100431ab5f8a700589258a3",
+        "task_label": "PC assembly",
+        "part_label": "magnetic-leg",
+        "target_label": "leg-socket",
+        "phase": "landing-leg",
+        "target_part": "magnetic-leg",
+        "support_plan": {
+          "schema": "scene-token-support-plan/1",
+          "attempted_target": "leg-socket",
+          "correction": null,
+          "phase": "landing-leg",
+          "pose_correction": {
+            "status": "available",
+            "frame": "simulated_workbench",
+            "unit": "m",
+            "symmetry_index": 0,
+            "part_origin_target_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "part_rotation_target_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_socket_position_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "translation_delta_m": [
+              0.025,
+              0.0,
+              0.0
+            ],
+            "rotation_delta_xyzw": [
+              0.0,
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ],
+            "socket_error_m": 0.025,
+            "socket_error_deg": 0.0,
+            "within_tolerance": false,
+            "tolerances": {
+              "position_m": 0.005,
+              "rotation_deg": 3.0
+            },
+            "as_of_age_s": 0.0,
+            "rotation_axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "rotation_angle_deg": 90.0,
+            "observed_at_s": 3.0,
+            "evidence_ids": [
+              "d58abdc295d9405ea0e10e2d7d3ee347/8",
+              "d58abdc295d9405ea0e10e2d7d3ee347/9",
+              "assembly-definition:drone-assembly@1.0.0"
+            ],
+            "mount_id": "leg-socket",
+            "part_id": "magnetic-leg",
+            "definition_id": "drone-assembly",
+            "definition_version": "1.0.0",
+            "assembly_definition_ref": {
+              "definition_id": "drone-assembly",
+              "version": "1.0.0"
+            }
+          },
+          "pose_unavailable_reason": null,
+          "assembly_definition_ref": {
+            "definition_id": "drone-assembly",
+            "version": "1.0.0"
+          },
+          "workflow_requirements": {
+            "schema": "scene-token-work-requirements/1",
+            "phase": "landing-leg",
+            "part": "magnetic-leg",
+            "mount": "leg-socket",
+            "prerequisite_ids": [],
+            "required_tool_ids": [],
+            "definition_ref": {
+              "definition_id": "drone-assembly",
+              "version": "1.0.0"
+            },
+            "definition_evidence_id": "assembly-definition:drone-assembly@1.0.0",
+            "is_observed_fact": false,
+            "status": "ready",
+            "missing_prerequisite_ids": [],
+            "tool_readiness": {
+              "status": "not_required",
+              "unknown_tool_ids": [],
+              "unavailable_tool_ids": [],
+              "evidence_ids": []
+            }
+          },
+          "assistance_need": "support_needed",
+          "instruction_type": "expert_instruction",
+          "target_part": "magnetic-leg",
+          "target_location": "leg-socket",
+          "steps": [
+            "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。"
+          ],
+          "warning": null,
+          "confirmation_question": null,
+          "missing_information": [],
+          "evidence_ids": [
+            "d58abdc295d9405ea0e10e2d7d3ee347/12",
+            "d58abdc295d9405ea0e10e2d7d3ee347/8",
+            "d58abdc295d9405ea0e10e2d7d3ee347/9",
+            "assembly-definition:drone-assembly@1.0.0",
+            "d58abdc295d9405ea0e10e2d7d3ee347/10"
+          ],
+          "has_positions": true,
+          "coordinate_frame": "simulated_workbench",
+          "part_position": {
+            "x": -0.025,
+            "y": 0,
+            "z": 0
+          },
+          "target_position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "has_part_origin_target": true,
+          "part_origin_target": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "has_rotations": true,
+          "part_rotation": {
+            "x": 0.0,
+            "y": 0.7071067811865476,
+            "z": 0.0,
+            "w": 0.7071067811865476
+          },
+          "target_rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        "assembly_definition_ref": {
+          "definition_id": "drone-assembly",
+          "version": "1.0.0"
+        },
+        "dialogue_action": "guide",
+        "dialogue_text": "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。",
+        "evidence_ids": [
+          "d58abdc295d9405ea0e10e2d7d3ee347/12",
+          "d58abdc295d9405ea0e10e2d7d3ee347/8",
+          "d58abdc295d9405ea0e10e2d7d3ee347/9",
+          "assembly-definition:drone-assembly@1.0.0",
+          "d58abdc295d9405ea0e10e2d7d3ee347/10"
+        ],
+        "has_positions": true,
+        "coordinate_frame": "simulated_workbench",
+        "part_position": {
+          "x": -0.025,
+          "y": 0,
+          "z": 0
+        },
+        "target_position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "has_part_origin_target": true,
+        "part_origin_target": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "has_rotations": true,
+        "part_rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "target_rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "pose_correction": {
+          "status": "available",
+          "frame": "simulated_workbench",
+          "unit": "m",
+          "symmetry_index": 0,
+          "part_origin_target_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_rotation_target_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "target_socket_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "translation_delta_m": [
+            0.025,
+            0.0,
+            0.0
+          ],
+          "rotation_delta_xyzw": [
+            0.0,
+            -0.7071067811865476,
+            0.0,
+            0.7071067811865476
+          ],
+          "socket_error_m": 0.025,
+          "socket_error_deg": 0.0,
+          "within_tolerance": false,
+          "tolerances": {
+            "position_m": 0.005,
+            "rotation_deg": 3.0
+          },
+          "as_of_age_s": 0.0,
+          "rotation_axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "rotation_angle_deg": 90.0,
+          "observed_at_s": 3.0,
+          "evidence_ids": [
+            "d58abdc295d9405ea0e10e2d7d3ee347/8",
+            "d58abdc295d9405ea0e10e2d7d3ee347/9",
+            "assembly-definition:drone-assembly@1.0.0"
+          ],
+          "mount_id": "leg-socket",
+          "part_id": "magnetic-leg",
+          "definition_id": "drone-assembly",
+          "definition_version": "1.0.0",
+          "assembly_definition_ref": {
+            "definition_id": "drone-assembly",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "observed_result": {
+        "result": "attached_after_approval",
+        "result_event_id": "d58abdc295d9405ea0e10e2d7d3ee347/14",
+        "target_part": "magnetic-leg"
+      },
+      "final_scene_token": {
+        "extensions": {
+          "assembly_definition_ref": {
+            "status": "observed",
+            "value": {
+              "definition_id": "drone-assembly",
+              "version": "1.0.0"
+            }
+          },
+          "source_f2_schema": "scene-token-f2-operations/2",
+          "source_f2_version": {
+            "at": 4,
+            "clock_id": "simulation-clock",
+            "sequence": 16,
+            "session_id": "d58abdc295d9405ea0e10e2d7d3ee347"
+          },
+          "source_valid": {
+            "status": "observed",
+            "value": true
+          }
+        },
+        "identity": {
+          "clock_id": {
+            "status": "observed",
+            "value": "simulation-clock"
+          },
+          "coordinate_frame": {
+            "status": "observed",
+            "value": "simulated_workbench"
+          },
+          "generated_at_utc": {
+            "status": "not_acquired"
+          },
+          "observed_at_s": 4.0,
+          "sequence": 16,
+          "session_id": "d58abdc295d9405ea0e10e2d7d3ee347",
+          "source_id": "ffd033128a91baca04493ac91505983cf39285995bab244380e81aba65b8731a",
+          "source_schema": "pc-support/1",
+          "token_id": "fb10780f4f1fa2bc2213c7776a9d9f49208c0b3af24b07683260ecfc5cf588e9"
+        },
+        "layers": {
+          "base": {
+            "catalog": {
+              "status": "observed",
+              "value": {
+                "assembly_definition_ref": {
+                  "status": "observed",
+                  "value": {
+                    "definition_id": "drone-assembly",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "processes": {
+              "status": "observed",
+              "value": {
+                "active_work_requirements": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase_observed": false,
+                    "active_phases": [],
+                    "definition_ref": {
+                      "definition_id": "drone-assembly",
+                      "version": "1.0.0"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": null,
+                    "part": null,
+                    "phase": null,
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "active_phase_unavailable",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "unknown",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "derived_assembly_progress": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase": null,
+                    "blocked_steps": [],
+                    "completed_phases": [
+                      "landing-leg"
+                    ],
+                    "definition_id": "drone-assembly",
+                    "definition_version": "1.0.0",
+                    "derivation": "observed_attachments_and_versioned_definition",
+                    "frame": "simulated_workbench",
+                    "invalidated_steps": [],
+                    "misattached_steps": [],
+                    "physically_attached_phases": [
+                      "landing-leg"
+                    ],
+                    "ready_steps": [
+                      {
+                        "mount": "board-slot",
+                        "part": "upper-board",
+                        "phase": "upper-board",
+                        "repeatable": false,
+                        "required_tools": [],
+                        "tool_evidence_ids": []
+                      }
+                    ],
+                    "schema": "scene-token-assembly-progress/1",
+                    "status": "available",
+                    "tool_blocked_steps": []
+                  }
+                },
+                "observed_states": {
+                  "status": "observed",
+                  "value": [
+                    {
+                      "id": "d58abdc295d9405ea0e10e2d7d3ee347/16",
+                      "name": "landing-leg",
+                      "value": "completed"
+                    }
+                  ]
+                }
+              }
+            },
+            "state": {
+              "status": "observed",
+              "value": {
+                "attachments": {
+                  "status": "observed",
+                  "value": {
+                    "magnetic-leg": [
+                      {
+                        "attached": true,
+                        "target_id": "leg-socket"
+                      },
+                      "d58abdc295d9405ea0e10e2d7d3ee347/14",
+                      3.5
+                    ]
+                  }
+                },
+                "rotation": {
+                  "status": "observed",
+                  "value": {
+                    "leg-socket": [
+                      {
+                        "w": 1.0,
+                        "x": 0,
+                        "y": 0.0,
+                        "z": 0
+                      },
+                      "d58abdc295d9405ea0e10e2d7d3ee347/11",
+                      3.0
+                    ],
+                    "magnetic-leg": [
+                      {
+                        "w": 0.7071067811865476,
+                        "x": 0,
+                        "y": 0.7071067811865476,
+                        "z": 0
+                      },
+                      "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                      3.0
+                    ]
+                  }
+                },
+                "scene": {
+                  "status": "observed",
+                  "value": {
+                    "gap": false,
+                    "points": [
+                      {
+                        "direction": {
+                          "id": "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                          "time": 3.0,
+                          "vector": [
+                            1.0000000000000002,
+                            0.0,
+                            -2.220446049250313e-16
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/13",
+                        "name": "magnetic-leg",
+                        "source": "persona_simulation",
+                        "time": 3.25,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/3",
+                        "name": "upper-board",
+                        "source": "persona_simulation",
+                        "time": 0.75,
+                        "xyz": [
+                          1,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "direction": {
+                          "id": "d58abdc295d9405ea0e10e2d7d3ee347/11",
+                          "time": 3.0,
+                          "vector": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/10",
+                        "name": "leg-socket",
+                        "source": "persona_simulation",
+                        "time": 3.0,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ],
+                    "processes": [
+                      {
+                        "id": "d58abdc295d9405ea0e10e2d7d3ee347/16",
+                        "name": "landing-leg",
+                        "value": "completed"
+                      }
+                    ],
+                    "time": 4,
+                    "withheld": 0
+                  }
+                }
+              }
+            }
+          },
+          "history_summary": {
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/16",
+                "kind": "process",
+                "source": "persona_simulation"
+              }
+            },
+            "operation_counts": {
+              "status": "observed",
+              "value": {
+                "action_counts_by_part": {
+                  "magnetic-leg": {
+                    "attach": 1,
+                    "grab": 1,
+                    "release": 1
+                  }
+                },
+                "coverage": {
+                  "complete": true,
+                  "event_chain_sha256": "2aec716126bb1d2f5fdd884fe6be081fa664d4d683af9db0bf985aa309058ea2",
+                  "event_count": 16,
+                  "from_sequence": 1,
+                  "scope": "complete_session",
+                  "through_sequence": 16
+                },
+                "failure_counts": {
+                  "magnetic-leg": 1
+                },
+                "grabs_by_part": {
+                  "magnetic-leg": 1
+                }
+              }
+            },
+            "operation_order": {
+              "status": "observed",
+              "value": {
+                "magnetic-leg": {
+                  "evidence_ids": [
+                    "d58abdc295d9405ea0e10e2d7d3ee347/14",
+                    "d58abdc295d9405ea0e10e2d7d3ee347/15",
+                    "d58abdc295d9405ea0e10e2d7d3ee347/7"
+                  ],
+                  "range": [
+                    7,
+                    15
+                  ],
+                  "targets": [
+                    null,
+                    "leg-socket",
+                    null
+                  ]
+                }
+              }
+            },
+            "operation_order_scope": {
+              "status": "observed",
+              "value": "per_part_tail/256"
+            },
+            "previous_event_id": {
+              "status": "observed",
+              "value": "d58abdc295d9405ea0e10e2d7d3ee347/15"
+            }
+          },
+          "on_demand_detail": {
+            "events": {
+              "status": "not_acquired"
+            },
+            "evidence": {
+              "status": "not_acquired"
+            },
+            "evidence_refs": {
+              "status": "observed",
+              "value": [
+                "d58abdc295d9405ea0e10e2d7d3ee347/14",
+                "d58abdc295d9405ea0e10e2d7d3ee347/15",
+                "d58abdc295d9405ea0e10e2d7d3ee347/7"
+              ]
+            },
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "event_id": "d58abdc295d9405ea0e10e2d7d3ee347/16",
+                "kind": "process",
+                "source": "persona_simulation"
+              }
+            },
+            "references": {
+              "status": "not_acquired"
+            }
+          },
+          "situation_dependent": {
+            "failures": {
+              "status": "observed",
+              "value": []
+            },
+            "forecast": {
+              "status": "observed",
+              "value": {
+                "behavioral_prediction": {
+                  "status": "unknown"
+                },
+                "definition_derived_work": {
+                  "status": "observed",
+                  "value": {
+                    "as_of": {
+                      "at_s": 4.0,
+                      "sequence": 16,
+                      "token_version": "ffd033128a91baca04493ac91505983cf39285995bab244380e81aba65b8731a"
+                    },
+                    "value": {
+                      "action": "grab",
+                      "active_phase": null,
+                      "after_verified_attachment": "complete",
+                      "automatic_instruction": false,
+                      "blocked_steps": [],
+                      "completed_phases": [
+                        "landing-leg"
+                      ],
+                      "definition_id": "drone-assembly",
+                      "definition_version": "1.0.0",
+                      "derivation": "observed_attachments_and_versioned_definition",
+                      "evidence_ids": [
+                        "d58abdc295d9405ea0e10e2d7d3ee347/16"
+                      ],
+                      "frame": "simulated_workbench",
+                      "future_work": {
+                        "as_of": {
+                          "at_s": 4.0,
+                          "sequence": 16,
+                          "token_version": "ffd033128a91baca04493ac91505983cf39285995bab244380e81aba65b8731a"
+                        },
+                        "behavioral_prediction": false,
+                        "candidates": [],
+                        "condition": "current_phase_verified_complete",
+                        "evidence_ids": [
+                          "d58abdc295d9405ea0e10e2d7d3ee347/16",
+                          "assembly-definition:drone-assembly@1.0.0"
+                        ],
+                        "expires_on_sequence_change": true,
+                        "expires_on_version_change": true,
+                        "invalidated_by": [
+                          "relevant_process_state_change",
+                          "definition_identity_change",
+                          "observation_gap"
+                        ],
+                        "is_observed_fact": false,
+                        "prediction_type": "definition_derived_conditional_candidates",
+                        "required_part_ids": [],
+                        "required_tool_ids": [],
+                        "requires_recompute_on_update": true,
+                        "tool_availability": "not_assessed_until_phase_is_current"
+                      },
+                      "invalidated_steps": [],
+                      "misattached_steps": [],
+                      "mount": "board-slot",
+                      "part": "upper-board",
+                      "phase": "upper-board",
+                      "physically_attached_phases": [
+                        "landing-leg"
+                      ],
+                      "prior_support_ids": [],
+                      "ready_steps": [
+                        {
+                          "mount": "board-slot",
+                          "part": "upper-board",
+                          "phase": "upper-board",
+                          "repeatable": false,
+                          "required_tools": [],
+                          "tool_evidence_ids": []
+                        }
+                      ],
+                      "required_tools": [],
+                      "risks": [],
+                      "schema": "scene-token-assembly-progress/1",
+                      "status": "available",
+                      "tool_blocked_steps": [],
+                      "tool_readiness": {
+                        "evidence_ids": [],
+                        "missing_tool_ids": [],
+                        "status": "not_required",
+                        "unknown_tool_ids": []
+                      },
+                      "uncertainty": "observations_and_definition_only"
+                    }
+                  }
+                },
+                "is_observed_fact": false,
+                "schema": "scene-token-situation-forecast/1"
+              }
+            },
+            "relations": {
+              "status": "not_acquired"
+            },
+            "speech": {
+              "status": "observed",
+              "value": {
+                "failures": [],
+                "held_parts": {},
+                "speech": {},
+                "speech_context": {
+                  "held_parts": {},
+                  "latest_rejection": null,
+                  "recent_rejections": []
+                },
+                "speech_summary": {
+                  "current_target": null,
+                  "failure_ambiguous": false,
+                  "held_parts": [],
+                  "recent_rejections": [],
+                  "schema": "scene-token-speech-summary/1"
+                }
+              }
+            },
+            "stalls": {
+              "status": "observed",
+              "value": 0.25
+            },
+            "support": {
+              "status": "observed",
+              "value": {
+                "approved_at": "2026-12-18T14:28:43.209+00:00",
+                "approved_sequence": 12,
+                "causal_effect": "not_established",
+                "decision": "approve",
+                "evidence_ids": [
+                  "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                  "d58abdc295d9405ea0e10e2d7d3ee347/8",
+                  "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                  "assembly-definition:drone-assembly@1.0.0",
+                  "d58abdc295d9405ea0e10e2d7d3ee347/10"
+                ],
+                "result": "attached_after_approval",
+                "result_event_id": "d58abdc295d9405ea0e10e2d7d3ee347/14",
+                "result_observed_at_s": 3.5,
+                "result_sequence": 14,
+                "situation": {
+                  "condition": "pose_difference",
+                  "definition_ref": {
+                    "definition_id": "drone-assembly",
+                    "version": "1.0.0"
+                  },
+                  "kind": "rejected",
+                  "offset_cm": null,
+                  "offset_m": [
+                    0.025,
+                    0.0,
+                    0.0
+                  ],
+                  "part": "magnetic-leg",
+                  "phase": "landing-leg",
+                  "problem": "rejected",
+                  "required_tool_ids": [],
+                  "rotation_angle_deg": 90.0,
+                  "rotation_axis": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "target": "leg-socket",
+                  "tool_readiness": "not_required",
+                  "workflow_status": "ready",
+                  "yaw_deg": null
+                },
+                "support_id": "2c820e997100431ab5f8a700589258a3",
+                "support_plan": {
+                  "assembly_definition_ref": {
+                    "definition_id": "drone-assembly",
+                    "version": "1.0.0"
+                  },
+                  "assistance_need": "support_needed",
+                  "attempted_target": "leg-socket",
+                  "confirmation_question": null,
+                  "coordinate_frame": "simulated_workbench",
+                  "correction": null,
+                  "evidence_ids": [
+                    "d58abdc295d9405ea0e10e2d7d3ee347/12",
+                    "d58abdc295d9405ea0e10e2d7d3ee347/8",
+                    "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                    "assembly-definition:drone-assembly@1.0.0",
+                    "d58abdc295d9405ea0e10e2d7d3ee347/10"
+                  ],
+                  "has_part_origin_target": true,
+                  "has_positions": true,
+                  "has_rotations": true,
+                  "instruction_type": "expert_instruction",
+                  "missing_information": [],
+                  "part_origin_target": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "part_position": {
+                    "x": -0.025,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "part_rotation": {
+                    "w": 0.7071067811865476,
+                    "x": 0.0,
+                    "y": 0.7071067811865476,
+                    "z": 0.0
+                  },
+                  "phase": "landing-leg",
+                  "pose_correction": {
+                    "as_of_age_s": 0.0,
+                    "assembly_definition_ref": {
+                      "definition_id": "drone-assembly",
+                      "version": "1.0.0"
+                    },
+                    "definition_id": "drone-assembly",
+                    "definition_version": "1.0.0",
+                    "evidence_ids": [
+                      "d58abdc295d9405ea0e10e2d7d3ee347/8",
+                      "d58abdc295d9405ea0e10e2d7d3ee347/9",
+                      "assembly-definition:drone-assembly@1.0.0"
+                    ],
+                    "frame": "simulated_workbench",
+                    "mount_id": "leg-socket",
+                    "observed_at_s": 3.0,
+                    "part_id": "magnetic-leg",
+                    "part_origin_target_m": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "part_rotation_target_xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ],
+                    "rotation_angle_deg": 90.0,
+                    "rotation_axis": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "rotation_delta_xyzw": [
+                      0.0,
+                      -0.7071067811865476,
+                      0.0,
+                      0.7071067811865476
+                    ],
+                    "socket_error_deg": 0.0,
+                    "socket_error_m": 0.025,
+                    "status": "available",
+                    "symmetry_index": 0,
+                    "target_socket_position_m": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "tolerances": {
+                      "position_m": 0.005,
+                      "rotation_deg": 3.0
+                    },
+                    "translation_delta_m": [
+                      0.025,
+                      0.0,
+                      0.0
+                    ],
+                    "unit": "m",
+                    "within_tolerance": false
+                  },
+                  "pose_unavailable_reason": null,
+                  "schema": "scene-token-support-plan/1",
+                  "steps": [
+                    "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。"
+                  ],
+                  "target_location": "leg-socket",
+                  "target_part": "magnetic-leg",
+                  "target_position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "target_rotation": {
+                    "w": 1.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "warning": null,
+                  "workflow_requirements": {
+                    "definition_evidence_id": "assembly-definition:drone-assembly@1.0.0",
+                    "definition_ref": {
+                      "definition_id": "drone-assembly",
+                      "version": "1.0.0"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": "leg-socket",
+                    "part": "magnetic-leg",
+                    "phase": "landing-leg",
+                    "prerequisite_ids": [],
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "ready",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "not_required",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "target_part": "magnetic-leg",
+                "text": "magnetic-legをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、leg-socketの取付基準点を合わせてください。"
+              }
+            }
+          }
+        },
+        "schema": "scene-token-integrated/1",
+        "transport": {
+          "based_on_token_id": {
+            "status": "observed",
+            "value": "75517c32e526de5bd325cb2a2ac3629b4ebed7fbbd324ec8f15864e92539328e"
+          },
+          "checkpoint_id": {
+            "status": "not_acquired"
+          },
+          "checkpoint_sequence": {
+            "status": "not_acquired"
+          },
+          "mode": "delta",
+          "observation_gap": {
+            "status": "observed",
+            "value": false
+          },
+          "source_version": {
+            "status": "observed",
+            "value": "ffd033128a91baca04493ac91505983cf39285995bab244380e81aba65b8731a"
+          },
+          "update_sequence": {
+            "status": "observed",
+            "value": 16
+          }
+        }
+      },
+      "independent_receiver": {
+        "sequence": 16,
+        "restored_layers": [
+          "catalog",
+          "events",
+          "evidence",
+          "failures",
+          "forecast",
+          "observed_at_s",
+          "operation_counts",
+          "operation_order",
+          "operation_order_scope",
+          "processes",
+          "sequence",
+          "session_id",
+          "speech",
+          "state",
+          "support",
+          "transport",
+          "work_requirements"
+        ],
+        "support_candidate_status": "not_needed"
+      }
+    },
+    {
+      "scenario": "panel-kit",
+      "provenance": "synthetic_pc_workbench; local_ollama; no physical work observed",
+      "model": "qwen3:4b",
+      "provider": "Ollama http://127.0.0.1:11434/api/chat",
+      "model_choice": "check_socket",
+      "candidate_text_source": "validated_deterministic_guidance; not free-form model text",
+      "inference_elapsed_ms": 408.32449999288656,
+      "assembly_definition_ref": {
+        "definition_id": "panel-kit",
+        "version": "dev-1"
+      },
+      "scene_token_before_approval": {
+        "extensions": {
+          "assembly_definition_ref": {
+            "status": "observed",
+            "value": {
+              "definition_id": "panel-kit",
+              "version": "dev-1"
+            }
+          },
+          "source_f2_schema": "scene-token-f2-operations/2",
+          "source_f2_version": {
+            "at": 4,
+            "clock_id": "simulation-clock",
+            "sequence": 16,
+            "session_id": "4e872374c65a4c088a525c04a017ba19"
+          },
+          "source_valid": {
+            "status": "observed",
+            "value": true
+          }
+        },
+        "identity": {
+          "clock_id": {
+            "status": "observed",
+            "value": "simulation-clock"
+          },
+          "coordinate_frame": {
+            "status": "observed",
+            "value": "simulated_workbench"
+          },
+          "generated_at_utc": {
+            "status": "not_acquired"
+          },
+          "observed_at_s": 4.0,
+          "sequence": 16,
+          "session_id": "4e872374c65a4c088a525c04a017ba19",
+          "source_id": "70c0bc290569b0c8914295d1ede66320e25050f5985fe9b6cc060d9011fe8d02",
+          "source_schema": "pc-support/1",
+          "token_id": "151ee73c0e0569e77b60b27c7051111238ee75384c5c9105a7624bc98ebce320"
+        },
+        "layers": {
+          "base": {
+            "catalog": {
+              "status": "observed",
+              "value": {
+                "assembly_definition_ref": {
+                  "status": "observed",
+                  "value": {
+                    "definition_id": "panel-kit",
+                    "version": "dev-1"
+                  }
+                }
+              }
+            },
+            "processes": {
+              "status": "observed",
+              "value": {
+                "active_work_requirements": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase_observed": true,
+                    "active_phases": [
+                      "install-base-rail"
+                    ],
+                    "definition_ref": {
+                      "definition_id": "panel-kit",
+                      "version": "dev-1"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": "rail-slot",
+                    "part": "base-rail",
+                    "phase": "install-base-rail",
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "ready",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "not_required",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "derived_assembly_progress": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase": "install-base-rail",
+                    "blocked_steps": [
+                      {
+                        "missing_prerequisites": [
+                          "install-base-rail"
+                        ],
+                        "mount": "left-slot",
+                        "observed_target": null,
+                        "part": "left-panel",
+                        "phase": "install-left-panel",
+                        "physical_attachment_present": false,
+                        "required_tools": []
+                      },
+                      {
+                        "missing_prerequisites": [
+                          "install-base-rail"
+                        ],
+                        "mount": "right-slot",
+                        "observed_target": null,
+                        "part": "right-panel",
+                        "phase": "install-right-panel",
+                        "physical_attachment_present": false,
+                        "required_tools": []
+                      },
+                      {
+                        "missing_prerequisites": [
+                          "install-left-panel",
+                          "install-right-panel"
+                        ],
+                        "mount": "brace-slot",
+                        "observed_target": null,
+                        "part": "cross-brace",
+                        "phase": "install-cross-brace",
+                        "physical_attachment_present": false,
+                        "required_tools": []
+                      }
+                    ],
+                    "completed_phases": [],
+                    "definition_id": "panel-kit",
+                    "definition_version": "dev-1",
+                    "derivation": "observed_attachments_and_versioned_definition",
+                    "frame": "simulated_workbench",
+                    "invalidated_steps": [],
+                    "misattached_steps": [],
+                    "physically_attached_phases": [],
+                    "ready_steps": [
+                      {
+                        "mount": "rail-slot",
+                        "part": "base-rail",
+                        "phase": "install-base-rail",
+                        "repeatable": false,
+                        "required_tools": [],
+                        "tool_evidence_ids": []
+                      }
+                    ],
+                    "schema": "scene-token-assembly-progress/1",
+                    "status": "available",
+                    "tool_blocked_steps": []
+                  }
+                },
+                "observed_states": {
+                  "status": "observed",
+                  "value": [
+                    {
+                      "id": "4e872374c65a4c088a525c04a017ba19/10",
+                      "name": "install-base-rail",
+                      "value": "started"
+                    }
+                  ]
+                }
+              }
+            },
+            "state": {
+              "status": "observed",
+              "value": {
+                "attachments": {
+                  "status": "observed",
+                  "value": {}
+                },
+                "rotation": {
+                  "status": "observed",
+                  "value": {
+                    "base-rail": [
+                      {
+                        "w": 0.7071067811865476,
+                        "x": 0,
+                        "y": 0.7071067811865476,
+                        "z": 0
+                      },
+                      "4e872374c65a4c088a525c04a017ba19/13",
+                      4.0
+                    ],
+                    "rail-slot": [
+                      {
+                        "w": 1.0,
+                        "x": 0,
+                        "y": 0.0,
+                        "z": 0
+                      },
+                      "4e872374c65a4c088a525c04a017ba19/15",
+                      4.0
+                    ]
+                  }
+                },
+                "scene": {
+                  "status": "observed",
+                  "value": {
+                    "gap": false,
+                    "points": [
+                      {
+                        "direction": {
+                          "id": "4e872374c65a4c088a525c04a017ba19/13",
+                          "time": 4.0,
+                          "vector": [
+                            1.0000000000000002,
+                            0.0,
+                            -2.220446049250313e-16
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/12",
+                        "name": "base-rail",
+                        "source": "persona_simulation",
+                        "time": 4.0,
+                        "xyz": [
+                          -0.025,
+                          0,
+                          0
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/3",
+                        "name": "left-panel",
+                        "source": "persona_simulation",
+                        "time": 0.75,
+                        "xyz": [
+                          1,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/4",
+                        "name": "right-panel",
+                        "source": "persona_simulation",
+                        "time": 1.0,
+                        "xyz": [
+                          2,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/5",
+                        "name": "cross-brace",
+                        "source": "persona_simulation",
+                        "time": 1.25,
+                        "xyz": [
+                          3,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "direction": {
+                          "id": "4e872374c65a4c088a525c04a017ba19/15",
+                          "time": 4.0,
+                          "vector": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/14",
+                        "name": "rail-slot",
+                        "source": "persona_simulation",
+                        "time": 4.0,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ],
+                    "processes": [
+                      {
+                        "id": "4e872374c65a4c088a525c04a017ba19/10",
+                        "name": "install-base-rail",
+                        "value": "started"
+                      }
+                    ],
+                    "time": 4,
+                    "withheld": 0
+                  }
+                }
+              }
+            }
+          },
+          "history_summary": {
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "action": "attachment_rejected",
+                "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                "kind": "native",
+                "object_id": "base-rail",
+                "source": "persona_simulation",
+                "target_id": "rail-slot"
+              }
+            },
+            "operation_counts": {
+              "status": "observed",
+              "value": {
+                "action_counts_by_part": {
+                  "base-rail": {
+                    "grab": 1
+                  }
+                },
+                "coverage": {
+                  "complete": true,
+                  "event_chain_sha256": "13534a2cd17b387b466715f0afc60bc60519250193b48672c2ac5333c62612c0",
+                  "event_count": 16,
+                  "from_sequence": 1,
+                  "scope": "complete_session",
+                  "through_sequence": 16
+                },
+                "failure_counts": {
+                  "base-rail": 1
+                },
+                "grabs_by_part": {
+                  "base-rail": 1
+                }
+              }
+            },
+            "operation_order": {
+              "status": "observed",
+              "value": {
+                "base-rail": {
+                  "evidence_ids": [
+                    "4e872374c65a4c088a525c04a017ba19/11"
+                  ],
+                  "range": [
+                    11,
+                    11
+                  ],
+                  "targets": [
+                    null
+                  ]
+                }
+              }
+            },
+            "operation_order_scope": {
+              "status": "observed",
+              "value": "per_part_tail/256"
+            },
+            "previous_event_id": {
+              "status": "observed",
+              "value": "4e872374c65a4c088a525c04a017ba19/15"
+            }
+          },
+          "on_demand_detail": {
+            "events": {
+              "status": "not_acquired"
+            },
+            "evidence": {
+              "status": "not_acquired"
+            },
+            "evidence_refs": {
+              "status": "observed",
+              "value": [
+                "4e872374c65a4c088a525c04a017ba19/11"
+              ]
+            },
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "action": "attachment_rejected",
+                "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                "kind": "native",
+                "object_id": "base-rail",
+                "source": "persona_simulation",
+                "target_id": "rail-slot"
+              }
+            },
+            "references": {
+              "status": "not_acquired"
+            }
+          },
+          "situation_dependent": {
+            "failures": {
+              "status": "observed",
+              "value": [
+                {
+                  "at_s": 4.0,
+                  "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                  "part": "base-rail",
+                  "target_id": "rail-slot"
+                }
+              ]
+            },
+            "forecast": {
+              "status": "observed",
+              "value": {
+                "behavioral_prediction": {
+                  "status": "observed",
+                  "value": {
+                    "current_sequence": 16,
+                    "predictions": [],
+                    "source_as_of_sequence": 11,
+                    "status": "insufficient_history"
+                  }
+                },
+                "definition_derived_work": {
+                  "status": "observed",
+                  "value": {
+                    "as_of": {
+                      "at_s": 4.0,
+                      "sequence": 16,
+                      "token_version": "70c0bc290569b0c8914295d1ede66320e25050f5985fe9b6cc060d9011fe8d02"
+                    },
+                    "value": {
+                      "action": "attach",
+                      "active_phase": "install-base-rail",
+                      "after_verified_attachment": [],
+                      "automatic_instruction": false,
+                      "blocked_steps": [
+                        {
+                          "missing_prerequisites": [
+                            "install-base-rail"
+                          ],
+                          "mount": "left-slot",
+                          "observed_target": null,
+                          "part": "left-panel",
+                          "phase": "install-left-panel",
+                          "physical_attachment_present": false,
+                          "required_tools": []
+                        },
+                        {
+                          "missing_prerequisites": [
+                            "install-base-rail"
+                          ],
+                          "mount": "right-slot",
+                          "observed_target": null,
+                          "part": "right-panel",
+                          "phase": "install-right-panel",
+                          "physical_attachment_present": false,
+                          "required_tools": []
+                        },
+                        {
+                          "missing_prerequisites": [
+                            "install-left-panel",
+                            "install-right-panel"
+                          ],
+                          "mount": "brace-slot",
+                          "observed_target": null,
+                          "part": "cross-brace",
+                          "phase": "install-cross-brace",
+                          "physical_attachment_present": false,
+                          "required_tools": []
+                        }
+                      ],
+                      "completed_phases": [],
+                      "definition_id": "panel-kit",
+                      "definition_version": "dev-1",
+                      "derivation": "observed_attachments_and_versioned_definition",
+                      "evidence_ids": [
+                        "4e872374c65a4c088a525c04a017ba19/16",
+                        "4e872374c65a4c088a525c04a017ba19/11",
+                        "4e872374c65a4c088a525c04a017ba19/16"
+                      ],
+                      "frame": "simulated_workbench",
+                      "future_work": {
+                        "as_of": {
+                          "at_s": 4.0,
+                          "sequence": 16,
+                          "token_version": "70c0bc290569b0c8914295d1ede66320e25050f5985fe9b6cc060d9011fe8d02"
+                        },
+                        "behavioral_prediction": false,
+                        "candidates": [
+                          {
+                            "condition": "current_phase_verified_complete",
+                            "is_observed_fact": false,
+                            "mount": "left-slot",
+                            "part": "left-panel",
+                            "phase": "install-left-panel",
+                            "prerequisite_ids": [
+                              "install-base-rail"
+                            ],
+                            "required_tool_ids": []
+                          },
+                          {
+                            "condition": "current_phase_verified_complete",
+                            "is_observed_fact": false,
+                            "mount": "right-slot",
+                            "part": "right-panel",
+                            "phase": "install-right-panel",
+                            "prerequisite_ids": [
+                              "install-base-rail"
+                            ],
+                            "required_tool_ids": []
+                          }
+                        ],
+                        "condition": "current_phase_verified_complete",
+                        "evidence_ids": [
+                          "4e872374c65a4c088a525c04a017ba19/16",
+                          "assembly-definition:panel-kit@dev-1"
+                        ],
+                        "expires_on_sequence_change": true,
+                        "expires_on_version_change": true,
+                        "invalidated_by": [
+                          "relevant_process_state_change",
+                          "definition_identity_change",
+                          "observation_gap"
+                        ],
+                        "is_observed_fact": false,
+                        "prediction_type": "definition_derived_conditional_candidates",
+                        "required_part_ids": [
+                          "left-panel",
+                          "right-panel"
+                        ],
+                        "required_tool_ids": [],
+                        "requires_recompute_on_update": true,
+                        "tool_availability": "not_assessed_until_phase_is_current"
+                      },
+                      "invalidated_steps": [],
+                      "misattached_steps": [],
+                      "mount": "rail-slot",
+                      "part": "base-rail",
+                      "phase": "install-base-rail",
+                      "physically_attached_phases": [],
+                      "prior_support_ids": [],
+                      "ready_steps": [
+                        {
+                          "mount": "rail-slot",
+                          "part": "base-rail",
+                          "phase": "install-base-rail",
+                          "repeatable": false,
+                          "required_tools": [],
+                          "tool_evidence_ids": []
+                        }
+                      ],
+                      "required_tools": [],
+                      "risks": [
+                        "前提工程が未完了の工程があります",
+                        "再試行前に取付先を確認"
+                      ],
+                      "schema": "scene-token-assembly-progress/1",
+                      "status": "available",
+                      "tool_blocked_steps": [],
+                      "tool_readiness": {
+                        "evidence_ids": [],
+                        "missing_tool_ids": [],
+                        "status": "not_required",
+                        "unknown_tool_ids": []
+                      },
+                      "uncertainty": "observations_and_definition_only"
+                    }
+                  }
+                },
+                "is_observed_fact": false,
+                "schema": "scene-token-situation-forecast/1"
+              }
+            },
+            "relations": {
+              "status": "not_acquired"
+            },
+            "speech": {
+              "status": "observed",
+              "value": {
+                "failures": [
+                  {
+                    "at_s": 4.0,
+                    "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                    "part": "base-rail",
+                    "target_id": "rail-slot"
+                  }
+                ],
+                "held_parts": {
+                  "base-rail": "4e872374c65a4c088a525c04a017ba19/11"
+                },
+                "speech": {},
+                "speech_context": {
+                  "held_parts": {
+                    "base-rail": "4e872374c65a4c088a525c04a017ba19/11"
+                  },
+                  "latest_rejection": {
+                    "at_s": 4.0,
+                    "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                    "part": "base-rail",
+                    "target_id": "rail-slot"
+                  },
+                  "recent_rejections": [
+                    {
+                      "at_s": 4.0,
+                      "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                      "part": "base-rail",
+                      "target_id": "rail-slot"
+                    }
+                  ]
+                },
+                "speech_summary": {
+                  "current_target": {
+                    "at_s": 2.75,
+                    "event_id": "4e872374c65a4c088a525c04a017ba19/11",
+                    "part": "base-rail"
+                  },
+                  "failure_ambiguous": false,
+                  "held_parts": [
+                    {
+                      "event_id": "4e872374c65a4c088a525c04a017ba19/11",
+                      "part": "base-rail"
+                    }
+                  ],
+                  "recent_rejections": [
+                    {
+                      "at_s": 4.0,
+                      "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                      "part": "base-rail",
+                      "target_id": "rail-slot"
+                    }
+                  ],
+                  "schema": "scene-token-speech-summary/1"
+                }
+              }
+            },
+            "stalls": {
+              "status": "observed",
+              "value": 0.0
+            },
+            "support": {
+              "status": "not_acquired"
+            }
+          }
+        },
+        "schema": "scene-token-integrated/1",
+        "transport": {
+          "based_on_token_id": {
+            "status": "observed",
+            "value": "ed160d04c12489d1678a378e72b10d63db843c24e1ed8b13f4444bddee02c2d0"
+          },
+          "checkpoint_id": {
+            "status": "not_acquired"
+          },
+          "checkpoint_sequence": {
+            "status": "not_acquired"
+          },
+          "mode": "delta",
+          "observation_gap": {
+            "status": "observed",
+            "value": false
+          },
+          "source_version": {
+            "status": "observed",
+            "value": "70c0bc290569b0c8914295d1ede66320e25050f5985fe9b6cc060d9011fe8d02"
+          },
+          "update_sequence": {
+            "status": "observed",
+            "value": 16
+          }
+        }
+      },
+      "input_event_count": 20,
+      "independent_pre_approval_receiver": {
+        "sequence": 16,
+        "support_candidate": {
+          "status": "candidate",
+          "text": "base-railの取付拒否を確認しました。位置や向きを確認しますか？",
+          "evidence_ids": [
+            "4e872374c65a4c088a525c04a017ba19/16"
+          ],
+          "specificity_level": 2
+        }
+      },
+      "ai_candidate": {
+        "text": "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。",
+        "evidence": [
+          "4e872374c65a4c088a525c04a017ba19/16",
+          "4e872374c65a4c088a525c04a017ba19/12",
+          "4e872374c65a4c088a525c04a017ba19/13",
+          "assembly-definition:panel-kit@dev-1"
+        ],
+        "version": "70c0bc290569b0c8914295d1ede66320e25050f5985fe9b6cc060d9011fe8d02",
+        "origin": "local-ai",
+        "workflow_requirements": {
+          "schema": "scene-token-work-requirements/1",
+          "phase": "install-base-rail",
+          "part": "base-rail",
+          "mount": "rail-slot",
+          "prerequisite_ids": [],
+          "required_tool_ids": [],
+          "definition_ref": {
+            "definition_id": "panel-kit",
+            "version": "dev-1"
+          },
+          "definition_evidence_id": "assembly-definition:panel-kit@dev-1",
+          "is_observed_fact": false,
+          "status": "ready",
+          "missing_prerequisite_ids": [],
+          "tool_readiness": {
+            "status": "not_required",
+            "unknown_tool_ids": [],
+            "unavailable_tool_ids": [],
+            "evidence_ids": []
+          }
+        },
+        "situation_assessment": {
+          "schema": "scene-token-support-assessment/1",
+          "observed": {
+            "kind": "attachment_rejected",
+            "part": "base-rail",
+            "evidence_ids": [
+              "4e872374c65a4c088a525c04a017ba19/16"
+            ],
+            "coexisting_failures": [
+              {
+                "at_s": 4.0,
+                "event_id": "4e872374c65a4c088a525c04a017ba19/16",
+                "part": "base-rail",
+                "target_id": "rail-slot",
+                "status": "observed",
+                "priority": "current_trigger",
+                "work_impact": "active_phase",
+                "phase": "install-base-rail",
+                "missing_prerequisite_ids": [],
+                "priority_reason": "active_work_phase",
+                "priority_rank": 1,
+                "age_s": 0.0,
+                "freshness": "fresh"
+              }
+            ],
+            "target_id": "rail-slot"
+          },
+          "inference": {
+            "assistance_need": "support_needed",
+            "missing_information": [],
+            "source": "event_rules",
+            "support_candidate_order": "workflow_impact_then_trigger_then_recency",
+            "support_priority_basis": {
+              "primary": "workflow_impact_when_definition_matches",
+              "secondary": [
+                "current_trigger",
+                "observed_evidence",
+                "observation_recency"
+              ],
+              "current_work_impact": "linked_to_current_definition",
+              "freshness_window_s": 10.0,
+              "freshness_policy": "provisional_rule_not_empirically_tuned"
+            },
+            "causal_effect": "not_applicable"
+          }
+        },
+        "rendering": "validated_choice_and_workbench_rules",
+        "grounding": {
+          "phase": "install-base-rail",
+          "expected_part": "base-rail",
+          "expected_mount": "rail-slot",
+          "attempted_target": "rail-slot",
+          "cause": "unknown",
+          "evidence_ids": [
+            "4e872374c65a4c088a525c04a017ba19/16",
+            "4e872374c65a4c088a525c04a017ba19/12",
+            "4e872374c65a4c088a525c04a017ba19/13",
+            "assembly-definition:panel-kit@dev-1"
+          ],
+          "basis": "scene-token-assembly-definition/1",
+          "correction": null,
+          "pose_correction": {
+            "status": "available",
+            "frame": "simulated_workbench",
+            "unit": "m",
+            "symmetry_index": 0,
+            "part_origin_target_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "part_rotation_target_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_socket_position_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "translation_delta_m": [
+              0.025,
+              0.0,
+              0.0
+            ],
+            "rotation_delta_xyzw": [
+              0.0,
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ],
+            "socket_error_m": 0.025,
+            "socket_error_deg": 0.0,
+            "within_tolerance": false,
+            "tolerances": {
+              "position_m": 0.004,
+              "rotation_deg": 2
+            },
+            "as_of_age_s": 0.0,
+            "rotation_axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "rotation_angle_deg": 90.0,
+            "observed_at_s": 4.0,
+            "evidence_ids": [
+              "4e872374c65a4c088a525c04a017ba19/12",
+              "4e872374c65a4c088a525c04a017ba19/13",
+              "assembly-definition:panel-kit@dev-1"
+            ],
+            "mount_id": "rail-slot",
+            "part_id": "base-rail",
+            "definition_id": "panel-kit",
+            "definition_version": "dev-1",
+            "assembly_definition_ref": {
+              "definition_id": "panel-kit",
+              "version": "dev-1"
+            }
+          },
+          "problem": "pose_difference",
+          "text": "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。"
+        }
+      },
+      "ai_inference_trace": {},
+      "expert_decision": {
+        "action": "approve",
+        "support_id": "8aa744e1716248848cc972e53e8b94e3",
+        "evidence_ids": [
+          "4e872374c65a4c088a525c04a017ba19/16",
+          "4e872374c65a4c088a525c04a017ba19/12",
+          "4e872374c65a4c088a525c04a017ba19/13",
+          "assembly-definition:panel-kit@dev-1",
+          "4e872374c65a4c088a525c04a017ba19/14"
+        ]
+      },
+      "learner_delivery": {
+        "schema": "scene-token-support-delivery/1",
+        "status": "guide",
+        "worker_id": "pc-loop",
+        "session_id": "4e872374c65a4c088a525c04a017ba19",
+        "clock_id": "simulation-clock",
+        "sequence": 16,
+        "token_sequence": 16,
+        "at_s": 4.0,
+        "created_utc": "2026-12-18T14:28:43.902+00:00",
+        "support_id": "8aa744e1716248848cc972e53e8b94e3",
+        "task_label": "PC assembly",
+        "part_label": "base-rail",
+        "target_label": "rail-slot",
+        "phase": "install-base-rail",
+        "target_part": "base-rail",
+        "support_plan": {
+          "schema": "scene-token-support-plan/1",
+          "attempted_target": "rail-slot",
+          "correction": null,
+          "phase": "install-base-rail",
+          "pose_correction": {
+            "status": "available",
+            "frame": "simulated_workbench",
+            "unit": "m",
+            "symmetry_index": 0,
+            "part_origin_target_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "part_rotation_target_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_socket_position_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "translation_delta_m": [
+              0.025,
+              0.0,
+              0.0
+            ],
+            "rotation_delta_xyzw": [
+              0.0,
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ],
+            "socket_error_m": 0.025,
+            "socket_error_deg": 0.0,
+            "within_tolerance": false,
+            "tolerances": {
+              "position_m": 0.004,
+              "rotation_deg": 2
+            },
+            "as_of_age_s": 0.0,
+            "rotation_axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "rotation_angle_deg": 90.0,
+            "observed_at_s": 4.0,
+            "evidence_ids": [
+              "4e872374c65a4c088a525c04a017ba19/12",
+              "4e872374c65a4c088a525c04a017ba19/13",
+              "assembly-definition:panel-kit@dev-1"
+            ],
+            "mount_id": "rail-slot",
+            "part_id": "base-rail",
+            "definition_id": "panel-kit",
+            "definition_version": "dev-1",
+            "assembly_definition_ref": {
+              "definition_id": "panel-kit",
+              "version": "dev-1"
+            }
+          },
+          "pose_unavailable_reason": null,
+          "assembly_definition_ref": {
+            "definition_id": "panel-kit",
+            "version": "dev-1"
+          },
+          "workflow_requirements": {
+            "schema": "scene-token-work-requirements/1",
+            "phase": "install-base-rail",
+            "part": "base-rail",
+            "mount": "rail-slot",
+            "prerequisite_ids": [],
+            "required_tool_ids": [],
+            "definition_ref": {
+              "definition_id": "panel-kit",
+              "version": "dev-1"
+            },
+            "definition_evidence_id": "assembly-definition:panel-kit@dev-1",
+            "is_observed_fact": false,
+            "status": "ready",
+            "missing_prerequisite_ids": [],
+            "tool_readiness": {
+              "status": "not_required",
+              "unknown_tool_ids": [],
+              "unavailable_tool_ids": [],
+              "evidence_ids": []
+            }
+          },
+          "assistance_need": "support_needed",
+          "instruction_type": "expert_instruction",
+          "target_part": "base-rail",
+          "target_location": "rail-slot",
+          "steps": [
+            "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。"
+          ],
+          "warning": null,
+          "confirmation_question": null,
+          "missing_information": [],
+          "evidence_ids": [
+            "4e872374c65a4c088a525c04a017ba19/16",
+            "4e872374c65a4c088a525c04a017ba19/12",
+            "4e872374c65a4c088a525c04a017ba19/13",
+            "assembly-definition:panel-kit@dev-1",
+            "4e872374c65a4c088a525c04a017ba19/14"
+          ],
+          "has_positions": true,
+          "coordinate_frame": "simulated_workbench",
+          "part_position": {
+            "x": -0.025,
+            "y": 0,
+            "z": 0
+          },
+          "target_position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "has_part_origin_target": true,
+          "part_origin_target": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "has_rotations": true,
+          "part_rotation": {
+            "x": 0.0,
+            "y": 0.7071067811865476,
+            "z": 0.0,
+            "w": 0.7071067811865476
+          },
+          "target_rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        "assembly_definition_ref": {
+          "definition_id": "panel-kit",
+          "version": "dev-1"
+        },
+        "dialogue_action": "guide",
+        "dialogue_text": "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。",
+        "evidence_ids": [
+          "4e872374c65a4c088a525c04a017ba19/16",
+          "4e872374c65a4c088a525c04a017ba19/12",
+          "4e872374c65a4c088a525c04a017ba19/13",
+          "assembly-definition:panel-kit@dev-1",
+          "4e872374c65a4c088a525c04a017ba19/14"
+        ],
+        "has_positions": true,
+        "coordinate_frame": "simulated_workbench",
+        "part_position": {
+          "x": -0.025,
+          "y": 0,
+          "z": 0
+        },
+        "target_position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "has_part_origin_target": true,
+        "part_origin_target": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "has_rotations": true,
+        "part_rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "target_rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "pose_correction": {
+          "status": "available",
+          "frame": "simulated_workbench",
+          "unit": "m",
+          "symmetry_index": 0,
+          "part_origin_target_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_rotation_target_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "target_socket_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "translation_delta_m": [
+            0.025,
+            0.0,
+            0.0
+          ],
+          "rotation_delta_xyzw": [
+            0.0,
+            -0.7071067811865476,
+            0.0,
+            0.7071067811865476
+          ],
+          "socket_error_m": 0.025,
+          "socket_error_deg": 0.0,
+          "within_tolerance": false,
+          "tolerances": {
+            "position_m": 0.004,
+            "rotation_deg": 2
+          },
+          "as_of_age_s": 0.0,
+          "rotation_axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "rotation_angle_deg": 90.0,
+          "observed_at_s": 4.0,
+          "evidence_ids": [
+            "4e872374c65a4c088a525c04a017ba19/12",
+            "4e872374c65a4c088a525c04a017ba19/13",
+            "assembly-definition:panel-kit@dev-1"
+          ],
+          "mount_id": "rail-slot",
+          "part_id": "base-rail",
+          "definition_id": "panel-kit",
+          "definition_version": "dev-1",
+          "assembly_definition_ref": {
+            "definition_id": "panel-kit",
+            "version": "dev-1"
+          }
+        }
+      },
+      "observed_result": {
+        "result": "attached_after_approval",
+        "result_event_id": "4e872374c65a4c088a525c04a017ba19/18",
+        "target_part": "base-rail"
+      },
+      "final_scene_token": {
+        "extensions": {
+          "assembly_definition_ref": {
+            "status": "observed",
+            "value": {
+              "definition_id": "panel-kit",
+              "version": "dev-1"
+            }
+          },
+          "source_f2_schema": "scene-token-f2-operations/2",
+          "source_f2_version": {
+            "at": 5,
+            "clock_id": "simulation-clock",
+            "sequence": 20,
+            "session_id": "4e872374c65a4c088a525c04a017ba19"
+          },
+          "source_valid": {
+            "status": "observed",
+            "value": true
+          }
+        },
+        "identity": {
+          "clock_id": {
+            "status": "observed",
+            "value": "simulation-clock"
+          },
+          "coordinate_frame": {
+            "status": "observed",
+            "value": "simulated_workbench"
+          },
+          "generated_at_utc": {
+            "status": "not_acquired"
+          },
+          "observed_at_s": 5.0,
+          "sequence": 20,
+          "session_id": "4e872374c65a4c088a525c04a017ba19",
+          "source_id": "5a7f5dcced1dfcc9f4493e8eba4837f1ac48fd41e64f1d27b96362f6993c30fb",
+          "source_schema": "pc-support/1",
+          "token_id": "6240023e1d91b14ddadb7d0f1b54a76f33b402adf5065f4412cc4d6996e38793"
+        },
+        "layers": {
+          "base": {
+            "catalog": {
+              "status": "observed",
+              "value": {
+                "assembly_definition_ref": {
+                  "status": "observed",
+                  "value": {
+                    "definition_id": "panel-kit",
+                    "version": "dev-1"
+                  }
+                }
+              }
+            },
+            "processes": {
+              "status": "observed",
+              "value": {
+                "active_work_requirements": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase_observed": false,
+                    "active_phases": [],
+                    "definition_ref": {
+                      "definition_id": "panel-kit",
+                      "version": "dev-1"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": null,
+                    "part": null,
+                    "phase": null,
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "active_phase_unavailable",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "unknown",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "derived_assembly_progress": {
+                  "status": "observed",
+                  "value": {
+                    "active_phase": null,
+                    "blocked_steps": [
+                      {
+                        "missing_prerequisites": [
+                          "install-left-panel",
+                          "install-right-panel"
+                        ],
+                        "mount": "brace-slot",
+                        "observed_target": null,
+                        "part": "cross-brace",
+                        "phase": "install-cross-brace",
+                        "physical_attachment_present": false,
+                        "required_tools": []
+                      }
+                    ],
+                    "completed_phases": [
+                      "install-base-rail"
+                    ],
+                    "definition_id": "panel-kit",
+                    "definition_version": "dev-1",
+                    "derivation": "observed_attachments_and_versioned_definition",
+                    "frame": "simulated_workbench",
+                    "invalidated_steps": [],
+                    "misattached_steps": [],
+                    "physically_attached_phases": [
+                      "install-base-rail"
+                    ],
+                    "ready_steps": [
+                      {
+                        "mount": "left-slot",
+                        "part": "left-panel",
+                        "phase": "install-left-panel",
+                        "repeatable": false,
+                        "required_tools": [],
+                        "tool_evidence_ids": []
+                      },
+                      {
+                        "mount": "right-slot",
+                        "part": "right-panel",
+                        "phase": "install-right-panel",
+                        "repeatable": false,
+                        "required_tools": [],
+                        "tool_evidence_ids": []
+                      }
+                    ],
+                    "schema": "scene-token-assembly-progress/1",
+                    "status": "available",
+                    "tool_blocked_steps": []
+                  }
+                },
+                "observed_states": {
+                  "status": "observed",
+                  "value": [
+                    {
+                      "id": "4e872374c65a4c088a525c04a017ba19/20",
+                      "name": "install-base-rail",
+                      "value": "completed"
+                    }
+                  ]
+                }
+              }
+            },
+            "state": {
+              "status": "observed",
+              "value": {
+                "attachments": {
+                  "status": "observed",
+                  "value": {
+                    "base-rail": [
+                      {
+                        "attached": true,
+                        "target_id": "rail-slot"
+                      },
+                      "4e872374c65a4c088a525c04a017ba19/18",
+                      4.5
+                    ]
+                  }
+                },
+                "rotation": {
+                  "status": "observed",
+                  "value": {
+                    "base-rail": [
+                      {
+                        "w": 0.7071067811865476,
+                        "x": 0,
+                        "y": 0.7071067811865476,
+                        "z": 0
+                      },
+                      "4e872374c65a4c088a525c04a017ba19/13",
+                      4.0
+                    ],
+                    "rail-slot": [
+                      {
+                        "w": 1.0,
+                        "x": 0,
+                        "y": 0.0,
+                        "z": 0
+                      },
+                      "4e872374c65a4c088a525c04a017ba19/15",
+                      4.0
+                    ]
+                  }
+                },
+                "scene": {
+                  "status": "observed",
+                  "value": {
+                    "gap": false,
+                    "points": [
+                      {
+                        "direction": {
+                          "id": "4e872374c65a4c088a525c04a017ba19/13",
+                          "time": 4.0,
+                          "vector": [
+                            1.0000000000000002,
+                            0.0,
+                            -2.220446049250313e-16
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/17",
+                        "name": "base-rail",
+                        "source": "persona_simulation",
+                        "time": 4.25,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/3",
+                        "name": "left-panel",
+                        "source": "persona_simulation",
+                        "time": 0.75,
+                        "xyz": [
+                          1,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/4",
+                        "name": "right-panel",
+                        "source": "persona_simulation",
+                        "time": 1.0,
+                        "xyz": [
+                          2,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/5",
+                        "name": "cross-brace",
+                        "source": "persona_simulation",
+                        "time": 1.25,
+                        "xyz": [
+                          3,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "direction": {
+                          "id": "4e872374c65a4c088a525c04a017ba19/15",
+                          "time": 4.0,
+                          "vector": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "domain": "object",
+                        "id": "4e872374c65a4c088a525c04a017ba19/14",
+                        "name": "rail-slot",
+                        "source": "persona_simulation",
+                        "time": 4.0,
+                        "xyz": [
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ],
+                    "processes": [
+                      {
+                        "id": "4e872374c65a4c088a525c04a017ba19/20",
+                        "name": "install-base-rail",
+                        "value": "completed"
+                      }
+                    ],
+                    "time": 5,
+                    "withheld": 0
+                  }
+                }
+              }
+            }
+          },
+          "history_summary": {
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "event_id": "4e872374c65a4c088a525c04a017ba19/20",
+                "kind": "process",
+                "source": "persona_simulation"
+              }
+            },
+            "operation_counts": {
+              "status": "observed",
+              "value": {
+                "action_counts_by_part": {
+                  "base-rail": {
+                    "attach": 1,
+                    "grab": 1,
+                    "release": 1
+                  }
+                },
+                "coverage": {
+                  "complete": true,
+                  "event_chain_sha256": "47dfb2df62f54b4248cc791d3adcb2b1be622c60f1f0558098c262e6b0487742",
+                  "event_count": 20,
+                  "from_sequence": 1,
+                  "scope": "complete_session",
+                  "through_sequence": 20
+                },
+                "failure_counts": {
+                  "base-rail": 1
+                },
+                "grabs_by_part": {
+                  "base-rail": 1
+                }
+              }
+            },
+            "operation_order": {
+              "status": "observed",
+              "value": {
+                "base-rail": {
+                  "evidence_ids": [
+                    "4e872374c65a4c088a525c04a017ba19/11",
+                    "4e872374c65a4c088a525c04a017ba19/18",
+                    "4e872374c65a4c088a525c04a017ba19/19"
+                  ],
+                  "range": [
+                    11,
+                    19
+                  ],
+                  "targets": [
+                    null,
+                    "rail-slot",
+                    null
+                  ]
+                }
+              }
+            },
+            "operation_order_scope": {
+              "status": "observed",
+              "value": "per_part_tail/256"
+            },
+            "previous_event_id": {
+              "status": "observed",
+              "value": "4e872374c65a4c088a525c04a017ba19/19"
+            }
+          },
+          "on_demand_detail": {
+            "events": {
+              "status": "not_acquired"
+            },
+            "evidence": {
+              "status": "not_acquired"
+            },
+            "evidence_refs": {
+              "status": "observed",
+              "value": [
+                "4e872374c65a4c088a525c04a017ba19/11",
+                "4e872374c65a4c088a525c04a017ba19/18",
+                "4e872374c65a4c088a525c04a017ba19/19"
+              ]
+            },
+            "latest_event": {
+              "status": "observed",
+              "value": {
+                "event_id": "4e872374c65a4c088a525c04a017ba19/20",
+                "kind": "process",
+                "source": "persona_simulation"
+              }
+            },
+            "references": {
+              "status": "not_acquired"
+            }
+          },
+          "situation_dependent": {
+            "failures": {
+              "status": "observed",
+              "value": []
+            },
+            "forecast": {
+              "status": "observed",
+              "value": {
+                "behavioral_prediction": {
+                  "status": "unknown"
+                },
+                "definition_derived_work": {
+                  "status": "observed",
+                  "value": {
+                    "as_of": {
+                      "at_s": 5.0,
+                      "sequence": 20,
+                      "token_version": "5a7f5dcced1dfcc9f4493e8eba4837f1ac48fd41e64f1d27b96362f6993c30fb"
+                    },
+                    "value": {
+                      "action": "grab",
+                      "active_phase": null,
+                      "after_verified_attachment": [
+                        "install-right-panel"
+                      ],
+                      "automatic_instruction": false,
+                      "blocked_steps": [
+                        {
+                          "missing_prerequisites": [
+                            "install-left-panel",
+                            "install-right-panel"
+                          ],
+                          "mount": "brace-slot",
+                          "observed_target": null,
+                          "part": "cross-brace",
+                          "phase": "install-cross-brace",
+                          "physical_attachment_present": false,
+                          "required_tools": []
+                        }
+                      ],
+                      "completed_phases": [
+                        "install-base-rail"
+                      ],
+                      "definition_id": "panel-kit",
+                      "definition_version": "dev-1",
+                      "derivation": "observed_attachments_and_versioned_definition",
+                      "evidence_ids": [
+                        "4e872374c65a4c088a525c04a017ba19/20"
+                      ],
+                      "frame": "simulated_workbench",
+                      "future_work": {
+                        "as_of": {
+                          "at_s": 5.0,
+                          "sequence": 20,
+                          "token_version": "5a7f5dcced1dfcc9f4493e8eba4837f1ac48fd41e64f1d27b96362f6993c30fb"
+                        },
+                        "behavioral_prediction": false,
+                        "candidates": [
+                          {
+                            "condition": "current_phase_verified_complete",
+                            "is_observed_fact": false,
+                            "mount": "right-slot",
+                            "part": "right-panel",
+                            "phase": "install-right-panel",
+                            "prerequisite_ids": [
+                              "install-base-rail"
+                            ],
+                            "required_tool_ids": []
+                          }
+                        ],
+                        "condition": "current_phase_verified_complete",
+                        "evidence_ids": [
+                          "4e872374c65a4c088a525c04a017ba19/20",
+                          "assembly-definition:panel-kit@dev-1"
+                        ],
+                        "expires_on_sequence_change": true,
+                        "expires_on_version_change": true,
+                        "invalidated_by": [
+                          "relevant_process_state_change",
+                          "definition_identity_change",
+                          "observation_gap"
+                        ],
+                        "is_observed_fact": false,
+                        "prediction_type": "definition_derived_conditional_candidates",
+                        "required_part_ids": [
+                          "right-panel"
+                        ],
+                        "required_tool_ids": [],
+                        "requires_recompute_on_update": true,
+                        "tool_availability": "not_assessed_until_phase_is_current"
+                      },
+                      "invalidated_steps": [],
+                      "misattached_steps": [],
+                      "mount": "left-slot",
+                      "part": "left-panel",
+                      "phase": "install-left-panel",
+                      "physically_attached_phases": [
+                        "install-base-rail"
+                      ],
+                      "prior_support_ids": [],
+                      "ready_steps": [
+                        {
+                          "mount": "left-slot",
+                          "part": "left-panel",
+                          "phase": "install-left-panel",
+                          "repeatable": false,
+                          "required_tools": [],
+                          "tool_evidence_ids": []
+                        },
+                        {
+                          "mount": "right-slot",
+                          "part": "right-panel",
+                          "phase": "install-right-panel",
+                          "repeatable": false,
+                          "required_tools": [],
+                          "tool_evidence_ids": []
+                        }
+                      ],
+                      "required_tools": [],
+                      "risks": [
+                        "前提工程が未完了の工程があります"
+                      ],
+                      "schema": "scene-token-assembly-progress/1",
+                      "status": "available",
+                      "tool_blocked_steps": [],
+                      "tool_readiness": {
+                        "evidence_ids": [],
+                        "missing_tool_ids": [],
+                        "status": "not_required",
+                        "unknown_tool_ids": []
+                      },
+                      "uncertainty": "observations_and_definition_only"
+                    }
+                  }
+                },
+                "is_observed_fact": false,
+                "schema": "scene-token-situation-forecast/1"
+              }
+            },
+            "relations": {
+              "status": "not_acquired"
+            },
+            "speech": {
+              "status": "observed",
+              "value": {
+                "failures": [],
+                "held_parts": {},
+                "speech": {},
+                "speech_context": {
+                  "held_parts": {},
+                  "latest_rejection": null,
+                  "recent_rejections": []
+                },
+                "speech_summary": {
+                  "current_target": null,
+                  "failure_ambiguous": false,
+                  "held_parts": [],
+                  "recent_rejections": [],
+                  "schema": "scene-token-speech-summary/1"
+                }
+              }
+            },
+            "stalls": {
+              "status": "observed",
+              "value": 0.25
+            },
+            "support": {
+              "status": "observed",
+              "value": {
+                "approved_at": "2026-12-18T14:28:43.902+00:00",
+                "approved_sequence": 16,
+                "causal_effect": "not_established",
+                "decision": "approve",
+                "evidence_ids": [
+                  "4e872374c65a4c088a525c04a017ba19/16",
+                  "4e872374c65a4c088a525c04a017ba19/12",
+                  "4e872374c65a4c088a525c04a017ba19/13",
+                  "assembly-definition:panel-kit@dev-1",
+                  "4e872374c65a4c088a525c04a017ba19/14"
+                ],
+                "result": "attached_after_approval",
+                "result_event_id": "4e872374c65a4c088a525c04a017ba19/18",
+                "result_observed_at_s": 4.5,
+                "result_sequence": 18,
+                "situation": {
+                  "condition": "pose_difference",
+                  "definition_ref": {
+                    "definition_id": "panel-kit",
+                    "version": "dev-1"
+                  },
+                  "kind": "rejected",
+                  "offset_cm": null,
+                  "offset_m": [
+                    0.025,
+                    0.0,
+                    0.0
+                  ],
+                  "part": "base-rail",
+                  "phase": "install-base-rail",
+                  "problem": "rejected",
+                  "required_tool_ids": [],
+                  "rotation_angle_deg": 90.0,
+                  "rotation_axis": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "target": "rail-slot",
+                  "tool_readiness": "not_required",
+                  "workflow_status": "ready",
+                  "yaw_deg": null
+                },
+                "support_id": "8aa744e1716248848cc972e53e8b94e3",
+                "support_plan": {
+                  "assembly_definition_ref": {
+                    "definition_id": "panel-kit",
+                    "version": "dev-1"
+                  },
+                  "assistance_need": "support_needed",
+                  "attempted_target": "rail-slot",
+                  "confirmation_question": null,
+                  "coordinate_frame": "simulated_workbench",
+                  "correction": null,
+                  "evidence_ids": [
+                    "4e872374c65a4c088a525c04a017ba19/16",
+                    "4e872374c65a4c088a525c04a017ba19/12",
+                    "4e872374c65a4c088a525c04a017ba19/13",
+                    "assembly-definition:panel-kit@dev-1",
+                    "4e872374c65a4c088a525c04a017ba19/14"
+                  ],
+                  "has_part_origin_target": true,
+                  "has_positions": true,
+                  "has_rotations": true,
+                  "instruction_type": "expert_instruction",
+                  "missing_information": [],
+                  "part_origin_target": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "part_position": {
+                    "x": -0.025,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "part_rotation": {
+                    "w": 0.7071067811865476,
+                    "x": 0.0,
+                    "y": 0.7071067811865476,
+                    "z": 0.0
+                  },
+                  "phase": "install-base-rail",
+                  "pose_correction": {
+                    "as_of_age_s": 0.0,
+                    "assembly_definition_ref": {
+                      "definition_id": "panel-kit",
+                      "version": "dev-1"
+                    },
+                    "definition_id": "panel-kit",
+                    "definition_version": "dev-1",
+                    "evidence_ids": [
+                      "4e872374c65a4c088a525c04a017ba19/12",
+                      "4e872374c65a4c088a525c04a017ba19/13",
+                      "assembly-definition:panel-kit@dev-1"
+                    ],
+                    "frame": "simulated_workbench",
+                    "mount_id": "rail-slot",
+                    "observed_at_s": 4.0,
+                    "part_id": "base-rail",
+                    "part_origin_target_m": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "part_rotation_target_xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ],
+                    "rotation_angle_deg": 90.0,
+                    "rotation_axis": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "rotation_delta_xyzw": [
+                      0.0,
+                      -0.7071067811865476,
+                      0.0,
+                      0.7071067811865476
+                    ],
+                    "socket_error_deg": 0.0,
+                    "socket_error_m": 0.025,
+                    "status": "available",
+                    "symmetry_index": 0,
+                    "target_socket_position_m": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "tolerances": {
+                      "position_m": 0.004,
+                      "rotation_deg": 2
+                    },
+                    "translation_delta_m": [
+                      0.025,
+                      0.0,
+                      0.0
+                    ],
+                    "unit": "m",
+                    "within_tolerance": false
+                  },
+                  "pose_unavailable_reason": null,
+                  "schema": "scene-token-support-plan/1",
+                  "steps": [
+                    "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。"
+                  ],
+                  "target_location": "rail-slot",
+                  "target_part": "base-rail",
+                  "target_position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "target_rotation": {
+                    "w": 1.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "warning": null,
+                  "workflow_requirements": {
+                    "definition_evidence_id": "assembly-definition:panel-kit@dev-1",
+                    "definition_ref": {
+                      "definition_id": "panel-kit",
+                      "version": "dev-1"
+                    },
+                    "is_observed_fact": false,
+                    "missing_prerequisite_ids": [],
+                    "mount": "rail-slot",
+                    "part": "base-rail",
+                    "phase": "install-base-rail",
+                    "prerequisite_ids": [],
+                    "required_tool_ids": [],
+                    "schema": "scene-token-work-requirements/1",
+                    "status": "ready",
+                    "tool_readiness": {
+                      "evidence_ids": [],
+                      "status": "not_required",
+                      "unavailable_tool_ids": [],
+                      "unknown_tool_ids": []
+                    }
+                  }
+                },
+                "target_part": "base-rail",
+                "text": "base-railをsimulated_workbench座標でX+0.025 m、軸(+0.000, -1.000, +0.000)まわりに+90.0°調整し、rail-slotの取付基準点を合わせてください。"
+              }
+            }
+          }
+        },
+        "schema": "scene-token-integrated/1",
+        "transport": {
+          "based_on_token_id": {
+            "status": "observed",
+            "value": "151ee73c0e0569e77b60b27c7051111238ee75384c5c9105a7624bc98ebce320"
+          },
+          "checkpoint_id": {
+            "status": "not_acquired"
+          },
+          "checkpoint_sequence": {
+            "status": "not_acquired"
+          },
+          "mode": "delta",
+          "observation_gap": {
+            "status": "observed",
+            "value": false
+          },
+          "source_version": {
+            "status": "observed",
+            "value": "5a7f5dcced1dfcc9f4493e8eba4837f1ac48fd41e64f1d27b96362f6993c30fb"
+          },
+          "update_sequence": {
+            "status": "observed",
+            "value": 20
+          }
+        }
+      },
+      "independent_receiver": {
+        "sequence": 20,
+        "restored_layers": [
+          "catalog",
+          "events",
+          "evidence",
+          "failures",
+          "forecast",
+          "observed_at_s",
+          "operation_counts",
+          "operation_order",
+          "operation_order_scope",
+          "processes",
+          "sequence",
+          "session_id",
+          "speech",
+          "state",
+          "support",
+          "transport",
+          "work_requirements"
+        ],
+        "support_candidate_status": "not_needed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1270 @@
+{
+  "source_execution_mode": "unity_pc_automation",
+  "source_record_count": 23,
+  "source_sha256": "c243c9369dfba05abc2bdb7522493d7e635844969663d0cfd94e195d240d5e6f",
+  "frame_index": 5,
+  "integrated_schema": "scene-token-integrated/1",
+  "token_bytes": 26902,
+  "token": {
+    "schema": "scene-token-integrated/1",
+    "identity": {
+      "token_id": "6b2c9d3177f75f50a76af918c448fa86071bba5403b63dbbf33b1f888d4316dc",
+      "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+      "clock_id": {
+        "status": "observed",
+        "value": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic"
+      },
+      "coordinate_frame": {
+        "status": "observed",
+        "value": "unity_world"
+      },
+      "sequence": 23,
+      "observed_at_s": 5,
+      "generated_at_utc": {
+        "status": "not_acquired"
+      },
+      "source_schema": "scene-token-collaboration/1",
+      "source_id": "5",
+      "source_update_sequence": {
+        "status": "not_acquired"
+      }
+    },
+    "layers": {
+      "base": {
+        "state": {
+          "status": "observed",
+          "value": {
+            "entities": {
+              "[\"object\",\"motor\",\"position\"]": {
+                "value": {
+                  "x": 3.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "observed_at_s": 3.3014413000000005,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/22"
+              },
+              "[\"actor\",\"A\",\"position\"]": {
+                "value": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 4.0
+                },
+                "observed_at_s": 0.00012520000000115772,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/3"
+              },
+              "[\"actor\",\"B\",\"position\"]": {
+                "value": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "observed_at_s": 0.0001461000000002599,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/4"
+              },
+              "[\"spatial\",\"[\\\"A\\\",\\\"B\\\"]\",\"distance_m\"]": {
+                "value": 4.0,
+                "observed_at_s": 0.00033340000000059433,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/5"
+              },
+              "[\"spatial\",\"[\\\"A\\\",\\\"B\\\"]\",\"occlusion\"]": {
+                "value": 1.0,
+                "observed_at_s": 0.00033340000000059433,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/5"
+              },
+              "[\"process\",\"P01\",\"state\"]": {
+                "value": "completed",
+                "observed_at_s": 2.201101600000001,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/19"
+              },
+              "[\"process\",\"P02\",\"state\"]": {
+                "value": "started",
+                "observed_at_s": 0.000506600000001356,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/7"
+              },
+              "[\"process\",\"P03\",\"state\"]": {
+                "value": "started",
+                "observed_at_s": 0.0005298000000006908,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/8"
+              },
+              "[\"audio\",\"A/S01\",\"speaking\"]": {
+                "value": false,
+                "observed_at_s": 3.3013776999999997,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/21"
+              },
+              "[\"audio\",\"A/S01\",\"started\"]": {
+                "value": true,
+                "observed_at_s": 0.0005584000000009581,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/9"
+              },
+              "[\"operation\",\"motor\",\"last_action\"]": {
+                "value": "attach",
+                "observed_at_s": 2.2010551000000014,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/18"
+              },
+              "[\"attachment\",\"motor\",\"connection\"]": {
+                "value": {
+                  "attached": true,
+                  "target_id": null
+                },
+                "observed_at_s": 2.2010551000000014,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/18"
+              }
+            },
+            "processes": {
+              "P01": {
+                "value": "completed",
+                "observed_at_s": 2.201101600000001,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/19"
+              },
+              "P02": {
+                "value": "started",
+                "observed_at_s": 0.000506600000001356,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/7"
+              },
+              "P03": {
+                "value": "started",
+                "observed_at_s": 0.0005298000000006908,
+                "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/8"
+              }
+            }
+          }
+        },
+        "processes": {
+          "status": "observed",
+          "value": {
+            "P01": {
+              "value": "completed",
+              "observed_at_s": 2.201101600000001,
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/19"
+            },
+            "P02": {
+              "value": "started",
+              "observed_at_s": 0.000506600000001356,
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/7"
+            },
+            "P03": {
+              "value": "started",
+              "observed_at_s": 0.0005298000000006908,
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/8"
+            }
+          }
+        },
+        "catalog": {
+          "status": "observed",
+          "value": {
+            "effective_catalog_version": "unreviewed-capture/1/revision-0.0006239000000007877",
+            "effective_catalog_complete": false
+          }
+        }
+      },
+      "history_summary": {
+        "operation_order": {
+          "status": "observed",
+          "value": {}
+        },
+        "operation_order_scope": {
+          "status": "observed",
+          "value": "frame_events"
+        },
+        "operation_counts": {
+          "status": "observed",
+          "value": {}
+        },
+        "latest_event": {
+          "status": "observed",
+          "value": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/23",
+            "kind": "session_end",
+            "source": "recorder",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 23,
+            "observed_at_s": 4.401684100000001,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          }
+        }
+      },
+      "situation_dependent": {
+        "failures": {
+          "status": "observed",
+          "value": []
+        },
+        "stalls": {
+          "status": "observed",
+          "value": []
+        },
+        "speech": {
+          "status": "observed",
+          "value": []
+        },
+        "support": {
+          "status": "observed",
+          "value": []
+        },
+        "relations": {
+          "status": "observed",
+          "value": {
+            "target": {
+              "kind": "refers_to",
+              "source": "S01",
+              "target": "P01",
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/10",
+              "observed_at_s": 0.0005859000000008052,
+              "valid_until_s": null,
+              "retracted": false
+            },
+            "assignment": {
+              "kind": "assigned_to",
+              "source": "B",
+              "target": "P03",
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/20",
+              "observed_at_s": 2.201122700000001,
+              "valid_until_s": null,
+              "retracted": true
+            },
+            "dependency": {
+              "kind": "requires",
+              "source": "P02",
+              "target": "P01",
+              "evidence_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/12",
+              "observed_at_s": 0.0006239000000007877,
+              "valid_until_s": null,
+              "retracted": false
+            }
+          }
+        }
+      },
+      "on_demand_detail": {
+        "events": {
+          "status": "observed",
+          "value": [
+            {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/23",
+              "kind": "session_end",
+              "source": "recorder",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 23,
+              "observed_at_s": 4.401684100000001,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            }
+          ]
+        },
+        "evidence": {
+          "status": "observed",
+          "value": {
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/9": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/9",
+              "kind": "speech",
+              "source": "manual_speech_marker",
+              "evidence_note": "Explicit start/end marker; no microphone/ASR claim",
+              "source_event_id": "",
+              "sequence": 9,
+              "observed_at_s": 0.0005584000000009581,
+              "actor_id": "A",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "S01",
+              "action": "start",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/3": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/3",
+              "kind": "pose",
+              "source": "unity_transform",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 3,
+              "observed_at_s": 0.00012520000000115772,
+              "actor_id": "A",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": true,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 4.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/8": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/8",
+              "kind": "process",
+              "source": "explicit_phase_marker",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 8,
+              "observed_at_s": 0.0005298000000006908,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "P03",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "started",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/22": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/22",
+              "kind": "pose",
+              "source": "unity_transform",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 22,
+              "observed_at_s": 3.3014413000000005,
+              "actor_id": "",
+              "object_id": "motor",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": true,
+              "position": {
+                "x": 3.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/4": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/4",
+              "kind": "pose",
+              "source": "unity_transform",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 4,
+              "observed_at_s": 0.0001461000000002599,
+              "actor_id": "B",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": true,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/18": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/18",
+              "kind": "operation",
+              "source": "assembly_callback",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 18,
+              "observed_at_s": 2.2010551000000014,
+              "actor_id": "",
+              "object_id": "motor",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "attach",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/5": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/5",
+              "kind": "spatial_pair",
+              "source": "unity_spatial_collector",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 5,
+              "observed_at_s": 0.00033340000000059433,
+              "actor_id": "A",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "B",
+              "distance_m": 4.0,
+              "occlusion": 1.0,
+              "occlusion_known": true
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/7": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/7",
+              "kind": "process",
+              "source": "explicit_phase_marker",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 7,
+              "observed_at_s": 0.000506600000001356,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "P02",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "started",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/20": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/20",
+              "kind": "relation",
+              "source": "explicit_relation_declaration",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 20,
+              "observed_at_s": 2.201122700000001,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "retract",
+              "process_state": "",
+              "relation_id": "assignment",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/21": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/21",
+              "kind": "speech",
+              "source": "manual_speech_marker",
+              "evidence_note": "Explicit start/end marker; no microphone/ASR claim",
+              "source_event_id": "",
+              "sequence": 21,
+              "observed_at_s": 3.3013776999999997,
+              "actor_id": "A",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "S01",
+              "action": "end",
+              "process_state": "",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/10": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/10",
+              "kind": "relation",
+              "source": "explicit_relation_declaration",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 10,
+              "observed_at_s": 0.0005859000000008052,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "add",
+              "process_state": "",
+              "relation_id": "target",
+              "relation_kind": "refers_to",
+              "subject_id": "S01",
+              "target_id": "P01",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/19": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/19",
+              "kind": "process",
+              "source": "explicit_phase_marker",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 19,
+              "observed_at_s": 2.201101600000001,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "P01",
+              "utterance_id": "",
+              "action": "",
+              "process_state": "completed",
+              "relation_id": "",
+              "relation_kind": "",
+              "subject_id": "",
+              "target_id": "",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            },
+            "40d7f18d24bf4e2daf6e7af0a2a8bc65/12": {
+              "schema": "unity-scene-observation/1",
+              "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+              "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+              "coordinate_frame": "unity_world",
+              "execution_mode": "unity_pc_automation",
+              "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/12",
+              "kind": "relation",
+              "source": "explicit_relation_declaration",
+              "evidence_note": "",
+              "source_event_id": "",
+              "sequence": 12,
+              "observed_at_s": 0.0006239000000007877,
+              "actor_id": "",
+              "object_id": "",
+              "process_id": "",
+              "utterance_id": "",
+              "action": "add",
+              "process_state": "",
+              "relation_id": "dependency",
+              "relation_kind": "requires",
+              "subject_id": "P02",
+              "target_id": "P01",
+              "known": true,
+              "has_position": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "listener_id": "",
+              "distance_m": 0.0,
+              "occlusion": 0.0,
+              "occlusion_known": false
+            }
+          }
+        },
+        "references": {
+          "status": "observed",
+          "value": []
+        }
+      }
+    },
+    "transport": {
+      "mode": "snapshot",
+      "source_version": {
+        "status": "not_acquired"
+      },
+      "update_sequence": {
+        "status": "not_acquired"
+      },
+      "checkpoint_id": {
+        "status": "not_acquired"
+      },
+      "checkpoint_sequence": {
+        "status": "not_acquired"
+      },
+      "based_on_token_id": {
+        "status": "not_acquired"
+      },
+      "observation_gap": {
+        "status": "observed",
+        "value": false
+      }
+    },
+    "extensions": {
+      "source_metadata": {
+        "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+        "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+        "coordinate_frame": "unity_world",
+        "execution_mode": "unity_pc_automation",
+        "rule_version": "workflow-relevance/1",
+        "catalog_complete": false,
+        "catalog_version": "unreviewed-capture/1",
+        "catalog_basis": "Catalog completeness not declared",
+        "physical_event_times_available": false,
+        "index": 5,
+        "at_s": 5,
+        "last_sequence": 23,
+        "observation_gap": false,
+        "effective_catalog_version": "unreviewed-capture/1/revision-0.0006239000000007877",
+        "effective_catalog_complete": false,
+        "evidence": {
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/9": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/9",
+            "kind": "speech",
+            "source": "manual_speech_marker",
+            "evidence_note": "Explicit start/end marker; no microphone/ASR claim",
+            "source_event_id": "",
+            "sequence": 9,
+            "observed_at_s": 0.0005584000000009581,
+            "actor_id": "A",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "S01",
+            "action": "start",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/3": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/3",
+            "kind": "pose",
+            "source": "unity_transform",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 3,
+            "observed_at_s": 0.00012520000000115772,
+            "actor_id": "A",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": true,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 4.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/8": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/8",
+            "kind": "process",
+            "source": "explicit_phase_marker",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 8,
+            "observed_at_s": 0.0005298000000006908,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "P03",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "started",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/22": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/22",
+            "kind": "pose",
+            "source": "unity_transform",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 22,
+            "observed_at_s": 3.3014413000000005,
+            "actor_id": "",
+            "object_id": "motor",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": true,
+            "position": {
+              "x": 3.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/4": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/4",
+            "kind": "pose",
+            "source": "unity_transform",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 4,
+            "observed_at_s": 0.0001461000000002599,
+            "actor_id": "B",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": true,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/18": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/18",
+            "kind": "operation",
+            "source": "assembly_callback",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 18,
+            "observed_at_s": 2.2010551000000014,
+            "actor_id": "",
+            "object_id": "motor",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "attach",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/5": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/5",
+            "kind": "spatial_pair",
+            "source": "unity_spatial_collector",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 5,
+            "observed_at_s": 0.00033340000000059433,
+            "actor_id": "A",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "B",
+            "distance_m": 4.0,
+            "occlusion": 1.0,
+            "occlusion_known": true
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/7": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/7",
+            "kind": "process",
+            "source": "explicit_phase_marker",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 7,
+            "observed_at_s": 0.000506600000001356,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "P02",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "started",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/20": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/20",
+            "kind": "relation",
+            "source": "explicit_relation_declaration",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 20,
+            "observed_at_s": 2.201122700000001,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "retract",
+            "process_state": "",
+            "relation_id": "assignment",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/21": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/21",
+            "kind": "speech",
+            "source": "manual_speech_marker",
+            "evidence_note": "Explicit start/end marker; no microphone/ASR claim",
+            "source_event_id": "",
+            "sequence": 21,
+            "observed_at_s": 3.3013776999999997,
+            "actor_id": "A",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "S01",
+            "action": "end",
+            "process_state": "",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/10": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/10",
+            "kind": "relation",
+            "source": "explicit_relation_declaration",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 10,
+            "observed_at_s": 0.0005859000000008052,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "add",
+            "process_state": "",
+            "relation_id": "target",
+            "relation_kind": "refers_to",
+            "subject_id": "S01",
+            "target_id": "P01",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/19": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/19",
+            "kind": "process",
+            "source": "explicit_phase_marker",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 19,
+            "observed_at_s": 2.201101600000001,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "P01",
+            "utterance_id": "",
+            "action": "",
+            "process_state": "completed",
+            "relation_id": "",
+            "relation_kind": "",
+            "subject_id": "",
+            "target_id": "",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          },
+          "40d7f18d24bf4e2daf6e7af0a2a8bc65/12": {
+            "schema": "unity-scene-observation/1",
+            "session_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65",
+            "clock_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/unity-monotonic",
+            "coordinate_frame": "unity_world",
+            "execution_mode": "unity_pc_automation",
+            "event_id": "40d7f18d24bf4e2daf6e7af0a2a8bc65/12",
+            "kind": "relation",
+            "source": "explicit_relation_declaration",
+            "evidence_note": "",
+            "source_event_id": "",
+            "sequence": 12,
+            "observed_at_s": 0.0006239000000007877,
+            "actor_id": "",
+            "object_id": "",
+            "process_id": "",
+            "utterance_id": "",
+            "action": "add",
+            "process_state": "",
+            "relation_id": "dependency",
+            "relation_kind": "requires",
+            "subject_id": "P02",
+            "target_id": "P01",
+            "known": true,
+            "has_position": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "listener_id": "",
+            "distance_m": 0.0,
+            "occlusion": 0.0,
+            "occlusion_known": false
+          }
+        }
+      }
+    }
+  },
+  "claim_limit": "Existing Unity PC automation capture replay; not live Editor, headset, human operation, or network capture."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "master-register-audit/1",
+  "registers_are_distinct": true,
+  "development_master": {
+    "declared_parent_total": 221,
+    "enumerated_checkbox_count": 61,
+    "checked": 58,
+    "open": 3,
+    "unenumerated_parent_count": 160
+  },
+  "research_checklist": {
+    "declared_checked": 92,
+    "declared_total": 191,
+    "checkbox_checked": 92,
+    "checkbox_open": 99
+  },
+  "research_task_ledger": {
+    "rows": 224,
+    "unique_ids": 224,
+    "first_id": "P01-01",
+    "last_id": "P18-14",
+    "status_counts": {
+      "外部環境待ち": 14,
+      "実装・評価済み": 52,
+      "未実装": 3,
+      "部分実装済み": 155
+    }
+  },
+  "crosswalk": {
+    "development_checkbox_to_221_parent": "not_row_addressable_in_source",
+    "development_master_to_224_ledger": "no_explicit_crosswalk",
+    "research_checklist_to_ledger": "separate_register_no_explicit_crosswalk"
+  }
+}

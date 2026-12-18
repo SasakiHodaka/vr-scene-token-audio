@@ -1,0 +1,241 @@
+{
+  "schema": "pc-ai-support-live-smoke/1",
+  "environment": "automated PC simulation; local Ollama; independent receiver",
+  "model_requested": "qwen3:4b",
+  "model_response_fields": {
+    "target": "magnetic-leg",
+    "problem": "attachment_rejected",
+    "cause": "unknown",
+    "missing": "position_or_orientation",
+    "action": "clarify"
+  },
+  "fact_input": {
+    "kind": "question",
+    "text": "これが入らない",
+    "part": "magnetic-leg",
+    "target_basis": "single_observed_held_part",
+    "count": false,
+    "past_operation_question": false,
+    "evidence": [
+      "bbea3c69ea8c4943a7a567dbae083d41/12",
+      "bbea3c69ea8c4943a7a567dbae083d41/7"
+    ],
+    "related_failure": {
+      "at_s": 2.25,
+      "event_id": "bbea3c69ea8c4943a7a567dbae083d41/9",
+      "part": "magnetic-leg",
+      "target_id": "board-slot"
+    },
+    "input_basis": "integrated-token"
+  },
+  "candidate": {
+    "text": "脚のboard-slotへの取付拒否を確認しました。位置と向きのどちらを確認しますか？",
+    "evidence": [
+      "bbea3c69ea8c4943a7a567dbae083d41/12",
+      "bbea3c69ea8c4943a7a567dbae083d41/7",
+      "bbea3c69ea8c4943a7a567dbae083d41/9"
+    ],
+    "version": "fd66ebe678cee1487e8cbd94394e0d1d943a0e34591bb9477f689e8f127243fc",
+    "origin": "local-ai-structured",
+    "analysis": {
+      "target": "magnetic-leg",
+      "problem": "attachment_rejected",
+      "cause": "unknown",
+      "missing": "position_or_orientation",
+      "action": "clarify"
+    }
+  },
+  "decision": "approve",
+  "approved_hint": {
+    "id": "db134468b96a49ffabff66681101a168",
+    "version": "fd66ebe678cee1487e8cbd94394e0d1d943a0e34591bb9477f689e8f127243fc",
+    "evidence": [
+      "bbea3c69ea8c4943a7a567dbae083d41/12",
+      "bbea3c69ea8c4943a7a567dbae083d41/7",
+      "bbea3c69ea8c4943a7a567dbae083d41/9"
+    ],
+    "text": "脚のboard-slotへの取付拒否を確認しました。位置と向きのどちらを確認しますか？"
+  },
+  "final_sequence": 16,
+  "receiver_projection": {
+    "session_id": "bbea3c69ea8c4943a7a567dbae083d41",
+    "sequence": 16,
+    "observed_at_s": 4.0,
+    "state": {
+      "status": "observed",
+      "value": {
+        "attachments": {
+          "status": "observed",
+          "value": {
+            "magnetic-leg": [
+              {
+                "attached": true,
+                "target_id": "leg-socket"
+              },
+              "bbea3c69ea8c4943a7a567dbae083d41/14",
+              3.5
+            ]
+          }
+        },
+        "rotation": {
+          "status": "observed",
+          "value": {}
+        },
+        "scene": {
+          "status": "observed",
+          "value": {
+            "gap": false,
+            "points": [
+              {
+                "domain": "object",
+                "id": "bbea3c69ea8c4943a7a567dbae083d41/13",
+                "name": "magnetic-leg",
+                "source": "persona_simulation",
+                "time": 3.25,
+                "xyz": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "domain": "object",
+                "id": "bbea3c69ea8c4943a7a567dbae083d41/5",
+                "name": "upper-board",
+                "source": "persona_simulation",
+                "time": 1.25,
+                "xyz": [
+                  1,
+                  0,
+                  1
+                ]
+              }
+            ],
+            "processes": [
+              {
+                "id": "bbea3c69ea8c4943a7a567dbae083d41/16",
+                "name": "landing-leg",
+                "value": "completed"
+              }
+            ],
+            "time": 4,
+            "withheld": 0
+          }
+        }
+      }
+    },
+    "operation_order": {
+      "status": "observed",
+      "value": {
+        "magnetic-leg": {
+          "evidence_ids": [
+            "bbea3c69ea8c4943a7a567dbae083d41/14",
+            "bbea3c69ea8c4943a7a567dbae083d41/15",
+            "bbea3c69ea8c4943a7a567dbae083d41/7"
+          ],
+          "targets": [
+            null,
+            "leg-socket",
+            null
+          ]
+        }
+      }
+    },
+    "operation_order_scope": {
+      "status": "observed",
+      "value": "session_spine"
+    },
+    "operation_counts": {
+      "status": "not_acquired"
+    },
+    "failures": {
+      "status": "observed",
+      "value": []
+    },
+    "speech": {
+      "status": "observed",
+      "value": {
+        "failures": [],
+        "held_parts": {},
+        "speech": {
+          "q9": [
+            {
+              "actor_id": "learner",
+              "audio_sha256": null,
+              "end_s": 2.75,
+              "source": "persona_simulation",
+              "start_s": 2.5,
+              "text": "これが入らない"
+            },
+            "bbea3c69ea8c4943a7a567dbae083d41/12",
+            3.0
+          ]
+        },
+        "speech_context": {
+          "held_parts": {},
+          "latest_rejection": null,
+          "recent_rejections": []
+        },
+        "speech_summary": {
+          "current_target": null,
+          "failure_ambiguous": false,
+          "held_parts": [],
+          "recent_rejections": [],
+          "schema": "scene-token-speech-summary/1"
+        }
+      }
+    },
+    "support": {
+      "status": "observed",
+      "value": {
+        "approved_at": "2026-12-16T12:10:57.253+00:00",
+        "approved_sequence": 12,
+        "causal_effect": "not_established",
+        "decision": "approve",
+        "evidence_ids": [
+          "bbea3c69ea8c4943a7a567dbae083d41/12",
+          "bbea3c69ea8c4943a7a567dbae083d41/7",
+          "bbea3c69ea8c4943a7a567dbae083d41/9"
+        ],
+        "result": "attached_after_approval",
+        "result_event_id": "bbea3c69ea8c4943a7a567dbae083d41/14",
+        "result_observed_at_s": 3.5,
+        "result_sequence": 14,
+        "support_id": "db134468b96a49ffabff66681101a168",
+        "target_part": "magnetic-leg",
+        "text": "脚のboard-slotへの取付拒否を確認しました。位置と向きのどちらを確認しますか？"
+      }
+    },
+    "events": {
+      "status": "not_acquired"
+    },
+    "evidence": {
+      "status": "not_acquired"
+    },
+    "transport": {
+      "based_on_token_id": {
+        "status": "observed",
+        "value": "f45d0739894dfb6c08d7998785b34eed50585f7783f75bbd94c4cb72b5fb6271"
+      },
+      "checkpoint_id": {
+        "status": "not_acquired"
+      },
+      "checkpoint_sequence": {
+        "status": "not_acquired"
+      },
+      "mode": "delta",
+      "observation_gap": {
+        "status": "observed",
+        "value": false
+      },
+      "source_version": {
+        "status": "observed",
+        "value": "47192e3f68d0388e193cd7de041fa1fc86ee860e1c89141737323ecadba2de8b"
+      },
+      "update_sequence": {
+        "status": "observed",
+        "value": 16
+      }
+    }
+  }
+}

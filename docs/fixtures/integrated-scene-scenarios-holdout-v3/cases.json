@@ -1,0 +1,2100 @@
+{
+  "schema": "integrated-scene-scenarios/1",
+  "status": "author_created_synthetic_holdout",
+  "cases": [
+    {
+      "case_id": "H01",
+      "scenario": "pose_snapshot_holdout_1",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "clamp-D"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 12.0,
+          "parts": {
+            "clamp-D": {
+              "position_m": [
+                0.08,
+                0.17,
+                0.24
+              ],
+              "yaw_deg": 0,
+              "attached": false
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H02",
+      "scenario": "pose_snapshot_holdout_2",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "bolt-K"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 12.0,
+          "parts": {
+            "bolt-K": {
+              "position_m": [
+                0.19,
+                0.2,
+                0.22
+              ],
+              "yaw_deg": 37,
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H03",
+      "scenario": "pose_snapshot_holdout_3",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "gear-R"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 12.0,
+          "parts": {
+            "gear-R": {
+              "position_m": [
+                0.3,
+                0.23,
+                0.2
+              ],
+              "yaw_deg": 74,
+              "attached": false
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H04",
+      "scenario": "pose_snapshot_holdout_4",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "hinge-M"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 12.0,
+          "parts": {
+            "hinge-M": {
+              "position_m": [
+                0.41,
+                0.26,
+                0.24
+              ],
+              "yaw_deg": 111,
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H05",
+      "scenario": "pose_snapshot_holdout_5",
+      "query": {
+        "kind": "restore_pose",
+        "part_id": "rotor-Q"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 12.0,
+          "parts": {
+            "rotor-Q": {
+              "position_m": [
+                0.52,
+                0.17,
+                0.22
+              ],
+              "yaw_deg": 148,
+              "attached": false
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H06",
+      "scenario": "part_selection_check_holdout_6",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "clamp-D"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 14.0,
+          "selected_part": "gear-R"
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H07",
+      "scenario": "part_selection_check_holdout_7",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "bolt-K"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 14.0,
+          "selected_part": "hinge-M"
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H08",
+      "scenario": "part_selection_check_holdout_8",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "gear-R"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 14.0,
+          "selected_part": "rotor-Q"
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H09",
+      "scenario": "part_selection_check_holdout_9",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "hinge-M"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 14.0,
+          "selected_part": "hinge-M"
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H10",
+      "scenario": "part_selection_check_holdout_10",
+      "query": {
+        "kind": "wrong_selection",
+        "required_part": "rotor-Q"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 14.0,
+          "selected_part": "bolt-K"
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H11",
+      "scenario": "socket_alignment_check_holdout_11",
+      "query": {
+        "kind": "position_error",
+        "part_id": "clamp-D",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 16.0,
+          "parts": {
+            "clamp-D": {
+              "position_m": [
+                0.27,
+                0.218,
+                0.29
+              ]
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "clamp-D": [
+                0.27,
+                0.243,
+                0.29
+              ]
+            },
+            "evidence_ids": [
+              "H11/position-rule-11"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H12",
+      "scenario": "socket_alignment_check_holdout_12",
+      "query": {
+        "kind": "position_error",
+        "part_id": "bolt-K",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 16.0,
+          "parts": {
+            "bolt-K": {
+              "position_m": [
+                0.287,
+                0.227,
+                0.28
+              ]
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "bolt-K": [
+                0.287,
+                0.227,
+                0.305
+              ]
+            },
+            "evidence_ids": [
+              "H12/position-rule-12"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H13",
+      "scenario": "socket_alignment_check_holdout_13",
+      "query": {
+        "kind": "position_error",
+        "part_id": "gear-R",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 16.0,
+          "parts": {
+            "gear-R": {
+              "position_m": [
+                0.304,
+                0.2,
+                0.3
+              ]
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "gear-R": [
+                0.329,
+                0.2,
+                0.3
+              ]
+            },
+            "evidence_ids": [
+              "H13/position-rule-13"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H14",
+      "scenario": "socket_alignment_check_holdout_14",
+      "query": {
+        "kind": "position_error",
+        "part_id": "hinge-M",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 16.0,
+          "parts": {
+            "hinge-M": {
+              "position_m": [
+                0.321,
+                0.209,
+                0.29
+              ]
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "hinge-M": [
+                0.321,
+                0.234,
+                0.29
+              ]
+            },
+            "evidence_ids": [
+              "H14/position-rule-14"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H15",
+      "scenario": "socket_alignment_check_holdout_15",
+      "query": {
+        "kind": "position_error",
+        "part_id": "rotor-Q",
+        "tolerance_m": 0.01
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 16.0,
+          "parts": {
+            "rotor-Q": {
+              "position_m": [
+                0.338,
+                0.218,
+                0.28
+              ]
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_positions_m": {
+              "rotor-Q": [
+                0.338,
+                0.218,
+                0.284
+              ]
+            },
+            "evidence_ids": [
+              "H15/position-rule-15"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H16",
+      "scenario": "rotational_alignment_check_holdout_16",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "clamp-D",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0,
+          "parts": {
+            "clamp-D": {
+              "yaw_deg": 285
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "clamp-D": 297
+            },
+            "evidence_ids": [
+              "H16/orientation-rule-16"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H17",
+      "scenario": "rotational_alignment_check_holdout_17",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "bolt-K",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0,
+          "parts": {
+            "bolt-K": {
+              "yaw_deg": 304
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "bolt-K": 34
+            },
+            "evidence_ids": [
+              "H17/orientation-rule-17"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H18",
+      "scenario": "rotational_alignment_check_holdout_18",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "gear-R",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0,
+          "parts": {
+            "gear-R": {
+              "yaw_deg": 323
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "gear-R": 335
+            },
+            "evidence_ids": [
+              "H18/orientation-rule-18"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H19",
+      "scenario": "rotational_alignment_check_holdout_19",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "hinge-M",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0,
+          "parts": {
+            "hinge-M": {
+              "yaw_deg": 342
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "hinge-M": 72
+            },
+            "evidence_ids": [
+              "H19/orientation-rule-19"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H20",
+      "scenario": "rotational_alignment_check_holdout_20",
+      "query": {
+        "kind": "orientation_error",
+        "part_id": "rotor-Q",
+        "tolerance_deg": 5
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 18.0,
+          "parts": {
+            "rotor-Q": {
+              "yaw_deg": 1
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "relations": {
+            "target_yaw_deg": {
+              "rotor-Q": 13
+            },
+            "evidence_ids": [
+              "H20/orientation-rule-20"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H21",
+      "scenario": "assembly_dependency_order_holdout_21",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "clamp-D",
+          "hinge-M",
+          "bolt-K"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 20.0
+        },
+        "history": {
+          "operation_order": [
+            "clamp-D",
+            "bolt-K",
+            "hinge-M"
+          ],
+          "evidence_ids": [
+            "H21/evidence-1",
+            "H21/evidence-2",
+            "H21/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H22",
+      "scenario": "assembly_dependency_order_holdout_22",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "bolt-K",
+          "rotor-Q",
+          "gear-R"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 20.0
+        },
+        "history": {
+          "operation_order": [
+            "bolt-K",
+            "gear-R",
+            "rotor-Q"
+          ],
+          "evidence_ids": [
+            "H22/evidence-1",
+            "H22/evidence-2",
+            "H22/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H23",
+      "scenario": "assembly_dependency_order_holdout_23",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "gear-R",
+          "clamp-D",
+          "hinge-M"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 20.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R",
+            "hinge-M",
+            "clamp-D"
+          ],
+          "evidence_ids": [
+            "H23/evidence-1",
+            "H23/evidence-2",
+            "H23/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H24",
+      "scenario": "assembly_dependency_order_holdout_24",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "hinge-M",
+          "bolt-K",
+          "rotor-Q"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 20.0
+        },
+        "history": {
+          "operation_order": [
+            "hinge-M",
+            "rotor-Q",
+            "bolt-K"
+          ],
+          "evidence_ids": [
+            "H24/evidence-1",
+            "H24/evidence-2",
+            "H24/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H25",
+      "scenario": "assembly_dependency_order_holdout_25",
+      "query": {
+        "kind": "order_check",
+        "expected_order": [
+          "rotor-Q",
+          "gear-R",
+          "clamp-D"
+        ]
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 20.0
+        },
+        "history": {
+          "operation_order": [
+            "rotor-Q",
+            "clamp-D",
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H25/evidence-1",
+            "H25/evidence-2",
+            "H25/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H26",
+      "scenario": "repeated_socket_rejection_holdout_26",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "clamp-D",
+        "repeat_threshold": 3
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 22.0
+        },
+        "history": {
+          "failure_counts": {
+            "clamp-D": 4
+          },
+          "evidence_ids": [
+            "H26/evidence-1",
+            "H26/evidence-2",
+            "H26/evidence-3",
+            "H26/evidence-4"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H27",
+      "scenario": "repeated_socket_rejection_holdout_27",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "bolt-K",
+        "repeat_threshold": 4
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 22.0
+        },
+        "history": {
+          "failure_counts": {
+            "bolt-K": 4
+          },
+          "evidence_ids": [
+            "H27/evidence-1",
+            "H27/evidence-2",
+            "H27/evidence-3",
+            "H27/evidence-4"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H28",
+      "scenario": "repeated_socket_rejection_holdout_28",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "gear-R",
+        "repeat_threshold": 2
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 22.0
+        },
+        "history": {
+          "failure_counts": {
+            "gear-R": 3
+          },
+          "evidence_ids": [
+            "H28/evidence-1",
+            "H28/evidence-2",
+            "H28/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H29",
+      "scenario": "repeated_socket_rejection_holdout_29",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "hinge-M",
+        "repeat_threshold": 3
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 22.0
+        },
+        "history": {
+          "failure_counts": {
+            "hinge-M": 3
+          },
+          "evidence_ids": [
+            "H29/evidence-1",
+            "H29/evidence-2",
+            "H29/evidence-3"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H30",
+      "scenario": "repeated_socket_rejection_holdout_30",
+      "query": {
+        "kind": "failure_count",
+        "part_id": "rotor-Q",
+        "repeat_threshold": 4
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 22.0
+        },
+        "history": {
+          "failure_counts": {
+            "rotor-Q": 5
+          },
+          "evidence_ids": [
+            "H30/evidence-1",
+            "H30/evidence-2",
+            "H30/evidence-3",
+            "H30/evidence-4",
+            "H30/evidence-5"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H31",
+      "scenario": "no_recent_progress_holdout_31",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 30
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 3500.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "H31/last-action",
+            "action": "move",
+            "at_s": 2955.0
+          },
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H32",
+      "scenario": "no_recent_progress_holdout_32",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 30
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 3600.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "H32/last-action",
+            "action": "inspect",
+            "at_s": 3038.0
+          },
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H33",
+      "scenario": "no_recent_progress_holdout_33",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 30
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 3700.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "H33/last-action",
+            "action": "move",
+            "at_s": 3121.0
+          },
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H34",
+      "scenario": "no_recent_progress_holdout_34",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 30
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 3800.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "H34/last-action",
+            "action": "inspect",
+            "at_s": 3204.0
+          },
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H35",
+      "scenario": "no_recent_progress_holdout_35",
+      "query": {
+        "kind": "stall_check",
+        "threshold_s": 614
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 3900.0
+        },
+        "history": {
+          "latest_event": {
+            "event_id": "H35/last-action",
+            "action": "move",
+            "at_s": 3287.0
+          },
+          "evidence_ids": []
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H36",
+      "scenario": "deictic_question_with_grasp_holdout_36",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 30.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "これが届かない",
+            "held_parts": [
+              "clamp-D"
+            ],
+            "event_id": "H36/speech-36",
+            "evidence_ids": [
+              "H36/speech-context-36-1"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H37",
+      "scenario": "deictic_question_with_grasp_holdout_37",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 30.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "それを固定できない",
+            "held_parts": [
+              "bolt-K"
+            ],
+            "event_id": "H37/speech-37",
+            "evidence_ids": [
+              "H37/speech-context-37-1"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H38",
+      "scenario": "deictic_question_with_grasp_holdout_38",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 30.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "ここが合わない",
+            "held_parts": [
+              "gear-R"
+            ],
+            "event_id": "H38/speech-38",
+            "evidence_ids": [
+              "H38/speech-context-38-1"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H39",
+      "scenario": "deictic_question_with_grasp_holdout_39",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 30.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "この部品が違う",
+            "held_parts": [
+              "hinge-M"
+            ],
+            "event_id": "H39/speech-39",
+            "evidence_ids": [
+              "H39/speech-context-39-1"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H40",
+      "scenario": "deictic_question_with_grasp_holdout_40",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 30.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "こちらが動かない",
+            "held_parts": [
+              "rotor-Q"
+            ],
+            "event_id": "H40/speech-40",
+            "evidence_ids": [
+              "H40/speech-context-40-1"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H41",
+      "scenario": "attention_and_hand_target_disagree_holdout_41",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "あちらを確認して",
+            "attention_target": "clamp-D",
+            "operation_target": "bolt-K",
+            "evidence_ids": [
+              "H41/speech-context-41-1",
+              "H41/speech-context-41-2"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H42",
+      "scenario": "attention_and_hand_target_disagree_holdout_42",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "あちらを確認して",
+            "attention_target": "bolt-K",
+            "operation_target": "gear-R",
+            "evidence_ids": [
+              "H42/speech-context-42-1",
+              "H42/speech-context-42-2"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H43",
+      "scenario": "attention_and_hand_target_disagree_holdout_43",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "あちらを確認して",
+            "attention_target": "gear-R",
+            "operation_target": "hinge-M",
+            "evidence_ids": [
+              "H43/speech-context-43-1",
+              "H43/speech-context-43-2"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H44",
+      "scenario": "attention_and_hand_target_disagree_holdout_44",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "あちらを確認して",
+            "attention_target": "hinge-M",
+            "operation_target": "rotor-Q",
+            "evidence_ids": [
+              "H44/speech-context-44-1",
+              "H44/speech-context-44-2"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H45",
+      "scenario": "attention_and_hand_target_disagree_holdout_45",
+      "query": {
+        "kind": "speech_target_conflict"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 32.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "あちらを確認して",
+            "attention_target": "rotor-Q",
+            "operation_target": "clamp-D",
+            "evidence_ids": [
+              "H45/speech-context-45-1",
+              "H45/speech-context-45-2"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H46",
+      "scenario": "ambiguous_multi_candidate_utterance_holdout_46",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 34.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "これが届かない",
+            "candidate_parts": [
+              "panel-L",
+              "panel-R"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "H46/speech-context-46-1"
+            ],
+            "held_parts": [
+              "clamp-D"
+            ],
+            "event_id": "H46/speech-46"
+          },
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H46/event-46-1",
+            "event_type": "attention",
+            "part_id": "panel-L",
+            "time_s": 33.8
+          },
+          {
+            "event_id": "H46/event-46-2",
+            "event_type": "attention",
+            "part_id": "panel-R",
+            "time_s": 33.9
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H47",
+      "scenario": "ambiguous_multi_candidate_utterance_holdout_47",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 34.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "それを固定できない",
+            "candidate_parts": [
+              "panel-L",
+              "panel-R"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "H47/speech-context-47-1"
+            ],
+            "held_parts": [
+              "bolt-K"
+            ],
+            "event_id": "H47/speech-47"
+          },
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H47/event-47-1",
+            "event_type": "attention",
+            "part_id": "panel-L",
+            "time_s": 33.8
+          },
+          {
+            "event_id": "H47/event-47-2",
+            "event_type": "attention",
+            "part_id": "panel-R",
+            "time_s": 33.9
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H48",
+      "scenario": "ambiguous_multi_candidate_utterance_holdout_48",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 34.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "ここが合わない",
+            "candidate_parts": [
+              "panel-L",
+              "panel-R"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "H48/speech-context-48-1"
+            ],
+            "held_parts": [
+              "gear-R"
+            ],
+            "event_id": "H48/speech-48"
+          },
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H48/event-48-1",
+            "event_type": "attention",
+            "part_id": "panel-L",
+            "time_s": 33.8
+          },
+          {
+            "event_id": "H48/event-48-2",
+            "event_type": "attention",
+            "part_id": "panel-R",
+            "time_s": 33.9
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H49",
+      "scenario": "ambiguous_multi_candidate_utterance_holdout_49",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 34.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "この部品が違う",
+            "candidate_parts": [
+              "panel-L",
+              "panel-R"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "H49/speech-context-49-1"
+            ],
+            "held_parts": [
+              "hinge-M"
+            ],
+            "event_id": "H49/speech-49"
+          },
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H49/event-49-1",
+            "event_type": "attention",
+            "part_id": "panel-L",
+            "time_s": 33.8
+          },
+          {
+            "event_id": "H49/event-49-2",
+            "event_type": "attention",
+            "part_id": "panel-R",
+            "time_s": 33.9
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H50",
+      "scenario": "ambiguous_multi_candidate_utterance_holdout_50",
+      "query": {
+        "kind": "speech_target"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 34.0
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "speech": {
+            "text": "こちらが動かない",
+            "candidate_parts": [
+              "panel-L",
+              "panel-R"
+            ],
+            "ambiguous": true,
+            "evidence_ids": [
+              "H50/speech-context-50-1"
+            ],
+            "held_parts": [
+              "rotor-Q"
+            ],
+            "event_id": "H50/speech-50"
+          },
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H50/event-50-1",
+            "event_type": "attention",
+            "part_id": "panel-L",
+            "time_s": 33.8
+          },
+          {
+            "event_id": "H50/event-50-2",
+            "event_type": "attention",
+            "part_id": "panel-R",
+            "time_s": 33.9
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H51",
+      "scenario": "query_prior_installation_holdout_51",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "clamp-D",
+        "action": "attach",
+        "at_or_before_sequence": 56,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "clamp-D",
+          "at_or_before_sequence": 56,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 45.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H51/evidence-1"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H51/event-51-1",
+            "event_type": "operation",
+            "part_id": "clamp-D",
+            "action": "attach",
+            "sequence": 54,
+            "time_s": 70.0
+          },
+          {
+            "event_id": "H51/event-51-2",
+            "event_type": "operation",
+            "part_id": "gear-R",
+            "action": "attach",
+            "sequence": 56,
+            "time_s": 72.0
+          },
+          {
+            "event_id": "H51/event-51-3",
+            "event_type": "operation",
+            "part_id": "clamp-D",
+            "action": "attach",
+            "sequence": 58,
+            "time_s": 74.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H52",
+      "scenario": "query_prior_installation_holdout_52",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "bolt-K",
+        "action": "attach",
+        "at_or_before_sequence": 57,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "bolt-K",
+          "at_or_before_sequence": 57,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 45.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H52/evidence-1"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H52/event-52-1",
+            "event_type": "operation",
+            "part_id": "bolt-K",
+            "action": "attach",
+            "sequence": 55,
+            "time_s": 71.0
+          },
+          {
+            "event_id": "H52/event-52-2",
+            "event_type": "operation",
+            "part_id": "hinge-M",
+            "action": "attach",
+            "sequence": 57,
+            "time_s": 73.0
+          },
+          {
+            "event_id": "H52/event-52-3",
+            "event_type": "operation",
+            "part_id": "bolt-K",
+            "action": "attach",
+            "sequence": 59,
+            "time_s": 75.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H53",
+      "scenario": "query_prior_installation_holdout_53",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "gear-R",
+        "action": "attach",
+        "at_or_before_sequence": 58,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "gear-R",
+          "at_or_before_sequence": 58,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 45.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H53/evidence-1"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H53/event-53-1",
+            "event_type": "operation",
+            "part_id": "gear-R",
+            "action": "attach",
+            "sequence": 56,
+            "time_s": 72.0
+          },
+          {
+            "event_id": "H53/event-53-2",
+            "event_type": "operation",
+            "part_id": "rotor-Q",
+            "action": "attach",
+            "sequence": 58,
+            "time_s": 74.0
+          },
+          {
+            "event_id": "H53/event-53-3",
+            "event_type": "operation",
+            "part_id": "gear-R",
+            "action": "attach",
+            "sequence": 60,
+            "time_s": 76.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H54",
+      "scenario": "query_prior_installation_holdout_54",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "hinge-M",
+        "action": "attach",
+        "at_or_before_sequence": 59,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "hinge-M",
+          "at_or_before_sequence": 59,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 45.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H54/evidence-1"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H54/event-54-1",
+            "event_type": "operation",
+            "part_id": "hinge-M",
+            "action": "attach",
+            "sequence": 57,
+            "time_s": 73.0
+          },
+          {
+            "event_id": "H54/event-54-2",
+            "event_type": "operation",
+            "part_id": "clamp-D",
+            "action": "attach",
+            "sequence": 59,
+            "time_s": 75.0
+          },
+          {
+            "event_id": "H54/event-54-3",
+            "event_type": "operation",
+            "part_id": "hinge-M",
+            "action": "attach",
+            "sequence": 61,
+            "time_s": 77.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H55",
+      "scenario": "query_prior_installation_holdout_55",
+      "query": {
+        "kind": "past_operation",
+        "part_id": "rotor-Q",
+        "action": "attach",
+        "at_or_before_sequence": 60,
+        "detail_query": {
+          "event_type": "operation",
+          "part_id": "rotor-Q",
+          "at_or_before_sequence": 60,
+          "fields": [
+            "event_id",
+            "event_type",
+            "part_id",
+            "action",
+            "sequence",
+            "time_s"
+          ]
+        }
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 45.0
+        },
+        "history": {
+          "operation_order": [
+            "gear-R"
+          ],
+          "evidence_ids": [
+            "H55/evidence-1"
+          ]
+        },
+        "situation": {
+          "evidence_ids": []
+        },
+        "detail_events": [
+          {
+            "event_id": "H55/event-55-1",
+            "event_type": "operation",
+            "part_id": "rotor-Q",
+            "action": "attach",
+            "sequence": 58,
+            "time_s": 74.0
+          },
+          {
+            "event_id": "H55/event-55-2",
+            "event_type": "operation",
+            "part_id": "bolt-K",
+            "action": "attach",
+            "sequence": 60,
+            "time_s": 76.0
+          },
+          {
+            "event_id": "H55/event-55-3",
+            "event_type": "operation",
+            "part_id": "rotor-Q",
+            "action": "attach",
+            "sequence": 62,
+            "time_s": 78.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H56",
+      "scenario": "post_instruction_attachment_result_holdout_56",
+      "query": {
+        "kind": "support_result",
+        "support_id": "support-holdout-56"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 48.0,
+          "parts": {
+            "clamp-D": {
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "support": {
+            "support_id": "support-holdout-56",
+            "target_part": "clamp-D",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "H56/approval-56",
+              "H56/result-56"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H57",
+      "scenario": "post_instruction_attachment_result_holdout_57",
+      "query": {
+        "kind": "support_result",
+        "support_id": "support-holdout-57"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 48.0,
+          "parts": {
+            "bolt-K": {
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "support": {
+            "support_id": "support-holdout-57",
+            "target_part": "bolt-K",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "H57/approval-57",
+              "H57/result-57"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H58",
+      "scenario": "post_instruction_attachment_result_holdout_58",
+      "query": {
+        "kind": "support_result",
+        "support_id": "support-holdout-58"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 48.0,
+          "parts": {
+            "gear-R": {
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "support": {
+            "support_id": "support-holdout-58",
+            "target_part": "gear-R",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "H58/approval-58",
+              "H58/result-58"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H59",
+      "scenario": "post_instruction_attachment_result_holdout_59",
+      "query": {
+        "kind": "support_result",
+        "support_id": "support-holdout-59"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 48.0,
+          "parts": {
+            "hinge-M": {
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "support": {
+            "support_id": "support-holdout-59",
+            "target_part": "hinge-M",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "H59/approval-59",
+              "H59/result-59"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    },
+    {
+      "case_id": "H60",
+      "scenario": "post_instruction_attachment_result_holdout_60",
+      "query": {
+        "kind": "support_result",
+        "support_id": "support-holdout-60"
+      },
+      "layers": {
+        "base": {
+          "observed_at_s": 48.0,
+          "parts": {
+            "rotor-Q": {
+              "attached": true
+            }
+          }
+        },
+        "history": {
+          "evidence_ids": []
+        },
+        "situation": {
+          "support": {
+            "support_id": "support-holdout-60",
+            "target_part": "rotor-Q",
+            "instruction_status": "approved",
+            "result": "applied",
+            "evidence_ids": [
+              "H60/approval-60",
+              "H60/result-60"
+            ]
+          },
+          "evidence_ids": []
+        },
+        "detail_events": []
+      }
+    }
+  ]
+}

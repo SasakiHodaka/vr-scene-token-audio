@@ -1,6 +1,14 @@
-﻿# Scene Tokenを中心とするシステム設計
+﻿## 2026-12-17　PC支援とUnity形式の結合確認
+
+[4層の契約・根拠・測定・残課題](pc-guidance-continuity-20261217.md)。誤部品・誤取付先と模擬姿勢差の案内、逐次予測、履歴照合、Unity形式への発話挿入と再開を確認。実Whisper・Ollama、Edge 2画面、HTTP 1,200更新。Python 559/559（55.258秒）。C# 47ファイルは単体コンパイル成功。暫定96/95/65/79/78、均等平均82.6%。長時間のメモリ、Unity PlayMode、実マイク、Quest、実LANは未確認。研究評価は保留。
+
+# Scene Tokenを中心とするシステム設計
 
 ## 目指すシステム
+
+分離Fusionでは、Unityの観測を別プロセスのHTTP受信記録から復元し、模擬熟練者のヒントを経て同じ物理セッションで取付を確認した。既存実装の全区間同期と、後処理での目的別イベント抽出の計測範囲は[構成要因の比較](research-composition-factors-20261208.md)に示す。
+
+2026-12-08時点の実装構成と検証状況は[研究の再開記録](research-resume-20261208.md)を参照。
 
 **Scene Tokenとは、VR遠隔協調作業におけるある時間区間の作業状況を表し、判断目的に応じた情報と根拠を組み合わせる情報単位である。** 区間末の状態、区間内の動作や発話、人物・部品・工程の関係を表現できる。支援側は、どの区間について何が確認でき、何が未確定かを根拠とともに受け取る。
 
@@ -110,16 +118,16 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    U["Unity??"] --> T["v1?????????"]
-    T --> R["???????"]
-    Q["??????????????"] --> S["?????????"]
-    S --> D["????????????"]
+    U["Unity作業観測"] --> T["v1 Tokenの逐次送信"]
+    T --> R["受信・区間検証"]
+    Q["用途・必要精度・期限・根拠条件"] --> S["固定表で表現を選択"]
+    S --> D["受信Tokenから判断用の項目を復元"]
     R --> D
-    D --> J["??????????"]
-    R --> P["???PC???????"]
+    D --> J["判断器への入力"]
+    R --> P["PCの作業状況表示"]
 ```
 
-??????????????????????????????????????????v1??????????????????[????????](composition-frozen-validation.md)
+既存v1を受信し、用途と必要精度に対応づけた固定表の指定を受信側で適用する。同一PCでの工程引き継ぎの試験条件と結果は[固定表のライブ接続](composition-frozen-validation.md)を参照。
 
 要求IDは[研究枠組み](research-framework.md)に対応する。図中の「確認」は自動取得、保存ログ、同一PC、小規模助言試験のいずれかを示し、その範囲を併記する。「保留」は実機・別端末の実証を再開するまで判定しない項目。
 
@@ -317,3 +325,19 @@ Markdown内のMermaidを原稿として使用した。
 
 小さい画面やスライドへの配置では、SVGを拡大してラベルを確認できる。図と同じ要求・実装の対応は上の責務表、比較条件は[場面別構成表](scene-token-scenario-matrix.md)を参照。
 
+
+
+## Latest system integration status (2026-12-17)
+
+See [system integration status](system-integration-status-20261217.md) for the completed session restart/checkpoint recovery, current Scene Token and Unity transport contents, 537-test result, provisional progress, and remaining Editor/Quest/two-device checks.
+
+
+## Implementation environment follow-up (2026-12-17)
+Scene restoration and ASR backend findings are recorded in [environment recovery](environment-recovery-20261217.md). The existing PC support-history lookup remains retrieval/reuse, not model training. Unity scene validation and actual Japanese ASR remain pending environment access.
+
+### Implementation update 2026-12-17
+The local ASR implementation and measured output are recorded in [system integration status](system-integration-status-20261217.md). This is a system-development validation, not a research comparison experiment. Unity EditMode/PlayMode and Quest/device evaluation remain pending the required licensed/hardware environment.
+
+The full development regression run after local-ASR integration completed at **540/540 passed**. Unity code compiles under the pinned Editor, while Unity Test Runner and hardware-facing validation remain pending a valid Editor license and device access.
+
+Voice development update: VAD-triggered segmentation of continuous PCM and local browser read-aloud for approved support were added. The timing contract separates the scene event clock from audio sample offsets. Python **541/541** and JavaScript syntax checks pass; measured saved-WAV values and live-device limitations are recorded in [system integration status](system-integration-status-20261217.md).

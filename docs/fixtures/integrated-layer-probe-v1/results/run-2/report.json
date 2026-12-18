@@ -1,0 +1,160 @@
+{
+  "study": "integrated-token-layer-probe/1",
+  "status": "development_probe",
+  "annotation_status": "author_created_single_scenario",
+  "claims": "No generalization or efficacy claim; E/F are not evaluated without their declared data.",
+  "results": {
+    "A_pc_support": {
+      "input_bytes": 2830,
+      "fact": {
+        "kind": "question",
+        "text": "これが入らない",
+        "part": "magnetic-leg",
+        "target_basis": "current-observed-operation",
+        "count": false,
+        "evidence": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "f0d2fe15b7304c05b18b117f450a7ffc/7",
+          "f0d2fe15b7304c05b18b117f450a7ffc/9"
+        ],
+        "related_failure": {
+          "part": "magnetic-leg",
+          "target_id": "board-slot",
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+          "at_s": 2.25
+        },
+        "input_basis": "pc-support/1"
+      },
+      "candidate": {
+        "status": "candidate",
+        "text": "magnetic-legのboard-slotへの取付拒否が記録されています。向きと位置のどちらを確認しますか？",
+        "evidence_ids": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "f0d2fe15b7304c05b18b117f450a7ffc/7",
+          "f0d2fe15b7304c05b18b117f450a7ffc/9"
+        ],
+        "specificity_level": 2
+      },
+      "median_processing_ms": 0.0593,
+      "input_basis": "pc-support/1",
+      "target_correct": true,
+      "specificity_level": 2,
+      "specificity_exact": true,
+      "evidence_complete": true
+    },
+    "B_base": {
+      "input_bytes": 2469,
+      "fact": null,
+      "inferred_speech_target": {
+        "status": "not_applicable"
+      },
+      "candidate": {
+        "status": "needs_more_information",
+        "text": "共有情報から支援対象を特定できません。熟練者に確認してください。",
+        "evidence_ids": [],
+        "specificity_level": 0
+      },
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "median_processing_ms": 0.10475000000000001,
+      "input_basis": "scene-token-integrated/1",
+      "target_correct": false,
+      "specificity_level": 0,
+      "specificity_exact": false,
+      "evidence_complete": false
+    },
+    "C_base_history": {
+      "input_bytes": 2725,
+      "fact": null,
+      "inferred_speech_target": {
+        "status": "not_applicable"
+      },
+      "candidate": {
+        "status": "needs_more_information",
+        "text": "共有情報から支援対象を特定できません。熟練者に確認してください。",
+        "evidence_ids": [],
+        "specificity_level": 0
+      },
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "median_processing_ms": 0.11605,
+      "input_basis": "scene-token-integrated/1",
+      "target_correct": false,
+      "specificity_level": 0,
+      "specificity_exact": false,
+      "evidence_complete": false
+    },
+    "D_through_situation": {
+      "input_bytes": 3984,
+      "fact": {
+        "kind": "question",
+        "text": "これが入らない",
+        "part": "magnetic-leg",
+        "target_basis": "current-observed-operation",
+        "count": false,
+        "evidence": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "f0d2fe15b7304c05b18b117f450a7ffc/7",
+          "f0d2fe15b7304c05b18b117f450a7ffc/9"
+        ],
+        "related_failure": {
+          "at_s": 2.25,
+          "event_id": "f0d2fe15b7304c05b18b117f450a7ffc/9",
+          "part": "magnetic-leg",
+          "target_id": "board-slot"
+        },
+        "input_basis": "integrated-token",
+        "detail_available": false
+      },
+      "inferred_speech_target": {
+        "status": "inferred",
+        "value": {
+          "part": "magnetic-leg",
+          "basis": "current-observed-operation",
+          "evidence_ids": [
+            "f0d2fe15b7304c05b18b117f450a7ffc/7"
+          ]
+        },
+        "evidence_ids": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/7"
+        ]
+      },
+      "candidate": {
+        "status": "candidate",
+        "text": "magnetic-legのboard-slotへの取付拒否が記録されています。向きと位置のどちらを確認しますか？",
+        "evidence_ids": [
+          "f0d2fe15b7304c05b18b117f450a7ffc/12",
+          "f0d2fe15b7304c05b18b117f450a7ffc/7",
+          "f0d2fe15b7304c05b18b117f450a7ffc/9"
+        ],
+        "specificity_level": 2
+      },
+      "missing_information": [
+        "detailed_event_history",
+        "evidence_body"
+      ],
+      "median_processing_ms": 0.15885,
+      "input_basis": "scene-token-integrated/1",
+      "target_correct": true,
+      "specificity_level": 2,
+      "specificity_exact": true,
+      "evidence_complete": true
+    },
+    "E_on_demand_detail": {
+      "status": "not_evaluated",
+      "reason": "No explicit detail response/archive is included in this fixture."
+    },
+    "F_all_observations": {
+      "status": "not_evaluated",
+      "reason": "This pc-support source did not provide a complete observation archive."
+    }
+  },
+  "gold_source": {
+    "file": "answers.json",
+    "purpose": "Gold judgments for one synthetic refusal-and-deictic-speech probe. Not an independent holdout."
+  }
+}

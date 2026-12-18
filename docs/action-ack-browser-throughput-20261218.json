@@ -1,0 +1,24 @@
+﻿{
+    "schema":  "local-browser-action-throughput/1",
+    "captured_at":  "2026-12-18",
+    "scenario":  "100 sequential workbench actions",
+    "source":  "Playwright foreground browser -\u003e localhost Python workbench",
+    "execution_mode":  "python_persona_simulation",
+    "requested_spacing_ms":  50,
+    "action_captures":  100,
+    "inter_capture_median_ms":  50,
+    "inter_capture_p95_ms":  55,
+    "interruption_outlier_ms":  44698,
+    "delta_post_count":  100,
+    "delta_post_mean_response_ms":  20.2,
+    "ack_contains_accepted_token_version":  true,
+    "redundant_state_get_between_sequential_actions":  false,
+    "python_tests":  "589/589",
+    "limitations":  [
+                        "one long browser-evaluation interruption outlier; whole-run mean omitted",
+                        "not Unity or Quest",
+                        "not human operation",
+                        "not LAN or WAN network"
+                    ],
+    "raw_event_log":  "SceneTokenLogs/pc-loop-20261218-174251-066524/events.jsonl"
+}

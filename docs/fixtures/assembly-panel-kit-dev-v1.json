@@ -1,0 +1,25 @@
+{
+  "schema": "scene-token-assembly-definition/1",
+  "definition_id": "panel-kit",
+  "version": "dev-1",
+  "frame": "simulated_workbench",
+  "unit": "m",
+  "parts": [
+    {"part":"base-rail","mount":"rail-slot","phase":"install-base-rail","position":[0,0,0],"rotation":[0,0,0,1],"position_tolerance_m":0.004,"rotation_tolerance_deg":2},
+    {"part":"left-panel","mount":"left-slot","phase":"install-left-panel","position":[0,0,0],"rotation":[0,0,0,1],"position_tolerance_m":0.004,"rotation_tolerance_deg":2},
+    {"part":"right-panel","mount":"right-slot","phase":"install-right-panel","position":[0,0,0],"rotation":[0,0,0,1],"position_tolerance_m":0.004,"rotation_tolerance_deg":2},
+    {"part":"cross-brace","mount":"brace-slot","phase":"install-cross-brace","position":[0,0,0],"rotation":[0,0,0,1],"position_tolerance_m":0.004,"rotation_tolerance_deg":2}
+  ],
+  "steps": [
+    {"phase":"install-base-rail","part":"base-rail","mount":"rail-slot"},
+    {"phase":"install-left-panel","part":"left-panel","mount":"left-slot","prerequisites":["install-base-rail"]},
+    {"phase":"install-right-panel","part":"right-panel","mount":"right-slot","prerequisites":["install-base-rail"]},
+    {"phase":"install-cross-brace","part":"cross-brace","mount":"brace-slot","prerequisites":["install-left-panel","install-right-panel"]}
+  ],
+  "mounts": [
+    {"mount":"rail-slot","position":[0,0,0],"rotation":[0,0,0,1]},
+    {"mount":"left-slot","position":[-0.1,0,0],"rotation":[0,0,0,1]},
+    {"mount":"right-slot","position":[0.1,0,0],"rotation":[0,0,0,1]},
+    {"mount":"brace-slot","position":[0,0.1,0],"rotation":[0,0,0,1]}
+  ]
+}

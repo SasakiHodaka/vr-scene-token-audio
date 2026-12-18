@@ -1,0 +1,20 @@
+{
+  "schema": "speech-context-cases/2",
+  "data_origin": "hand-authored synthetic PC development evaluation set; not blind or third-party",
+  "cases": [
+    {"id":"explicit-label","text":"上板が入らない","at_s":4.0,"held_parts":{"magnetic-leg":"s1/e4"},"latest_rejection":null,"expected_part":"upper-board"},
+    {"id":"single-held-part","text":"これが入らない","at_s":4.0,"held_parts":{"magnetic-leg":"s2/e4"},"latest_rejection":null,"expected_part":"magnetic-leg"},
+    {"id":"single-held-part-2","text":"それがはまらない","at_s":4.0,"held_parts":{"upper-board":"s3/e7"},"latest_rejection":null,"expected_part":"upper-board"},
+    {"id":"multiple-held-parts","text":"これが入らない","at_s":4.0,"held_parts":{"magnetic-leg":"s4/e4","upper-board":"s4/e8"},"latest_rejection":null,"expected_part":null},
+    {"id":"recent-rejection","text":"これが入らない","at_s":4.9,"held_parts":{},"latest_rejection":{"part":"magnetic-leg","target_id":"board-slot","event_id":"s5/e7","at_s":1.0},"expected_part":"magnetic-leg"},
+    {"id":"expired-rejection","text":"これが入らない","at_s":6.1,"held_parts":{},"latest_rejection":{"part":"magnetic-leg","target_id":"board-slot","event_id":"s6/e7","at_s":1.0},"expected_part":null},
+    {"id":"deictic-without-attachment-issue","text":"これを見せて","at_s":4.0,"held_parts":{"magnetic-leg":"s7/e4"},"latest_rejection":null,"expected_part":null},
+    {"id":"asr-near-miss-no-deictic","text":"上田が入らない","at_s":4.0,"held_parts":{"magnetic-leg":"s8/e4"},"latest_rejection":null,"expected_part":null},
+    {"id":"explicit-conflicts-with-recent-failure","text":"上板が入らない","at_s":4.0,"held_parts":{},"latest_rejection":{"part":"magnetic-leg","target_id":"board-slot","event_id":"s9/e7","at_s":1.0},"expected_part":"upper-board"},
+    {"id":"future-rejection","text":"これが入らない","at_s":2.0,"held_parts":{},"latest_rejection":{"part":"upper-board","target_id":"leg-socket","event_id":"s10/e8","at_s":3.0},"expected_part":null},
+    {"id":"recent-rejection-synonym","text":"ここが付かない","at_s":4.0,"held_parts":{},"latest_rejection":{"part":"upper-board","target_id":"board-frame","event_id":"s11/e9","at_s":0.0},"expected_part":"upper-board"},
+    {"id":"multiple-explicit-names","text":"脚と上板が入らない","at_s":4.0,"held_parts":{},"latest_rejection":null,"expected_part":null},
+    {"id":"conflicting-recent-rejections","text":"これが入らない","at_s":4.0,"held_parts":{},"latest_rejection":{"part":"upper-board","target_id":"leg-socket","event_id":"s12/e9","at_s":3.0},"recent_rejections":[{"part":"magnetic-leg","target_id":"board-slot","event_id":"s12/e7","at_s":1.0},{"part":"upper-board","target_id":"leg-socket","event_id":"s12/e9","at_s":3.0}],"expected_part":null},
+    {"id":"repeated-rejection-same-part","text":"これが入らない","at_s":4.0,"held_parts":{},"latest_rejection":{"part":"magnetic-leg","target_id":"board-slot","event_id":"s13/e9","at_s":3.0},"recent_rejections":[{"part":"magnetic-leg","target_id":"board-slot","event_id":"s13/e7","at_s":1.0},{"part":"magnetic-leg","target_id":"board-slot","event_id":"s13/e9","at_s":3.0}],"expected_part":"magnetic-leg"}
+  ]
+}

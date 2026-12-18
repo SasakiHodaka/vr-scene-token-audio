@@ -1,0 +1,38 @@
+{
+  "schema": "scene-token-integrated/1",
+  "recorded_token_bytes": null,
+  "canonical_total_bytes": 15878,
+  "top_level_bytes": {
+    "extensions": 719,
+    "identity": 472,
+    "layers": 14305,
+    "schema": 26,
+    "transport": 296
+  },
+  "layer_field_bytes": {
+    "base": {
+      "catalog": 148,
+      "processes": 374,
+      "state": 1917
+    },
+    "history_summary": {
+      "latest_event": 734,
+      "operation_counts": 32,
+      "operation_order": 32,
+      "operation_order_scope": 44
+    },
+    "on_demand_detail": {
+      "events": 736,
+      "evidence": 9248,
+      "references": 32
+    },
+    "situation_dependent": {
+      "failures": 32,
+      "relations": 600,
+      "speech": 32,
+      "stalls": 32,
+      "support": 32
+    }
+  },
+  "measurement": "UTF-8 compact JSON for each subtree; subtree bytes include repeated braces/commas and do not sum exactly to the whole token"
+}

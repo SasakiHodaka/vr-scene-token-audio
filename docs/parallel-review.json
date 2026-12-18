@@ -1,0 +1,7 @@
+﻿[
+  {"id":"information","file":"Tools/scene_token_columns.py","mode":"review","goal":"Check preservation of missing versus null in observation rows."},
+  {"id":"transport","file":"Tools/scene_token_semantic_delivery.py","mode":"review","goal":"Check missing base, order and reconstructed state validation."},
+  {"id":"expert","file":"Tools/expert_replay_3d.py","mode":"review","goal":"Identify unsupported claims about missing coordinates in offline 3D display."},
+  {"id":"forecast","file":"Tools/forecast_pilot.py","mode":"review","goal":"Check feature timestamps and label leakage."},
+  {"id":"integration","after":["information","transport","forecast","expert"],"difficulty":"expert","file":"Tools/run_parallel_pilot.py","mode":"review","goal":"Check that fixed pilot stops on archive mismatch."}
+]

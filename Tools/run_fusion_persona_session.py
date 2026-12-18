@@ -1,9 +1,11 @@
 """Drive a single persistent Fusion Play session over local atomic JSON files."""
 
 import argparse
-from dataclasses import replace
+from dataclasses import asdict, replace
+from json import JSONDecodeError
 import math
 import os
+from random import Random
 import subprocess
 import time
 from pathlib import Path
@@ -11,6 +13,7 @@ from urllib.parse import urlsplit
 
 from fusion_persona_policy import (
     GUIDANCE, Persona, choose_guidance, choose_part, goal_choices, goal_destination, goal_question, matching_ports,
+    point_distance,
 )
 from scene_token_question_projection import project_questions
 from scene_token_model_http import provider_options, request_json
@@ -18,16 +21,27 @@ from unity_observation_pipeline import deliver, encode, load_json, produce, read
 
 
 class PersonaSession:
-    def __init__(self, folder, editor):
+    def __init__(self, folder, editor, delivery_bridge=None, speech_output=None):
         self.folder = folder
         self.editor = editor
         self.sequence = 0
         self.journal = folder.parent / "persona-actions.jsonl"
+        self.delivery_bridge = delivery_bridge
+        self.speech_output = speech_output
         self.session_id = self.wait_for(folder / "ready.json", 120)["sessionId"]
 
     def wait_for(self, path, timeout):
         deadline = time.monotonic() + timeout
+        report_path = self.folder / "report.json"
         while not path.is_file():
+            if path != report_path and report_path.is_file():
+                try:
+                    report = load_json(report_path.read_bytes())
+                except (JSONDecodeError, UnicodeDecodeError):
+                    # Unity writes its report in place. Poll again if the write is still in progress.
+                    report = {}
+                if report.get("state") == "failed":
+                    raise RuntimeError(f"Unity failed while waiting for {path.name}: {report.get('error') or 'see unity.log'}")
             if self.editor.poll() is not None or time.monotonic() >= deadline:
                 raise RuntimeError(f"Unity did not publish {path.name}; see {self.folder.parent / 'unity.log'}")
             time.sleep(.05)
@@ -47,6 +61,8 @@ class PersonaSession:
             raise ValueError("Unity response does not match the request")
         with self.journal.open("ab") as output:
             output.write(encode({"request": request, "result": reply}) + b"\n")
+        if action == "Speak" and self.speech_output is not None:
+            self.speech_output(request, reply)
         return reply
 
     def received_question(self, contract, utterance, *, reply_to=None, model=None):
@@ -58,6 +74,8 @@ class PersonaSession:
         received = deliver(packet, contract, at)
         if received is None:
             return None
+        if self.delivery_bridge is not None:
+            received = self.delivery_bridge(packet, received)
         (self.folder.parent / f"expert-delivery-{utterance}.json").write_bytes(encode(received))
         received_events = [event for token in received["tokens"] for event in token["events"]]
         if reply_to:
@@ -202,10 +220,27 @@ def collaborate(session, contract, *, persona=Persona(), learner=choose_part, ex
             **({"goals_completed_from_unity_callbacks": goal_index, "goal_count": len(goals)} if goals else {})}
 
 
-def model_policies(model, generate=None):
+def point_coordinates(point, field, axes):
+    vector = point.get(field)
+    if vector is None:
+        return None
+    return [round(vector[axis], 4) for axis in axes]
+
+
+def model_policies(model, generate=None, *, compact=False):
     def learner(choices, persona):
         if not choices:
             return None
+        if compact:
+            actions = {str(index): (part, pair) for index, (part, pair) in enumerate(choices.items(), 1)}
+            candidates = []
+            for action, (_, (source, target)) in actions.items():
+                distance = point_distance(source, target)
+                candidates.append({"action": action, "source_xyz_m": point_coordinates(source, "position", "xyz"),
+                                   "distance_m": round(distance, 4) if math.isfinite(distance) else None})
+            reply = model({"instruction": "Choose a visible part. Return one supplied action ID as JSON.",
+                           "goal": persona.goal, "allowed_actions": list(actions), "visible_candidates": candidates})
+            return actions[reply["action"]][0]
         result = model({
             "instruction": "Select a visible part to advance the assembly goal. Return an action ID as JSON.",
             "goal": persona.goal, "visible_candidates": choices, "allowed_actions": list(choices),
@@ -222,11 +257,15 @@ def model_policies(model, generate=None):
         return result["action"]
 
     def ask_question(persona, view):
+        visible_parts = view["visibleParts"]
+        if compact:
+            visible_parts = [{"id": part["id"], "label": part.get("label")}
+                             for part in visible_parts if part["id"] == view["heldPart"]]
         job = {
             "instruction": ("Ask a short question in Japanese about your work in the observed situation. "
                             "Return a JSON object with only the key question."),
             "goal": persona.goal, "held_part_id": view["heldPart"],
-            "visible_parts": view["visibleParts"], "observed_phases": view["phases"],
+            "visible_parts": visible_parts, "observed_phases": view["phases"],
         }
         try:
             reply = generate(job)
@@ -236,6 +275,16 @@ def model_policies(model, generate=None):
         return text.strip() if isinstance(text, str) and text.strip() and len(text) <= 500 else persona.question
 
     def choose_destination(persona, guidance, destinations):
+        if compact:
+            actions = {str(index): point for index, point in enumerate(destinations, 1)}
+            candidates = [{"action": action, "xyz_m": point_coordinates(point, "position", "xyz"),
+                           "rotation_xyzw": point_coordinates(point, "rotation", "xyzw"),
+                           **({"tags": point["tags"], "accepts": point["accepts"]} if persona.connector_knowledge else {})}
+                          for action, point in actions.items()]
+            reply = model({"instruction": "Choose a visible destination or hold. Return a supplied action ID as JSON.",
+                           "goal": persona.goal, "guidance": guidance, "allowed_actions": [*actions, "hold"],
+                           "visible_destinations": candidates})
+            return actions.get(reply["action"])
         choices = {point["id"]: point for point in destinations}
         allowed = list(choices) + ["hold"]
         result = model({
@@ -292,6 +341,7 @@ def evaluate_session(output):
     groups = group_attempts(episodes, attempts)
     targets = [(episode["question"] or {}).get("target") for episode in episodes]
     deliveries = list(output.glob("expert-delivery-*.json"))
+    command_results = [row["result"] for row in actions]
     observed_phases = {}
     phase_transitions = []
     for record in records:
@@ -320,13 +370,22 @@ def evaluate_session(output):
         "phase_transitions": phase_transitions,
         "distinct_parts": len({attempt["objectId"] for attempt in attempts}),
         "question_delivery_json_bytes": sum(path.stat().st_size for path in deliveries),
+        "unity_work_elapsed_s": command_results[-1]["finishedAt"] - command_results[0]["startedAt"],
+        "between_unity_commands_s": sum(
+            current["startedAt"] - previous["finishedAt"]
+            for previous, current in zip(command_results, command_results[1:])
+        ),
         "unity_command_elapsed_s": sum(
-            row["result"]["finishedAt"] - row["result"]["startedAt"] for row in actions
+            result["finishedAt"] - result["startedAt"] for result in command_results
         ),
     }
 
 
-def run(editor, project, output, contract, **policies):
+def run(editor, project, output, contract, *, seed=None, delivery_bridge=None, speech_output=None, **policies):
+    if seed is not None:
+        if "learner" in policies:
+            raise ValueError("Seeded local learner cannot replace an explicit learner policy")
+        policies["learner"] = seeded_learner(seed)
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     folder = output / "unity"
@@ -336,7 +395,7 @@ def run(editor, project, output, contract, **policies):
         "-pcAssemblyProbe", "false", "-pcAssemblyPersona", "-logFile", str(output / "unity.log"),
     ]) as process:
         try:
-            session = PersonaSession(folder, process)
+            session = PersonaSession(folder, process, delivery_bridge, speech_output)
             collaboration = collaborate(session, contract, **policies)
             report = session.wait_for(folder / "report.json", 25)
             if process.wait(timeout=25) or report["state"] != "completed":
@@ -351,12 +410,25 @@ def run(editor, project, output, contract, **policies):
     result, = report["results"]
     summary = {**collaboration, "session_id": session.session_id, "commands": session.sequence,
                "observations": len(records), "tokens": len(packet["tokens"]),
+               "local_learner_seed": seed, "persona": asdict(policies.get("persona", Persona())),
                "attached": result["attachedToRequestedTarget"],
                "progress_before": result["progressBefore"], "progress_after": result["progressAfter"]}
     (output / "token.json").write_bytes(encode(packet))
     (output / "summary.json").write_bytes(encode(summary))
     (output / "evaluation.json").write_bytes(encode(evaluate_session(output)))
     return summary
+
+
+def seeded_learner(seed):
+    """Sample from available parts in a reproducible order for local-policy trials."""
+    random = Random(seed)
+
+    def choose(choices, persona):
+        if persona.goal_connector_tag is not None:
+            return choose_part(choices, persona)
+        return random.choice(sorted(choices)) if choices else None
+
+    return choose
 
 
 if __name__ == "__main__":
@@ -371,11 +443,14 @@ if __name__ == "__main__":
     parser.add_argument("--groq-wait", action="store_true")
     parser.add_argument("--ollama", action="store_true")
     parser.add_argument("--persona", type=Path)
+    parser.add_argument("--seed", type=int, help="Sample visible parts with a seeded local learner")
     args = parser.parse_args()
     if bool(args.model_url) != bool(args.model):
         parser.error("--model-url and --model must be supplied together")
     if (args.groq_free_ledger or args.groq_wait or args.ollama) and not args.model_url:
         parser.error("Provider options require an endpoint and model")
+    if args.seed is not None and args.model_url:
+        parser.error("--seed applies to the local learner policy")
     policies = {}
     if args.persona:
         persona = Persona(**load_json(args.persona.read_bytes()))
@@ -408,10 +483,14 @@ if __name__ == "__main__":
                     stream.write(encode(exchange) + b"\n")
 
         def choose(job):
-            reply = generate(job)
-            if not isinstance(reply, dict) or set(reply) != {"action"} or reply["action"] not in job["allowed_actions"]:
-                raise ValueError("Provider returned an unsupported action")
-            return reply
+            instruction = (job["instruction"] + ' Return exactly one JSON property named "action". '
+                           'Its value must be a string copied from allowed_actions.')
+            for suffix in ("", ' The previous response did not match the required {"action":"..."} shape.'):
+                reply = generate({**job, "instruction": instruction + suffix})
+                if (isinstance(reply, dict) and set(reply) == {"action"} and isinstance(reply["action"], str)
+                        and reply["action"] in job["allowed_actions"]):
+                    return reply
+            raise ValueError("Provider returned an unsupported action after the format retry")
 
-        policies.update(model_policies(choose, generate))
-    print(encode(run(args.editor, args.project, args.output, args.contract, **policies)).decode("utf-8"))
+        policies.update(model_policies(choose, generate, compact=args.groq_free_ledger is not None))
+    print(encode(run(args.editor, args.project, args.output, args.contract, seed=args.seed, **policies)).decode("utf-8"))

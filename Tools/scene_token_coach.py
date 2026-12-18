@@ -17,18 +17,28 @@ CANDIDATES = {
 def snapshot(row, base, history, session, worker, at, sequence, handled):
     dialogue = row.get("dialogue", {})
     observed = dialogue.get("context") or context(row["token"])
+    expected_task = base.get("task")
     target_uncertain = observed["status"] == "ready" and (
-        observed.get("part_id") != base.get("part") or observed.get("process_id") != base["task"]
+        (base.get("part") is not None and observed.get("part_id") != base.get("part"))
+        or (expected_task is not None and observed.get("process_id") != expected_task)
         or not observed.get("part_id") or not observed.get("process_id"))
     available = (list(CANDIDATES) if base["status"] == "guide" and not target_uncertain
                  else ["clarify", "prompt"])
     skill = row.get("skill_assessment") or {}
     preferred = {"novice": "hint", "experienced": "prompt"}.get(skill.get("level"))
+    recommendation = row.get("learned_policy", {}).get("recommendation", {})
+    learned = recommendation.get("action")
+    if recommendation.get("support_needed") != "no" and learned in available:
+        preferred = learned
     if base["status"] == "guide" and not target_uncertain and preferred in available:
         available.remove(preferred)
         available.insert(0, preferred)
     choices = [{"kind": name, "text": CANDIDATES[name]} for name in available]
     proposal = dialogue.get("selection", {})
+    if recommendation.get("support_needed") == "no":
+        proposal = {"action": "hold", "provider_status": "learned-policy"}
+    elif learned in available and not target_uncertain:
+        proposal = {"action": learned, "provider_status": "learned-policy"}
     question = observed.get("utterance_id")
     last_work = next((e for e in reversed(history) if e["kind"] in ("operation", "process")), {})
     revision = sha256(encode([session, worker, question, observed.get("transcript_revision"),
@@ -40,15 +50,18 @@ def snapshot(row, base, history, session, worker, at, sequence, handled):
     return {
         "session_id": session, "worker_id": worker, "version": {"at_s": at, "sequence": sequence},
         "revision": revision, "created_utc": datetime.now(timezone.utc).isoformat(), "handled": handled,
-        "observed": {"task_label": base["task_label"], "phase": base["phase"], "part_label": base.get("part_label"),
-                     "reason": base["reason"], "evidence_ids": base["evidence_ids"]},
+        "observed": {"task_label": base.get("task_label", base.get("task", "Unknown task")),
+                     "phase": base.get("phase", "unconfirmed"), "part_label": base.get("part_label"),
+                     "reason": base.get("reason", "unknown"), "evidence_ids": base.get("evidence_ids", [])},
         "question": observed, "history": history, "skill_assessment": skill or None,
         "confirmation_scope": ({"part": base["part"], "phase": base["task"]}
                                if base.get("part") and base.get("phase") == "started" else {}),
         "navigation": {k: base[k] for k in ("part", "target", "part_position", "target_position", "evidence_ids")
                        if k in base and "direct" in available},
         "candidates": choices, "model_suggestion": {"action": proposal.get("action"),
-                      "status": proposal.get("provider_status"), "source": dialogue.get("model_source")},
+                      "status": proposal.get("provider_status"), "source": (
+                          "learned-policy" if proposal.get("provider_status") == "learned-policy"
+                          else dialogue.get("model_source"))},
     }
 
 
@@ -274,7 +287,7 @@ async function update(){
   }finally{
     el("send").disabled=!ready||view?.read_only||!!pending||!view?.candidates.length;
     el("confirm").disabled=!ready||view?.read_only||!!confirmationPending||!view?.confirmation_scope?.part||el("reply").options.length<2;
-    setTimeout(update,900);
+    setTimeout(update,ready && view?.event_driven ? 250 : 900);
   }
 }
 el("purpose").onchange=showFacts;

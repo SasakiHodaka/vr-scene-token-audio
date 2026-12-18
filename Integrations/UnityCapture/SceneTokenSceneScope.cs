@@ -125,6 +125,7 @@ namespace SceneTokenAudio.Research
                         part_aliases = entry.partAliases ?? Array.Empty<string>(), basis = "verified project catalog + live SDK identities" });
 
                 }
+                if (eventFocusedCapture) eventScopes = scopes.ToArray();
                 var data = new ScopeFile { entities = activities.Select(t => t.entity).Concat(parts.Select(p => p.entity))
                     .Concat(points).OrderBy(p => p.kind).ThenBy(p => p.id).ThenBy(p => p.path).ToArray(), scopes = scopes.ToArray() };
                 string json = JsonUtility.ToJson(data);

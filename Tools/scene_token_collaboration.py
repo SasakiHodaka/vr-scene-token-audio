@@ -1,6 +1,8 @@
 """Export and validate the v1 collaboration envelope from Unity capture Tokens."""
 
 import argparse
+from hashlib import sha256
+from math import ceil
 import re
 from pathlib import Path
 
@@ -8,6 +10,18 @@ from unity_observation_pipeline import TOKEN, encode, load_json, number
 
 SCHEMA = "scene-token-collaboration/1"
 REFERENCE_KINDS = {"support_history", "prior_observations", "work_catalog"}
+
+
+def token_id(meta):
+    return sha256(encode([meta["session_id"], meta["clock_id"], meta["update_sequence"]])).hexdigest()
+
+
+def consecutive_updates(current, previous):
+    sequence = current.get("update_sequence")
+    before = previous.get("update_sequence")
+    if sequence is None or before is None:
+        return sequence is before is None and current["index"] == previous["index"] + 1
+    return sequence == before + 1 and current["index"] >= previous["index"]
 
 
 def validate(token):
@@ -18,6 +32,15 @@ def validate(token):
     end = meta["at_s"]
     if not number(end) or end < 0:
         raise ValueError("Invalid token boundary")
+    event_update = "update_sequence" in meta or "token_id" in meta
+    if event_update:
+        sequence = meta.get("update_sequence")
+        events = token["events"]
+        if (type(sequence) is not int or sequence < 1 or meta.get("token_id") != token_id(meta)
+                or not events or events[-1]["sequence"] != meta["last_sequence"]
+                or any(right["sequence"] != left["sequence"] + 1
+                       for left, right in zip(events, events[1:]))):
+            raise ValueError("Invalid event update identity or observation span")
     index = {}
     sequences = {}
     for row in [*token["events"], *meta["evidence"].values()]:
@@ -36,6 +59,11 @@ def validate(token):
     event_sequences = [row["sequence"] for row in token["events"]]
     if event_sequences != sorted(set(event_sequences)):
         raise ValueError("Events must be ordered and unique")
+    if event_update:
+        times = [row["observed_at_s"] for row in token["events"]]
+        if (times != sorted(times) or end not in (times[-1], meta["index"])
+                or ceil(times[-1]) != meta["index"]):
+            raise ValueError("Event update has an invalid observation cutoff")
     for group in (*token["state"].values(), token["relations"]):
         for cell in group.values():
             at = cell["observed_at_s"]
@@ -79,6 +107,10 @@ def export_frame(packet, frame, references=()):
         "relations": snapshot["relations"],
         "references": list(references),
     }
+    if "update_sequence" in frame:
+        meta = token["metadata"]
+        meta["update_sequence"] = frame["update_sequence"]
+        meta["token_id"] = token_id(meta)
     validate(token)
     return token
 
@@ -88,6 +120,7 @@ def unity_frame(token):
     meta = token["metadata"]
     return {
         "index": meta["index"], "at_s": meta["at_s"], "events": token["events"],
+        **({"update_sequence": meta["update_sequence"]} if "update_sequence" in meta else {}),
         "snapshot": {
             "state_end": token["state"]["entities"], "process_states": token["state"]["processes"],
             "relations": token["relations"], "evidence": meta["evidence"],

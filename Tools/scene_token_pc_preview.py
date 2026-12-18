@@ -20,12 +20,12 @@ def evidence_detail(receiver, event_id):
     return f"<details><summary><code>{escape(event_id)}</code></summary><pre>{content}</pre></details>"
 
 
-def render_preview(receiver, stale_after_s, *, live_history=None, comparison=False):
+def render_preview(receiver, stale_after_s, *, live_history=None, comparison=False, skipped_updates=()):
     def row(*cells):
         return "<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>"
 
     gap = receiver.snapshot["observation_gap"]
-    missing = (sorted(set(range(receiver.at + 1)) - {t["index"] for t in receiver.tokens})
+    missing = (sorted(set(range(receiver.tokens[-1]["index"] + 1)) - {t["index"] for t in receiver.tokens})
                if live_history is None else [])
     # Age is relative to the saved replay cursor, not the wall clock.
     def freshness(at):
@@ -94,6 +94,9 @@ def render_preview(receiver, stale_after_s, *, live_history=None, comparison=Fal
         if skipped:
             ranges = ", ".join(str(a) if a == b else f"{a}–{b}" for a, b in skipped)
             notices.append(f"受理時に飛んだ区間：{ranges}。")
+    if skipped_updates:
+        ranges = ", ".join(str(a) if a == b else f"{a}–{b}" for a, b in skipped_updates)
+        notices.append(f"未受信の更新 {ranges}。操作履歴に欠落があります。")
     connections = []
     for state_key in sorted(receiver.snapshot["state_end"]):
         domain, object_id, field = json.loads(state_key)

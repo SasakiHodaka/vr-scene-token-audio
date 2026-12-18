@@ -22,9 +22,30 @@ def valid_preview_secret(secret):
     return len(secret) >= 16 and all(33 <= ord(ch) <= 126 for ch in secret)
 
 
+def asr_backend():
+    backend = os.environ.get("SCENE_TOKEN_ASR_BACKEND", "windows").strip().lower()
+    if backend in ("windows", "windows-speech"):
+        return "windows"
+    if backend in ("whisper.cpp", "whisper-cpp"):
+        return "whisper.cpp"
+    raise ValueError("SCENE_TOKEN_ASR_BACKEND must be windows or whisper.cpp")
+
+
 def asr_command(culture):
-    return ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-            str(TOOLS / "Invoke-SceneTokenWindowsAsr.ps1"), "-Culture", culture]
+    backend = asr_backend()
+    if backend == "windows":
+        return ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                str(TOOLS / "Invoke-SceneTokenWindowsAsr.ps1"), "-Culture", culture]
+    if backend == "whisper.cpp":
+        cli = os.environ.get("SCENE_TOKEN_WHISPER_CPP", "").strip()
+        model = os.environ.get("SCENE_TOKEN_WHISPER_MODEL", "").strip()
+        if not cli or not model:
+            raise ValueError("Set SCENE_TOKEN_WHISPER_CPP and SCENE_TOKEN_WHISPER_MODEL for whisper.cpp")
+        language = "ja" if culture.lower().startswith("ja") else culture.split("-")[0].lower()
+        return ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                str(TOOLS / "Invoke-SceneTokenWhisperCppAsr.ps1"), "-CliPath", cli,
+                "-ModelPath", model, "-Language", language]
+    raise AssertionError("Unhandled ASR backend")
 
 
 def integration_preflight(args, env):
@@ -136,6 +157,10 @@ def commands(args, records, env, worker_id):
                      "--coach", "--dialogue", args.dialogue, "--worker-id", worker_id)
     if args.learned_policy:
         support.extend(["--learned-policy", str(args.learned_policy)])
+    if getattr(args, "event_driven", False):
+        support.append("--event-driven")
+    if getattr(args, "learner_id", None):
+        support.extend(["--learner-id", args.learner_id])
     if args.model:
         support.extend(["--model-source", args.model, "--model-command", *python(
             "scene_token_model_http.py", "--url", args.model_url, "--model", args.model)])
@@ -263,6 +288,8 @@ def main():
     parser.add_argument("--model-url")
     parser.add_argument("--model")
     parser.add_argument("--learned-policy", type=Path)
+    parser.add_argument("--learner-id", help="Stable learner pseudonym")
+    parser.add_argument("--event-driven", action="store_true", help="Evaluate work events without waiting for the next window")
     args = parser.parse_args()
     if args.check_only:
         report = integration_preflight(args, os.environ)

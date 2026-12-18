@@ -26,6 +26,11 @@ def present(value):
     return isinstance(value,str) and value.strip() and value not in ('unknown','not_applicable')
 
 
+def normalize_target_id(value):
+    """Return a target identifier only when the observation actually provides one."""
+    return value if present(value) else None
+
+
 def status_mapping(detail):
     match=re.search(r'(?:^|;)status=([^;]+)',detail or '')
     return {'ReadyToStart':'not_started','Started':'started','Succeeded':'completed'}.get(match.group(1)) if match else None
@@ -221,6 +226,8 @@ def reduce(snapshot,e,meta):
         cell('audio',utterance,'transcript',{'text':transcript,'actor_id':actor,
              'start_s':started.get('audio_at_s', started['observed_at_s']),
              'end_s':ended.get('audio_at_s', ended['observed_at_s']),
+             'marker_time_basis':'observation_event_clock',
+             'audio_capture_interval':e.get('audio_capture_interval'),
              'source':e['source'],'audio_sha256':e.get('source_event_id')})
     elif kind=='native' and e.get('action')=='speech_transcript_corrected':
         actor, utterance, text = e.get('actor_id'), e.get('utterance_id'), e.get('evidence_note')
@@ -307,8 +314,12 @@ def reduce(snapshot,e,meta):
             if previous and (previous['kind'],previous['source'])!=(e['relation_kind'],e['subject_id']):
                 raise ValueError('Changed relation identity')
         update={'event_id':eid,'action':action,'relation_id':rid}
-        if action!='retract':update.update(kind=e['relation_kind'],source=e['subject_id'],
-            target=e.get('target_id') if e.get('known') is True and present(e.get('target_id')) else None)
+        if action!='retract':
+            expiry = e.get('valid_until_s')
+            if expiry is not None and (not number(expiry) or expiry <= e['observed_at_s']):
+                raise ValueError('Relation expiry must follow its observation')
+            update.update(kind=e['relation_kind'], source=e['subject_id'], valid_until_s=expiry,
+                          target=e.get('target_id') if e.get('known') is True and present(e.get('target_id')) else None)
         apply_relation(snapshot,update,at,meta)
         edges=[r for r in snapshot['relations'].values() if r['kind']=='requires' and not r['retracted']]
         def visit(node,path):
@@ -354,6 +365,12 @@ class ObservationTokenBuilder:
 
 
 def produce(records,config):
+    # A blank/sentinel target is unavailable evidence, not an observed target ID.
+    # Normalize on the producer boundary so every event kind and evidence view agrees.
+    records = [copy.deepcopy(event) for event in records]
+    for event in records:
+        if 'target_id' in event:
+            event['target_id'] = normalize_target_id(event['target_id'])
     builder=ObservationTokenBuilder(records[0],config)
     events_by_frame={}
     for e in records:
@@ -414,6 +431,9 @@ class Receiver:
         self.snapshot=self.tokens[-1]['snapshot']
         self.ready=not self.snapshot['observation_gap']
         self.complete=indices==list(range(self.at+1))
+        if 'update_sequence' in self.tokens[-1]:
+            self.complete = False
+            self.at = self.tokens[-1]['at_s']
         self.evidence={e['event_id']:e for t in self.tokens for e in t['events']}
         self.evidence.update(self.snapshot['evidence'])
         self.evidence['catalog-declaration']={'basis':self.meta['catalog_basis']}

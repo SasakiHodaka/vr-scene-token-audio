@@ -1,0 +1,47 @@
+[
+  {
+    "id":"order-history-ablation-development-pilot",
+    "kind":"python",
+    "script":"Tools/research_task_order_ablation.py"
+  },
+  {
+    "id":"hierarchical-token-frequency-sweep-development",
+    "kind":"python",
+    "script":"Tools/research_task_hierarchical_sweep.py"
+  },
+  {
+    "id":"situation-based-token-adaptation-holdout",
+    "kind":"python",
+    "script":"Tools/research_task_situation_adaptation.py"
+  },
+  {
+    "id":"f2-item-selection-holdout",
+    "kind":"python",
+    "script":"Tools/research_task_f2_holdout.py"
+  },
+  {
+    "id":"f2-item-order-spine-final-holdout",
+    "kind":"python",
+    "script":"Tools/research_task_f2_final_holdout.py"
+  },
+  {
+    "id":"f2-local-http-composition-probe",
+    "kind":"python",
+    "script":"Tools/research_task_f2_http_probe.py"
+  },
+  {
+    "id":"scene-token-purpose-matrix",
+    "context":["RESEARCH.md","DESIGN.md","docs/placement-results.md","docs/placement-plan.md"],
+    "prompt":"Read these research notes and produce a concise evidence-based matrix mapping each Scene Token field to state restoration, work-sequence understanding, stall detection, support decisions, and speech grounding. Mark each claim as experimentally supported, design hypothesis, or untested. Identify the smallest next independent PC experiment that could falsify the current information-selection claim."
+  },
+  {
+    "id":"receiver-reliability-review",
+    "context":["docs/pc-recovery.md","docs/recovery-benchmark.md","docs/receiver-unity.md","ISSUES.md"],
+    "prompt":"Review the recorded receiver and recovery evidence. Separate current-state reconstruction, event-history recovery, and Unity display evidence. Identify one concrete failure case not covered by the tests and specify a minimal reproducible fault-injection experiment with expected results."
+  },
+  {
+    "id":"scene-token-next-protocol",
+    "context":["HANDOFF.md","TASKS.md","RESULTS.md"],
+    "prompt":"Draft the next Scene Token research protocol using only existing repository evidence. Fix one hypothesis, input split, primary metric, failure labels, stop condition, and exact artifact paths. Do not claim human or Quest validity. Save the proposal as a concise response for the automatic run report."
+  }
+]

@@ -122,7 +122,8 @@ namespace SceneTokenPcAutomation
                 {
                     string id = index.ToString("D3");
                     string request = Path.Combine(outputPath, "request-" + id + ".json");
-                    yield return WaitFor(() => File.Exists(request), 45, "persona request " + id);
+                    // A model decision can include two quota waits and HTTP calls after a format retry.
+                    yield return WaitFor(() => File.Exists(request), 180, "persona request " + id);
                     var command = JsonUtility.FromJson<PersonaCommand>(File.ReadAllText(request));
                     if (command == null || command.id != id) throw new InvalidOperationException("Invalid persona command ID");
                     var answer = new PersonaResult {

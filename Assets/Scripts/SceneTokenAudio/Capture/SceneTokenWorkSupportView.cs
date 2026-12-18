@@ -13,13 +13,15 @@ namespace SceneTokenAudio.Capture
         public sealed class Message
         {
             public string schema, worker_id, session_id, clock_id, support_id, created_utc, status, reason;
+            public string coordinate_frame;
             public string task_label, part_label, target_label, phase;
             public string dialogue_action, dialogue_text;
             public string[] evidence_ids;
             public double at_s;
             public long sequence;
-            public bool has_positions;
-            public Vector3 part_position, target_position;
+            public bool has_positions, has_part_origin_target, has_rotations;
+            public Vector3 part_position, target_position, part_origin_target;
+            public Quaternion part_rotation, target_rotation;
         }
 
         [Serializable]
@@ -42,7 +44,7 @@ namespace SceneTokenAudio.Capture
         float nextRead;
         GameObject content;
         TextMesh text;
-        LineRenderer partRing, targetRing, arrow;
+        LineRenderer partRing, targetRing, partGoalRing, arrow, rotationArc;
         Material material;
         Font displayFont;
         Message displayed;
@@ -56,13 +58,24 @@ namespace SceneTokenAudio.Capture
                 && !string.IsNullOrEmpty(message.support_id) && message.sequence > 0
                 && (message.status == "hold" || message.status == "complete" || message.status == "guide")
                 && (message.status != "guide" || message.has_positions && message.evidence_ids != null && message.evidence_ids.Length > 0
-                    && Finite(message.part_position) && Finite(message.target_position))
+                    && Finite(message.part_position) && Finite(message.target_position)
+                    && (!message.has_part_origin_target || Finite(message.part_origin_target))
+                    && (!message.has_rotations || Valid(message.part_rotation) && Valid(message.target_rotation)))
                 && DateTimeOffset.TryParse(message.created_utc, CultureInfo.InvariantCulture, DateTimeStyles.None, out var created)
                 && (now - created).TotalSeconds >= -1 && (now - created).TotalSeconds <= 3;
         }
 
         static bool Finite(Vector3 value) =>
             float.IsFinite(value.x) && float.IsFinite(value.y) && float.IsFinite(value.z);
+
+        static bool Valid(Quaternion value)
+        {
+            if (!float.IsFinite(value.x) || !float.IsFinite(value.y)
+                || !float.IsFinite(value.z) || !float.IsFinite(value.w)) return false;
+            double normSquared = (double)value.x * value.x + (double)value.y * value.y
+                + (double)value.z * value.z + (double)value.w * value.w;
+            return normSquared >= .5 && normSquared <= 1.5;
+        }
 
         void Update()
         {
@@ -119,7 +132,9 @@ namespace SceneTokenAudio.Capture
             }
             if (!IsCurrent(message, activeSession, DateTimeOffset.UtcNow)
                 || message.sequence > recorder.Count || !double.IsFinite(message.at_s)
-                || recorder.ElapsedSeconds - message.at_s > 3 || message.at_s > recorder.ElapsedSeconds + 1
+                || (message.worker_id == "pc-loop" ? message.sequence != recorder.Count
+                    : recorder.ElapsedSeconds - message.at_s > 3)
+                || message.at_s > recorder.ElapsedSeconds + 1
                 || (lastAccepted != null && (message.sequence < lastAccepted.sequence ||
                     message.sequence == lastAccepted.sequence && message.at_s < lastAccepted.at_s)))
             { Clear("support-unavailable"); return; }
@@ -137,24 +152,52 @@ namespace SceneTokenAudio.Capture
             content.SetActive(true);
             bool guide = message.status == "guide";
             partRing.enabled = targetRing.enabled = arrow.enabled = guide;
+            partGoalRing.enabled = guide && message.has_part_origin_target;
+            rotationArc.enabled = guide && message.has_rotations;
+            var partGoalPosition = message.has_part_origin_target ? message.part_origin_target : message.target_position;
             if (guide)
             {
                 DrawRing(partRing, message.part_position, .075f);
                 DrawRing(targetRing, message.target_position, .045f);
+                if (message.has_part_origin_target) DrawRing(partGoalRing, message.part_origin_target, .06f);
                 Vector3 from = message.part_position + Vector3.up * .04f;
-                Vector3 to = message.target_position + Vector3.up * .04f;
+                Vector3 to = partGoalPosition + Vector3.up * .04f;
                 Vector3 back = (from - to).normalized;
                 Vector3 wing = Vector3.Cross(back, Vector3.up).normalized * .025f;
                 if (wing.sqrMagnitude < .00001f) wing = Vector3.right * .025f;
                 Vector3 basePoint = to + back * .06f;
                 arrow.SetPositions(new[] { from, to, basePoint + wing, to, basePoint - wing });
+                if (message.has_rotations)
+                {
+                    var delta = (message.target_rotation.normalized * Quaternion.Inverse(message.part_rotation.normalized)).normalized;
+                    if (delta.w < 0f) delta = new Quaternion(-delta.x, -delta.y, -delta.z, -delta.w);
+                    delta.ToAngleAxis(out var angle, out var axis);
+                    if (axis.sqrMagnitude < .00001f) axis = Vector3.up;
+                    var tangent = Vector3.Cross(axis.normalized, Vector3.up);
+                    if (tangent.sqrMagnitude < .00001f) tangent = Vector3.right;
+                    tangent.Normalize();
+                    for (int i = 0; i < rotationArc.positionCount; i++)
+                    {
+                        float fraction = i / (float)(rotationArc.positionCount - 1);
+                        rotationArc.SetPosition(i, message.part_position + Quaternion.AngleAxis(angle * fraction, axis.normalized) * tangent * .07f);
+                    }
+                }
             }
+            var movement = partGoalPosition - message.part_position;
+            var movementLabel = "Move " + movement.magnitude.ToString("F3", CultureInfo.InvariantCulture)
+                + " m (X " + SignedMeters(movement.x) + ", Y " + SignedMeters(movement.y)
+                + ", Z " + SignedMeters(movement.z) + ")";
             text.text = message.task_label + "  |  " + (message.phase ?? "unconfirmed") + "\n"
                 + (guide ? message.part_label + "  →  " + message.target_label
+                        + "\n" + movementLabel + (string.IsNullOrEmpty(message.coordinate_frame) ? "" : " [" + message.coordinate_frame + "]")
+                        + (message.has_rotations ? "\nRotate " + Mathf.Abs(Quaternion.Angle(message.part_rotation, message.target_rotation)).ToString("F0") + "°" : "")
                         + (string.IsNullOrEmpty(message.dialogue_text) ? "" : "\n" + message.dialogue_text)
                     : message.status == "complete" ? "Step complete"
                     : message.dialogue_action == "status" && !string.IsNullOrEmpty(message.part_label)
                         ? message.part_label + "\n" + message.dialogue_text
+                    : !string.IsNullOrEmpty(message.part_label)
+                        ? message.part_label + (string.IsNullOrEmpty(message.target_label) ? "" : " → " + message.target_label)
+                            + "\n" + (message.dialogue_text ?? "")
                     : message.dialogue_text ?? ("Confirm: " + message.reason));
             displayed = message;
             DisplayedSupportId = message.support_id;
@@ -172,7 +215,9 @@ namespace SceneTokenAudio.Capture
             material = new Material(shader);
             partRing = CreateLine("Observed part", 32, true, new Color(.1f, .8f, 1f));
             targetRing = CreateLine("Observed socket", 32, true, new Color(1f, .8f, .1f));
+            partGoalRing = CreateLine("Part target origin", 32, true, new Color(.4f, 1f, .55f));
             arrow = CreateLine("Socket direction", 5, false, new Color(1f, .8f, .1f));
+            rotationArc = CreateLine("Rotation correction", 25, false, new Color(.7f, .45f, 1f));
             var label = new GameObject("Current step");
             label.transform.SetParent(content.transform, false);
             text = label.AddComponent<TextMesh>();
@@ -222,6 +267,8 @@ namespace SceneTokenAudio.Capture
             }
         }
 
+        static string SignedMeters(float value) => value.ToString("+0.000;-0.000;0.000", CultureInfo.InvariantCulture) + " m";
+
         void Record(Message message, string kind, string reason)
         {
             try
@@ -231,7 +278,7 @@ namespace SceneTokenAudio.Capture
                 {
                     session_id = message.session_id, clock_id = message.clock_id, support_id = message.support_id,
                     event_type = kind, status = message.status, reason = reason, evidence_ids = message.evidence_ids,
-                    method = message.status == "guide" ? "world_text_rings_and_arrow" : "world_text",
+                    method = message.status == "guide" ? "world_text_position_rotation_and_arrow" : "world_text",
                     displayed_text = text ? text.text : null, dialogue_action = message.dialogue_action,
                     displayed_utc = DateTimeOffset.UtcNow.ToString("o"),
                     unity_displayed_at_s = recorder.ElapsedSeconds, token_at_s = message.at_s,

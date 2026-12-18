@@ -15,11 +15,15 @@ class Step:
     name: str
     mount: str
     mount_name: str
+    prerequisites: tuple = ()
+    alternatives: tuple = ()
+    repeatable: bool = False
 
 
 STEPS = (
     Step("landing-leg", "magnetic-leg", "磁石付き脚", "leg-socket", "機体下の脚用取付口"),
-    Step("upper-board", "upper-board", "上部基板", "board-slot", "機体上の基板用スロット"),
+    Step("upper-board", "upper-board", "上部基板", "board-slot", "機体上の基板用スロット",
+         prerequisites=("landing-leg",)),
 )
 
 
@@ -41,9 +45,15 @@ GUIDANCE = {
 }
 
 
+def completed_phases_for(steps, installed):
+    return {step.phase for step in steps
+            if installed.get(step.part) in (step.mount, *getattr(step, "alternatives", ()))}
+
+
 class Workbench:
-    def __init__(self, session):
+    def __init__(self, session, steps=STEPS):
         self.session = session
+        self.steps = tuple(steps)
         self.observations = []
         self.phase_index = 0
         self.held = None
@@ -83,21 +93,32 @@ class Workbench:
         self.emit("operation", action="grab", actor_id="learner", object_id=part)
 
     def try_mount(self, target):
-        step = STEPS[self.phase_index]
-        if self.held != step.part:
+        completed = completed_phases_for(self.steps, self.installed)
+        ready = [step for step in self.steps
+                 if (step.phase not in completed or getattr(step, "repeatable", False))
+                 and set(getattr(step, "prerequisites", ())) <= completed]
+        step = next((candidate for candidate in ready
+                     if candidate.part == self.held
+                     and target in (candidate.mount, *getattr(candidate, "alternatives", ()))), None)
+        if self.held is None:
             raise ValueError("Current step requires the learner to hold its part")
-        mount_index = next(i for i, candidate in enumerate(STEPS) if candidate.mount == target)
+        mount_index = next((i for i, candidate in enumerate(self.steps)
+                            if target in (candidate.mount, *getattr(candidate, "alternatives", ()))), 0)
         approach_id = self.pose(mount_index, 0, 0, object_id=self.held)
-        accepted = target == step.mount
+        expected = next((candidate for candidate in ready if candidate.part == self.held), None)
+        accepted = step is not None
         if accepted:
             self.emit("operation", action="attach", actor_id="learner",
-                      object_id=step.part, target_id=target)
-            self.installed[step.part] = target
-            self.emit("operation", action="release", actor_id="learner", object_id=step.part)
+                      object_id=expected.part, target_id=target)
+            self.installed[expected.part] = target
+            self.emit("operation", action="release", actor_id="learner", object_id=expected.part)
             self.held = None
             self.process(step, "completed")
-            self.phase_index += 1
-        return dict(approach_event_id=approach_id, part=step.part, target=target, accepted=accepted)
+            self.phase_index = sum(1 for item in self.steps
+                                   if item.phase in completed_phases_for(self.steps, self.installed))
+        return dict(approach_event_id=approach_id,
+                    part=expected.part if expected else self.held,
+                    target=target, accepted=accepted)
 
 def simulate(seed, learner_name, guidance):
     rng = Random(seed)

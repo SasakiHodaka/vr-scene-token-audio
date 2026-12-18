@@ -4,7 +4,9 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Linq;
 using System.Collections;
+using System.Collections.Generic;
 using SceneTokenAudio.Capture;
+using SceneTokenAudio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -338,6 +340,15 @@ namespace SceneTokenAudio.Research
         float nextPose;
         float nextDetailedPose;
         public bool captureDetailedPoses;
+        readonly Dictionary<(string, string), Vector3> eventPositions = new();
+        readonly Dictionary<(string, string), Quaternion> eventRotations = new();
+        readonly HashSet<string> activeEventPhases = new();
+        readonly HashSet<(string, string)> nearTargets = new();
+        LiveScope[] eventScopes = Array.Empty<LiveScope>();
+        double lastWorkAt;
+        bool stalled;
+        [Tooltip("Monitor locally and record initial state and meaningful changes as events.")]
+        public bool eventFocusedCapture;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void InstallInCaptureScene()
@@ -363,6 +374,8 @@ namespace SceneTokenAudio.Research
                     adapter.showManualMarkers = true;
                     const string experiment = "SceneToken.Experiment.";
                     adapter.sceneTrial = assessment || education;
+                    adapter.eventFocusedCapture = adapter.executionMode == "unity_runtime_unverified"
+                        && UnityEditor.EditorPrefs.GetBool(experiment + "EventDriven", false);
                     adapter.automaticAudio = true;
                     adapter.finishOnWorkflowCompletion = adapter.automaticAudio;
                     if (adapter.automaticAudio)
@@ -432,7 +445,15 @@ namespace SceneTokenAudio.Research
         public void Begin()
         {
             captureEnabled = true;
-            if (!observations.Recording) observations.Begin(executionMode: executionMode,
+            if (observations.Recording) return;
+            eventPositions.Clear();
+            eventRotations.Clear();
+            activeEventPhases.Clear();
+            nearTargets.Clear();
+            eventScopes = Array.Empty<LiveScope>();
+            lastWorkAt = 0;
+            stalled = false;
+            observations.Begin(executionMode: executionMode,
                 supportCondition: trialCondition == TrialCondition.Proposed ? "proposed"
                     : trialCondition == TrialCondition.Baseline ? "baseline" : "none");
         }
@@ -444,6 +465,8 @@ namespace SceneTokenAudio.Research
             if (!support) support = gameObject.AddComponent<SceneTokenWorkSupportView>();
             support.recorder = observations;
             supportView = support;
+            var receiver = GetComponent<PcReceiverView>();
+            if (receiver) receiver.recorder = observations;
             if (finishOnWorkflowCompletion) ReadSceneCatalog();
             if (trialCondition == TrialCondition.Proposed)
                 support.WaitingInstruction = sceneCatalog?.entries?.Length > 0
@@ -544,12 +567,28 @@ namespace SceneTokenAudio.Research
                 string action = item.eventKind == "grab_confirmed" ? "grab" : item.eventKind == "release_observed" ? "release" :
                     item.eventKind == "attachment_registered" ? "attach" : item.eventKind == "attachment_unregistered" ? "detach" : null;
                 if (action != null && Present(item.objectId))
+                {
+                    if (eventFocusedCapture) NoteWork();
                     observations.Operation(action, item.objectId, action == "grab" &&
                         (item.actorEvidence == "grabber_callback_identity" || item.actorEvidence == "grabber_state_authority") ? item.actorId : null,
                         item.targetId, item.eventId);
+                    if (eventFocusedCapture && action == "attach" && Present(item.targetId))
+                    {
+                        var scope = EventScope(item.objectId);
+                        if (scope != null && scope.target != item.targetId)
+                            RecordCaptureEvent("attachment_unexpected", "declared_target_mismatch", item.objectId,
+                                note: scope.target, targetId: item.targetId, processId: scope.task);
+                    }
+                }
                 if ((item.eventKind == "activity_snapshot" || item.eventKind == "activity_status_changed") && Present(item.taskId))
                 {
                     var phase = PhaseState(item.evidenceDetail);
+                    if (eventFocusedCapture)
+                    {
+                        bool changed = phase == "started" ? activeEventPhases.Add(item.taskId)
+                            : activeEventPhases.Remove(item.taskId);
+                        if (changed) NoteWork();
+                    }
                     observations.Process(item.taskId, phase, "learner_activity_tracker", item.eventId, item.evidenceDetail);
                     if (finishOnWorkflowCompletion && phase == "started") observedActive.Add(item.taskId);
                     if (finishOnWorkflowCompletion && phase == "completed" && finalActivities.Contains(item.taskId) && observedActive.Contains(item.taskId))
@@ -572,7 +611,7 @@ namespace SceneTokenAudio.Research
             if (assembly && Application.isEditor) UpdateXrControls();
             UpdateAudio();
             if (!captureEnabled || !observations || !observations.Recording || Time.unscaledTime < nextPose) return;
-            nextPose = Time.unscaledTime + (trialCondition == TrialCondition.None ? 1f : .25f);
+            nextPose = Time.unscaledTime + (eventFocusedCapture ? .1f : trialCondition == TrialCondition.None ? 1f : .25f);
             bool details = captureDetailedPoses && Time.unscaledTime >= nextDetailedPose;
             if (details) nextDetailedPose = Time.unscaledTime + 1f;
             var bridges = FindObjectsByType<DroneAssemblyEventBridge>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
@@ -580,16 +619,26 @@ namespace SceneTokenAudio.Research
             foreach (var bridge in bridges)
                 if (bridge.recorder == assembly && bridge.networkGrabbable && bridge.partIdentity && Present(bridge.partIdentity.entityId))
                 {
+                    if (eventFocusedCapture)
+                    {
+                        ObserveSpatialChange(bridge.partIdentity.entityId, "object", bridge.transform, "unity_part");
+                        continue;
+                    }
                     observations.Pose(bridge.partIdentity.entityId, "object", bridge.transform.position, buffer: true);
                     if (details) observations.Orientation(bridge.partIdentity.entityId, "object",
                         bridge.transform.rotation, "unity_part_orientation", buffer: true);
                 }
             var points = bridges.Where(b => b.recorder == assembly)
                 .SelectMany(b => b.attachmentPoints ?? Array.Empty<Component>()).Where(p => p).Distinct()
-                .GroupBy(DroneAssemblyEventBridge.Identity);
+                .GroupBy(DroneAssemblyEventBridge.Identity).ToArray();
             foreach (var point in points)
                 if (Present(point.Key) && point.Select(p => p.transform).Distinct().Count() == 1)
                 {
+                    if (eventFocusedCapture)
+                    {
+                        ObserveSpatialChange(point.Key, "object", point.First().transform, "attachment_point");
+                        continue;
+                    }
                     observations.Pose(point.Key, "object", point.First().transform.position, "attachment_point_pose", buffer: true);
                     if (details) observations.Orientation(point.Key, "object",
                         point.First().transform.rotation, "attachment_point_orientation", buffer: true);
@@ -597,10 +646,27 @@ namespace SceneTokenAudio.Research
             foreach (var collector in GetComponentsInChildren<SceneStateCollector>())
                 if (collector.sourceTransform && Present(collector.sourceId))
                 {
+                    if (eventFocusedCapture)
+                    {
+                        ObserveSpatialChange(collector.sourceId, "actor", collector.sourceTransform, "tracked_head");
+                        continue;
+                    }
                     observations.Pose(collector.sourceId, "actor", collector.sourceTransform.position, "tracked_head_pose", buffer: true);
                     if (details) observations.Orientation(collector.sourceId, "actor",
                         collector.sourceTransform.rotation, "head_transform_orientation", buffer: true);
                 }
+            if (eventFocusedCapture)
+            {
+                ObserveApproach(bridges, points);
+                if (!stalled && activeEventPhases.Count != 0 && observations.ElapsedSeconds - lastWorkAt >= 10)
+                {
+                    stalled = true;
+                    RecordCaptureEvent("work_stalled", "elapsed_since_sdk_work",
+                        note: (observations.ElapsedSeconds - lastWorkAt).ToString("F3", CultureInfo.InvariantCulture),
+                        processId: activeEventPhases.Count == 1 ? activeEventPhases.First() : null);
+                }
+                return;
+            }
             if (details)
             {
                 CaptureHand(UnityEngine.XR.XRNode.LeftHand, "left");
@@ -608,6 +674,81 @@ namespace SceneTokenAudio.Research
             }
             observations.Flush();
         }
+        void ObserveSpatialChange(string id, string category, Transform subject, string source)
+        {
+            var identity = (category, id);
+            var position = subject.position;
+            var rotation = subject.rotation;
+            bool initial = !eventPositions.TryGetValue(identity, out var lastPosition);
+            bool moved = initial || (position - lastPosition).sqrMagnitude >= .05f * .05f;
+            bool rotated = initial || Quaternion.Angle(eventRotations[identity], rotation) >= 10f;
+            if (!moved && !rotated) return;
+
+            if (moved)
+            {
+                observations.Pose(id, category, position, source + "_pose", buffer: true);
+                eventPositions[identity] = position;
+            }
+            if (rotated)
+            {
+                observations.Orientation(id, category, rotation, source + "_orientation", buffer: true);
+                eventRotations[identity] = rotation;
+            }
+            bool actor = category == "actor";
+            string action = initial ? "spatial_initialized" : moved
+                ? (actor ? "head_moved" : "part_moved")
+                : (actor ? "head_direction_changed" : "part_rotated");
+            RecordCaptureEvent(action, "pose_threshold", actor ? null : id, actor ? id : null);
+        }
+
+        LiveScope EventScope(string part)
+        {
+            var matches = eventScopes.Where(scope => scope.part == part && activeEventPhases.Contains(scope.task))
+                .Take(2).ToArray();
+            return matches.Length == 1 ? matches[0] : null;
+        }
+
+        void ObserveApproach(DroneAssemblyEventBridge[] bridges, IGrouping<string, Component>[] points)
+        {
+            if (eventScopes.Length == 0 || activeEventPhases.Count == 0) return;
+            foreach (var bridge in bridges)
+            {
+                if (bridge.recorder != assembly || !bridge.partIdentity) continue;
+                string part = bridge.partIdentity.entityId;
+                var scope = EventScope(part);
+                if (scope == null) continue;
+                var targets = points.FirstOrDefault(point => point.Key == scope.target);
+                if (targets == null || targets.Select(point => point.transform).Distinct().Count() != 1) continue;
+                var displacement = targets.First().transform.position - bridge.transform.position;
+                float distance = displacement.magnitude;
+                var key = (part, scope.target);
+                string action = distance <= .12f && nearTargets.Add(key) ? "part_approached_target"
+                    : distance >= .18f && nearTargets.Remove(key) ? "part_left_target" : null;
+                if (action == null) continue;
+                observations.Pose(part, "object", bridge.transform.position, "proximity_pose", buffer: true);
+                var note = distance.ToString("F4", CultureInfo.InvariantCulture) + "," +
+                    displacement.normalized.ToString("F4");
+                RecordCaptureEvent(action, "declared_target_proximity", part,
+                    note: note, targetId: scope.target, processId: scope.task);
+            }
+        }
+
+        void NoteWork()
+        {
+            lastWorkAt = observations.ElapsedSeconds;
+            if (!stalled) return;
+            stalled = false;
+            RecordCaptureEvent("work_resumed", "sdk_work_observed");
+        }
+
+        void RecordCaptureEvent(string action, string source, string objectId = null, string actorId = null,
+                                string note = null, string targetId = null, string processId = null)
+        {
+            observations.Append(new SceneObservation { kind = "native", action = action, source = source,
+                object_id = objectId, actor_id = actorId, target_id = targetId, process_id = processId,
+                evidence_note = note, known = true });
+        }
+
         void CaptureHand(UnityEngine.XR.XRNode node, string hand)
         {
             var device = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(node);

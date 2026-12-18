@@ -10,7 +10,7 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
-from test_scene_token_work_support import KNOWLEDGE, fixture as support_fixture
+from test_scene_token_work_support import KNOWLEDGE, fixture as support_fixture, with_rotations
 from run_scene_token_session import asr_command
 from scene_token_support_dialogue import apply_action, call_model, context, model_job, recognize_capture
 from scene_token_work_support import choose_compositions, evaluate
@@ -19,7 +19,7 @@ from unity_observation_pipeline import deliver, produce
 
 
 def fixture(explicit=True):
-    rows = support_fixture()[:8]
+    rows = [row for row in with_rotations(support_fixture()) if row["observed_at_s"] <= .7]
     def add(at, **fields):
         rows.append({**rows[0], **fields, "observed_at_s": at,
                      "sequence": len(rows)+1, "event_id": f"unit/{len(rows)}"})
@@ -36,6 +36,25 @@ def fixture(explicit=True):
 
 
 class DialogueSupportTests(unittest.TestCase):
+    def test_asr_backend_selects_windows_or_local_whisper_without_cloud(self):
+        with patch.dict("os.environ", {"SCENE_TOKEN_ASR_BACKEND": "windows"}, clear=True):
+            windows = asr_command("ja-JP")
+        self.assertTrue(windows[-3].endswith("Invoke-SceneTokenWindowsAsr.ps1"))
+        with patch.dict("os.environ", {"SCENE_TOKEN_ASR_BACKEND": "whisper.cpp",
+                                        "SCENE_TOKEN_WHISPER_CPP": r"C:\bin\whisper-cli.exe",
+                                        "SCENE_TOKEN_WHISPER_MODEL": r"C:\models\ggml-small.bin"}, clear=True):
+            local = asr_command("ja-JP")
+        self.assertTrue(local[local.index("-File") + 1].endswith("Invoke-SceneTokenWhisperCppAsr.ps1"))
+        self.assertEqual(local[local.index("-Language") + 1], "ja")
+        self.assertIn(r"C:\models\ggml-small.bin", local)
+
+    def test_asr_backend_rejects_missing_local_whisper_configuration(self):
+        with patch.dict("os.environ", {"SCENE_TOKEN_ASR_BACKEND": "whisper.cpp",
+                                        "SCENE_TOKEN_WHISPER_CPP": "",
+                                        "SCENE_TOKEN_WHISPER_MODEL": ""}, clear=True):
+            with self.assertRaisesRegex(ValueError, "SCENE_TOKEN_WHISPER_CPP"):
+                asr_command("ja-JP")
+
     def test_quiet_capture_is_boosted_for_windows_asr_with_original_evidence_hash(self):
         with tempfile.TemporaryDirectory() as folder:
             descriptor = Path(folder) / "clip.capture.json"

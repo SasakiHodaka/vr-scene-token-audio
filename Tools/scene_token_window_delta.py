@@ -1,15 +1,15 @@
-"""Lossless deltas between consecutive observation windows."""
+"""Lossless deltas between consecutive periodic windows or numbered event updates."""
 
 from hashlib import sha256
 
-from scene_token_collaboration import export_frame, unity_frame
+from scene_token_collaboration import consecutive_updates, export_frame, unity_frame
 from unity_observation_pipeline import TOKEN, encode
 
 
 SCHEMA = "scene-token-window-delta/1"
 MAPS = ("state_end", "process_states", "relations")
 FRAME_METADATA = {"index", "at_s", "last_sequence", "observation_gap", "effective_catalog_version",
-                  "effective_catalog_complete", "evidence"}
+                  "effective_catalog_complete", "evidence", "update_sequence", "token_id"}
 
 
 class MissingBase(ValueError):
@@ -33,8 +33,8 @@ def context(token):
 
 def export_delta(token, previous):
     before, current = unity_frame(previous), unity_frame(token)
-    if context(token) != context(previous) or current["index"] != before["index"] + 1:
-        raise ValueError("Delta needs consecutive windows with identical session context")
+    if context(token) != context(previous) or not consecutive_updates(current, before):
+        raise ValueError("Delta needs consecutive updates with identical session context")
     return {"schema": SCHEMA, "base_sha256": digest(previous), "sha256": digest(token),
             "window": encode_window(current, before, delta=True), "references": token["references"]}
 
@@ -44,7 +44,9 @@ def restore_delta(payload, previous):
         raise MissingBase("Delta requires a previously accepted window")
     window = payload["window"]
     previous_hash = digest(previous)
-    if window["index"] == previous["metadata"]["index"] and payload["sha256"] == previous_hash:
+    if (payload["sha256"] == previous_hash
+            and window["index"] == previous["metadata"]["index"]
+            and window.get("update_sequence") == previous["metadata"].get("update_sequence")):
         return previous
     if payload["base_sha256"] != previous_hash:
         raise MissingBase("Delta base differs from the latest accepted window")
@@ -71,6 +73,7 @@ def encode_window(frame, previous=None, *, delta=False):
         updates[name] = patch(before.get(name, {}), current[name]) if delta and previous else current[name]
     return {
         "index": frame["index"], "at_s": frame["at_s"],
+        **({"update_sequence": frame["update_sequence"]} if "update_sequence" in frame else {}),
         "base": previous["index"] if previous is not None else None,
         "delta": delta and previous is not None, "events": frame["events"],
         "snapshot": {key: value for key, value in current.items() if key not in (*MAPS, "evidence")},
@@ -81,7 +84,7 @@ def encode_window(frame, previous=None, *, delta=False):
 
 def decode_window(window, previous=None):
     base = window["base"]
-    if base is not None and (previous is None or previous["index"] != base or window["index"] != base + 1):
+    if base is not None and (previous is None or previous["index"] != base or not consecutive_updates(window, previous)):
         raise ValueError("Missing or out-of-order base window")
     before = previous["snapshot"] if base is not None else {}
     snapshot = dict(window["snapshot"])
@@ -101,6 +104,7 @@ def decode_window(window, previous=None):
     except KeyError as error:
         raise ValueError("Missing evidence record") from error
     return {"index": window["index"], "at_s": window["at_s"], "events": window["events"],
+            **({"update_sequence": window["update_sequence"]} if "update_sequence" in window else {}),
             "snapshot": snapshot}
 
 

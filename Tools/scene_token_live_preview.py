@@ -20,7 +20,10 @@ from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_ope
 from scene_token_live_composition import project_handoff
 from scene_token_judgment import execute
 from scene_token_contract_composition import compose, digest, source_version
-from scene_token_collaboration import export_frame, unity_frame
+import scene_token_columns as columns
+import scene_token_bursts as bursts
+import scene_token_semantic_delivery as semantic
+from scene_token_collaboration import consecutive_updates, export_frame, unity_frame
 from scene_token_pc_preview import render_preview
 from scene_token_coach import active_view, approve, authorized, confirm_target, render as render_coach
 from scene_token_work_support import LiveWindows, publish as publish_local
@@ -42,6 +45,7 @@ class Latest:
     page = None
     first_index = None
     skipped = ()
+    skipped_updates = ()
 
     def __init__(self, archive=None):
         self.archive = archive
@@ -50,32 +54,52 @@ class Latest:
         frame = unity_frame(token)
         meta = token["metadata"]
         index = frame["index"]
-        if type(index) is not int or index < 0 or frame["at_s"] != index:
+        if type(index) is not int or index < 0 or ("update_sequence" not in frame and frame["at_s"] != index):
             raise ValueError("Unexpected window boundary")
         first = index if self.first_index is None else self.first_index
         skipped = self.skipped
+        skipped_updates = self.skipped_updates
+        update = meta.get("update_sequence")
+        if self.token is None and update is not None and update > 1:
+            skipped_updates += ((1, update - 1),)
         if self.token is not None:
             previous = self.token["metadata"]
             if any(meta[key] != previous[key] for key in ("session_id", "clock_id")):
                 raise ValueError("Another session is already active")
-            if index == previous["index"] and token != self.token:
-                raise ValueError("Conflicting contents for an existing window")
-            if index <= previous["index"]:
+            before = previous.get("update_sequence")
+            if (before is None) != (update is None):
+                raise ValueError("Cannot mix periodic windows and event updates")
+            order, prior_order = (index, previous["index"]) if update is None else (update, before)
+            if order == prior_order and token != self.token:
+                raise ValueError("Conflicting contents for an existing update")
+            if order <= prior_order:
                 return False
-            if meta["last_sequence"] < previous["last_sequence"]:
-                raise ValueError("Observation sequence moved backwards")
-            if index > previous["index"] + 1:
+            if (index < previous["index"] or meta["at_s"] < previous["at_s"]
+                    or meta["last_sequence"] < previous["last_sequence"]):
+                raise ValueError("Observation sequence or window moved backwards")
+            if update is None and index > previous["index"] + 1:
                 skipped += ((previous["index"] + 1, index - 1),)
+            if update is not None:
+                first_event = frame["events"][0]["sequence"]
+                if first_event <= previous["last_sequence"]:
+                    raise ValueError("Observation sequences overlap")
+                if update > before + 1:
+                    skipped_updates += ((before + 1, update - 1),)
+                elif first_event != previous["last_sequence"] + 1:
+                    raise ValueError("Consecutive updates are missing observations")
+                if index == previous["index"]:
+                    frame["events"] = self.receiver.tokens[-1]["events"] + frame["events"]
         delivery = {"contract": "W", "at_s": index, "indices": [index]}
         receiver = Receiver(encode({"schema": TOKEN, "metadata": meta, "tokens": [frame], "delivery": delivery}))
-        page = render_preview(receiver, 5, live_history=(first, skipped)).replace(
+        page = render_preview(receiver, 5, live_history=(first, skipped) if update is None else None,
+                              skipped_updates=skipped_updates).replace(
             '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="refresh" content="1">', 1
         ).encode()
         if self.archive is not None:
             self.archive.write(encode(token) + b"\n")
             self.archive.flush()
         self.token, self.page = token, page
-        self.first_index, self.skipped = first, skipped
+        self.first_index, self.skipped, self.skipped_updates = first, skipped, skipped_updates
         self.receiver, self.accepted_at = receiver, perf_counter()
         return True
 
@@ -373,7 +397,7 @@ def serve(port, secret, host="127.0.0.1", certificate=None, private_key=None, ca
                     self.reply(409)
                 return
             if self.path not in ("/token", "/composition/request", "/composition/root",
-                                 "/composition/projection", "/dialogue/context"):
+                                 "/composition/projection", "/dialogue/context", "/dialogue/received"):
                 self.reply(404)
                 return
             provided = self.headers.get("Authorization", "").encode()
@@ -388,14 +412,38 @@ def serve(port, secret, host="127.0.0.1", certificate=None, private_key=None, ca
                 self.connection.settimeout(5)
                 body = load_json(self.rfile.read(size))
                 if self.path == "/token":
-                    if body.get("schema") == DELTA_SCHEMA:
+                    if body.get("schema") == columns.SCHEMA:
+                        body = columns.restore(body, LIMIT)
+                    if body.get("schema") in (DELTA_SCHEMA, semantic.SCHEMA):
                         try:
-                            body = restore_delta(body, latest.token)
+                            if body["schema"] == semantic.SCHEMA:
+                                body = semantic.restore(body, latest.token, LIMIT)
+                            else:
+                                body = restore_delta(body, latest.token)
                         except MissingBase:
                             self.reply(409, b"missing-delta-base")
                             return
+                        except semantic.INVALID:
+                            self.reply(400)
+                            return
                     latest.receive(body)
                     self.reply(204)
+                    return
+                if self.path == "/dialogue/received":
+                    if latest.token is None:
+                        self.reply(503, encode({"status": "hold", "reason": "no-received-window"}), "application/json")
+                        return
+                    receiver = latest.receiver
+                    version = source_version(receiver)
+                    if body.get("version", version) != version or perf_counter() - latest.accepted_at >= 5:
+                        self.reply(409, encode({"status": "hold", "reason": "received-window-changed-or-expired",
+                                                "version": version}), "application/json")
+                        return
+                    result = {"version": version, "context": dialogue_context(
+                        receiver.packet, body.get("utterance_id"), body.get("purpose", "understand"))}
+                    if "update_sequence" in latest.token["metadata"]:
+                        result["missing_updates"] = latest.skipped_updates
+                    self.reply(200, encode(result), "application/json")
                     return
                 if source is None:
                     self.reply(404)
@@ -455,6 +503,8 @@ def archived_delivery(path):
     frames = []
     metadata = None
     next_sequence = 1
+    next_update = 1
+    update_mode = None
     with path.open("rb") as stream:
         for line in stream:
             if not line.endswith(b"\n"):
@@ -462,7 +512,18 @@ def archived_delivery(path):
             token = load_json(line)
             frame = unity_frame(token)
             current = token["metadata"]
-            if frame["index"] != len(frames) or frame["at_s"] != len(frames):
+            update = frame.pop("update_sequence", None)
+            if update_mode is None:
+                update_mode = update is not None
+            if update_mode != (update is not None):
+                raise ValueError("Archive mixes periodic windows and event updates")
+            index = frame["index"]
+            if update_mode:
+                if (update != next_update or type(index) is not int or index < 0
+                        or (frames and index < frames[-1]["index"])):
+                    raise ValueError("The archive is missing event updates or has an invalid window")
+                next_update += 1
+            elif index != len(frames) or frame["at_s"] != len(frames):
                 raise ValueError("The archive does not contain an uninterrupted prefix from window zero")
             if metadata is not None and (any(current[key] != metadata[key] for key in ("session_id", "clock_id"))
                                          or current["last_sequence"] < metadata["last_sequence"]):
@@ -476,11 +537,21 @@ def archived_delivery(path):
             frames.append(frame)
     if not frames:
         raise ValueError("Empty receiver archive")
+    if update_mode:
+        records = [event for frame in frames for event in frame["events"]]
+        packet = produce(records, metadata)
+        if packet["tokens"][-1]["snapshot"] != frames[-1]["snapshot"]:
+            raise ValueError("Replayed observations do not reproduce the latest snapshot")
+        return deliver(packet, "F", packet["tokens"][-1]["index"])
     return deliver({"schema": TOKEN, "metadata": metadata, "tokens": frames},
                    "F", frames[-1]["index"])
 
 
-def publication_frames(path, config, follow, all_windows=False):
+def publication_frames(path, config, follow, all_windows=False, *, event_driven=False, burst_ms=0):
+    if burst_ms and (not event_driven or not 1 <= burst_ms <= 100):
+        raise ValueError("Burst grouping needs event-driven delivery and 1..100 ms")
+    if event_driven and not (follow and all_windows):
+        raise ValueError("Event-driven publication requires follow and all windows")
     if not follow:
         rows = read_observations(path)
         packet = produce(rows, config)
@@ -490,32 +561,51 @@ def publication_frames(path, config, follow, all_windows=False):
         for frame in frames if all_windows else frames[-1:]:
             yield packet, frame
         return
-    windows = LiveWindows(config)
+    emitted = 0
+    windows = LiveWindows(config, event_driven=event_driven)
     with path.open("rb") as stream:
         while not windows.closed:
             if path.stat().st_size < stream.tell():
                 raise ValueError("Capture was truncated during publication")
             frames = windows.read(stream)
+            if burst_ms:
+                # LiveWindows returns at the first event. Drain available rows only,
+                # stopping at urgent work or the read cap.
+                available = path.stat().st_size
+                while (frames and len(frames)<64 and not windows.closed and stream.tell()<available
+                       and not any(e["kind"] in bursts.URGENT for e in frames[-1]["events"])):
+                    more = windows.read(stream)
+                    if not more:
+                        break
+                    frames.extend(more)
+                frames = [bursts.merge(group, emitted+i) for i,(group,_) in
+                          enumerate(bursts.groups(frames, burst_ms),1)]
+                emitted += len(frames)
             for frame in frames if all_windows else frames[-1:]:
                 yield {"schema": TOKEN, "metadata": windows.builder.meta}, frame
-            if not windows.closed:
-                sleep(.25)
+            if not windows.closed and not (burst_ms and frames and stream.tell()<path.stat().st_size):
+                sleep(.05 if event_driven else .25)
 
 
 def publish(path, config, url, secret, follow, ca_file=None, all_windows=False, delta_checkpoint=None,
-            checkpoint_on_work_events=False):
+            checkpoint_on_work_events=False, *, event_driven=False, compact_rows=False, derive_state=False, burst_ms=0):
     context = ssl.create_default_context(cafile=ca_file) if url.startswith("https:") else None
     opener = build_opener(NoRedirect(), HTTPSHandler(context=context))
     previous = None
-    for packet, frame in publication_frames(path, config, follow, all_windows):
+    for packet, frame in publication_frames(path, config, follow, all_windows, event_driven=event_driven, burst_ms=burst_ms):
         generation_started = perf_counter()
         token = export_frame(packet, frame)
-        full_payload = encode(token)
+        full_payload = columns.wire(token, compact_rows, LIMIT)
+        if derive_state:
+            full_payload = semantic.shortest(token, None, full_payload, compact_rows, LIMIT)
         payload = full_payload
-        if (delta_checkpoint and previous is not None and frame["index"] % delta_checkpoint
+        checkpoint_index = frame.get("update_sequence", frame["index"])
+        if (delta_checkpoint and previous is not None and checkpoint_index % delta_checkpoint
                 and not (checkpoint_on_work_events and work_checkpoint(frame))
-                and frame["index"] == previous["metadata"]["index"] + 1):
-            candidate = encode(export_delta(token, previous))
+                and consecutive_updates(frame, previous["metadata"])):
+            candidate = columns.wire(export_delta(token, previous), compact_rows, LIMIT)
+            if derive_state:
+                candidate = semantic.shortest(token, previous, candidate, compact_rows, LIMIT)
             if len(candidate) < len(full_payload):
                 payload = candidate
         if len(payload) > LIMIT:
@@ -548,6 +638,8 @@ def publish(path, config, url, secret, follow, ca_file=None, all_windows=False, 
         finished = perf_counter()
         report = {"index": frame["index"], "payload_bytes": len(payload), "attempts": attempt,
                   "delivery_round_trip_ms": round((finished - started) * 1000, 3)}
+        if event_driven:
+            report.update(update_sequence=frame["update_sequence"], token_id=token["metadata"]["token_id"])
         if delta_checkpoint:
             report.update(sent_body_bytes=sent_bytes, used_delta=used_delta, full_resync=fallback,
                           export_to_ack_ms=round((finished - generation_started) * 1000, 3))
@@ -573,6 +665,10 @@ def main():
     sender.add_argument("--config", type=Path, required=True)
     sender.add_argument("--follow", action="store_true")
     sender.add_argument("--all-windows", action="store_true", help="Publish each closed window in order")
+    sender.add_argument("--derive-state", action="store_true", help="Allow verified state reconstruction on an updated receiver")
+    sender.add_argument("--burst-ms", type=int, default=0, help="Group already-read event updates within 1..100 ms, no added timer")
+    sender.add_argument("--compact-rows", action="store_true", help="Use lossless observation columns with an updated receiver")
+    sender.add_argument("--event-driven", action="store_true", help="Publish work events within the current window")
     sender.add_argument("--delta-checkpoint", type=int, help="Opt into deltas with a full window every N windows")
     sender.add_argument("--checkpoint-on-work-events", action="store_true")
     sender.add_argument("--server", help="Receiver origin, e.g. https://expert-pc:8765")
@@ -598,13 +694,16 @@ def main():
               load_json(args.catalog.read_bytes()) if args.catalog else None, source, args.coach, args.baseline,
               args.archive_received)
     else:
+        if args.event_driven and not (args.follow and args.all_windows):
+            parser.error("--event-driven requires --follow and --all-windows")
         if args.delta_checkpoint is not None and (args.delta_checkpoint < 1 or not args.all_windows):
             parser.error("--delta-checkpoint requires a positive interval and --all-windows")
         if args.checkpoint_on_work_events and args.delta_checkpoint is None:
             parser.error("--checkpoint-on-work-events requires --delta-checkpoint")
         publish(args.log, load_json(args.config.read_bytes()), endpoint(args.server or f"http://127.0.0.1:{args.port}"),
                 secret, args.follow, str(args.ca) if args.ca else None, args.all_windows, args.delta_checkpoint,
-                args.checkpoint_on_work_events)
+                args.checkpoint_on_work_events, event_driven=args.event_driven, compact_rows=args.compact_rows,
+                derive_state=args.derive_state, burst_ms=args.burst_ms)
 
 
 if __name__ == "__main__":

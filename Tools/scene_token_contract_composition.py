@@ -5,10 +5,10 @@ import math
 
 from attachment_representation import eligible, offer, quotes, stamp
 from relation_scene_token import select
-from unity_observation_pipeline import encode, key, present
+from unity_observation_pipeline import encode, key, normalize_target_id, present
 
 TASKS = {"assembly", "inspection", "repair"}
-ROLES = {"learner", "expert", "observer"}
+ROLES = {"learner", "expert", "ai", "observer"}
 SKILLS = {"unknown", "novice", "experienced"}
 STAGES = {"before", "during", "after"}
 PROOFS = {"state", "root", "reference", "transition", "independent"}
@@ -17,7 +17,37 @@ CONTRACTS = {
     "attachment": {"formats": ["snapshot", "history", "delta"], "precision": ["target"]},
     "position": {"formats": ["xyz", "horizontal-side"], "precision": ["xyz", "side"]},
     "speech-target": {"formats": ["direct-relation", "relation-path"], "precision": ["part"]},
-    "operations": {"formats": ["observed-history", "operation-counts"], "precision": ["timed", "ordered", "counts"]},
+    "operations": {"formats": ["observed-history", "operation-counts", "target-sequence"],
+                   "precision": ["timed", "ordered", "target-order", "counts"]},
+}
+
+# One fragment schema is shared across recipients. Only the requested precision
+# and evidence burden change; profiles never manufacture unavailable evidence.
+PURPOSE_DEFAULTS = {
+    "learner": {"attachment": ("target", "state"), "position": ("xyz", "state"),
+                "speech-target": ("part", "state"), "operations": ("target-order", "state")},
+    "expert": {"attachment": ("target", "root"), "position": ("xyz", "root"),
+               "speech-target": ("part", "root"), "operations": ("timed", "root")},
+    "learner_experienced": {"attachment": ("target", "root"), "position": ("xyz", "root"),
+                            "speech-target": ("part", "root"), "operations": ("ordered", "root")},
+    "ai": {"attachment": ("target", "root"), "position": ("xyz", "root"),
+           "speech-target": ("part", "root"), "operations": ("timed", "root")},
+    "observer": {"attachment": ("target", "state"), "position": ("side", "reference"),
+                 "speech-target": ("part", "reference"), "operations": ("counts", "reference")},
+}
+
+# Task and stage refine the role default while retaining one fragment contract.
+# Explicit request values remain authoritative. These are conservative routing
+# defaults; their comparative benefit is an evaluation question, not a claim.
+TASK_DEFAULTS = {
+    "inspection": {"attachment": (None, "root"), "position": ("xyz", "root"),
+                   "speech-target": ("part", "root"), "operations": ("timed", "root")},
+    "repair": {"attachment": (None, "root"), "position": ("xyz", "root"),
+               "speech-target": ("part", "root"), "operations": ("timed", "root")},
+}
+STAGE_DEFAULTS = {
+    "before": {"operations": ("target-order", None)},
+    "after": {"attachment": (None, "root"), "operations": ("timed", "root")},
 }
 
 
@@ -29,24 +59,44 @@ def normalize(request):
     purpose = request["purpose"]
     if purpose not in CONTRACTS:
         raise ValueError("Unsupported purpose")
-    subject = request["subject"]
-    if not present(subject) or len(subject) > 256:
-        raise ValueError("A stable subject ID is required")
-    if request["precision"] not in CONTRACTS[purpose]["precision"] or request["proof"] not in PROOFS:
-        raise ValueError("Unsupported precision or evidence contract")
-    if purpose != "attachment" and request["proof"] in {"transition", "independent"}:
-        raise ValueError("Replay proof is currently defined for attachment")
-    if purpose == "attachment" and request["proof"] == "reference":
-        raise ValueError("Use root proof for attachment")
-    max_age = request.get("max_age", 3)
-    if type(max_age) not in (int, float) or not math.isfinite(max_age) or max_age < 0:
-        raise ValueError("Invalid observation age")
     context = {field: request.get(field, default) for field, default in
                (("task", "assembly"), ("role", "expert"), ("skill", "unknown"), ("stage", "during"))}
     if any(context[k] not in choices for k, choices in
            zip(("task", "role", "skill", "stage"), (TASKS, ROLES, SKILLS, STAGES))):
         raise ValueError("Unsupported context label")
-    return {**request, **context}
+    profile = ("learner_experienced" if context["role"] == "learner"
+               and context["skill"] == "experienced" else context["role"])
+    defaults = list(PURPOSE_DEFAULTS[profile][purpose])
+    basis = {"precision": "recipient_default", "proof": "recipient_default"}
+    for label, overrides in (("task", TASK_DEFAULTS.get(context["task"], {})),
+                             ("stage", STAGE_DEFAULTS.get(context["stage"], {}))):
+        values = overrides.get(purpose)
+        if values:
+            for index, field in enumerate(("precision", "proof")):
+                if values[index] is not None:
+                    defaults[index] = values[index]
+                    basis[field] = f"{label}_default"
+    precision = request.get("precision", defaults[0])
+    proof = request.get("proof", defaults[1])
+    # Attachment references need a state/root payload, while the compact
+    # observer profile is allowed to use state evidence without root transfer.
+    if purpose == "attachment" and proof == "reference":
+        proof = "state"
+    subject = request["subject"]
+    if not present(subject) or len(subject) > 256:
+        raise ValueError("A stable subject ID is required")
+    if precision not in CONTRACTS[purpose]["precision"] or proof not in PROOFS:
+        raise ValueError("Unsupported precision or evidence contract")
+    if purpose != "attachment" and proof in {"transition", "independent"}:
+        raise ValueError("Replay proof is currently defined for attachment")
+    if purpose == "attachment" and proof == "reference":
+        raise ValueError("Use root proof for attachment")
+    max_age = request.get("max_age", 3)
+    if type(max_age) not in (int, float) or not math.isfinite(max_age) or max_age < 0:
+        raise ValueError("Invalid observation age")
+    return {**request, **context, "precision": precision, "proof": proof,
+            "selection_basis": {field: "explicit" if field in request else basis[field]
+                                for field in ("precision", "proof")}}
 
 
 def source_version(receiver):
@@ -139,21 +189,33 @@ def representations(receiver, request):
         if type(start) is not int or not 0 <= start <= receiver.at:
             raise ValueError("Invalid history range")
         frames = [frame for frame in receiver.tokens if frame["index"] >= start]
-        if [f["index"] for f in frames] != list(range(start, receiver.at + 1)):
+        if [f["index"] for f in frames] != list(range(start, receiver.tokens[-1]["index"] + 1)):
             return {}, {"all": "requested-history-incomplete"}
         operations = [e for f in frames for e in f["events"]
                       if e["kind"] == "operation" and e["object_id"] == subject]
         ids = [e["event_id"] for e in operations]
-        values = {"range": [start, receiver.at], "operations": [
-            {"id": e["event_id"], "action": e["action"], "sequence": e["sequence"],
-             **({"time": e["observed_at_s"]} if precision == "timed" else {})} for e in operations]}
-        add("observed-history", values, ids)
+        if precision == "target-order":
+            # Compact order spine: retain attachment targets while omitting action/time details.
+            # Empty IDs in Unity callback records mean "target not observed", not an empty target.
+            targets = [normalize_target_id(event.get("target_id")) for event in operations]
+            if not any(target is not None for target in targets):
+                rejected["target-sequence"] = "all-target-identifiers-unavailable"
+            else:
+                add("target-sequence", {"range": [start, receiver.at],
+                                        "targets": targets}, ids)
+            rejected["observed-history"] = "action-and-time-fields-not-requested"
+            rejected["operation-counts"] = "target-order-requested"
+        else:
+            values = {"range": [start, receiver.at], "operations": [
+                {"id": e["event_id"], "action": e["action"], "sequence": e["sequence"],
+                 **({"time": e["observed_at_s"]} if precision == "timed" else {})} for e in operations]}
+            add("observed-history", values, ids)
         if precision == "counts":
             counts = {}
             for e in operations:
                 counts[e["action"]] = counts.get(e["action"], 0) + 1
             add("operation-counts", {"range": [start, receiver.at], "counts": counts}, ids)
-        else:
+        elif precision not in ("target-order",):
             rejected["operation-counts"] = "order-or-timing-required"
     return candidates, rejected
 
@@ -183,6 +245,7 @@ def compose(receiver, requests):
     result["version"] = source_version(receiver)
     result["decisions"] = [
         {"purpose": r["purpose"], "context": {k: r[k] for k in ("task", "role", "skill", "stage")},
+         "selection_basis": r["selection_basis"], "precision": r["precision"], "proof": r["proof"],
          "selected": name, "reason": "smallest-eligible-batch" if name else "insufficient-information",
          "rejected": {**rejected, **{k: "eligible-but-not-selected" for k in choices if k != name}}}
         for r, (choices, rejected), name in zip(normalized, pairs, selected)]

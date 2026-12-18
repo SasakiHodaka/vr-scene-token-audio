@@ -1,11 +1,12 @@
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fusion_persona_policy import Persona, choices_for, choose_part, goal_choices
-from run_fusion_persona_session import collaborate, group_attempts, model_policies
+from run_fusion_persona_session import PersonaSession, collaborate, group_attempts, model_policies
 
 
 class SessionFixture:
@@ -31,6 +32,20 @@ class SessionFixture:
 
 
 class FusionPersonaSessionTest(unittest.TestCase):
+    def test_result_wait_reports_unity_request_timeout(self):
+        class RunningEditor:
+            def poll(self):
+                return None
+
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "ready.json").write_text('{"sessionId":"trial"}', encoding="utf-8")
+            session = PersonaSession(folder, RunningEditor())
+            (folder / "report.json").write_text(
+                '{"state":"failed","error":"persona request 010"}', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "result-010.json: persona request 010"):
+                session.wait_for(folder / "result-010.json", 0)
+
     def test_sdk_status_can_block_second_connector_goal_after_attachment(self):
         class GatedSession(SessionFixture):
             def command(self, action, **fields):
@@ -156,6 +171,25 @@ class FusionPersonaSessionTest(unittest.TestCase):
             return {"action": "clarify"}
 
         self.assertEqual(model_policies(model)["expert"](None), "clarify")
+
+    def test_compact_model_actions_preserve_candidate_identity(self):
+        source = {"position": {"x": 1, "y": 2, "z": 3}}
+        target = {"id": "private-internal-point", "position": {"x": 2, "y": 2, "z": 3},
+                  "tags": ["private-category"], "accepts": ["private-category"]}
+
+        def model(job):
+            if "visible_candidates" in job:
+                self.assertEqual(len(job["visible_candidates"]), 32)
+                return {"action": "32"}
+            self.assertEqual(job["allowed_actions"], ["1", "hold"])
+            self.assertNotIn("tags", job["visible_destinations"][0])
+            return {"action": "1"}
+
+        policies = model_policies(model, compact=True)
+        persona = Persona(connector_knowledge=False)
+        choices = {f"part-{index}": (source, target) for index in range(32)}
+        self.assertEqual(policies["learner"](choices, persona), "part-31")
+        self.assertEqual(policies["choose_destination"](persona, "guidance", [target]), target)
 
     def test_external_learner_gets_visible_context_and_can_hold(self):
         contexts = []

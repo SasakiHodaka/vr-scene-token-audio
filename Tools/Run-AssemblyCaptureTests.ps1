@@ -1,6 +1,6 @@
 param(
-    [string]$CaptureProject = 'C:\Users\acd-pc67\Downloads\fusion-vr-training-2.0.6',
-    [string]$ValidationProject = 'C:\Users\acd-pc67\scene-token-performance-validation',
+    [string]$CaptureProject = (Join-Path $env:USERPROFILE 'Downloads\fusion-vr-training-2.0.6'),
+    [string]$ValidationProject = (Join-Path $env:USERPROFILE 'scene-token-performance-validation'),
     [string]$UnityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.0.58f2\Editor\Unity.exe'
 )
 $ErrorActionPreference = 'Stop'

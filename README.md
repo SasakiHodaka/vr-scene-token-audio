@@ -34,6 +34,8 @@
 
 2026-10-27：[最新研究方針と危険接近シナリオ](docs/rotor-warning-scenario.md)に基づき、通常時の関連度＋AIと緊急時の直接警告へ拡張します。危険領域への侵入・接近を判定する `EmergencyWarningPolicy` を追加しました。AI・通信・警告音声提示は未接続です。
 
+統合仕様の候補は [4層Scene Token v1](docs/scene-token-integrated-v1.md)。既存Unity観測・collaboration・PC支援形式から共通viewへ変換し、原形式を維持します。checkpoint/deltaとUnity/別PCの完全接続は未完了です。
+
 ## 研究の中心
 
 最新：[必要情報・重複・省略条件の監査](docs/scene-token-minimum-information-audit.md)。採用165,445 bytesを実ファイルから分解し、state 65,413／event 18,500／relation 68,348／meta・構文13,184 bytesと確認しました。A/B/Cの新形式はまだ実装せず、完全履歴・区間単独・欠落復旧の受信条件ごとに必要情報を整理しています。Python84/84成功。Git著者未設定のためcommitは作成できず、ローカルZIP＋Git bundleへ保存しました。

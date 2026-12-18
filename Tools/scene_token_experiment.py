@@ -71,7 +71,9 @@ def launch(args):
                   windows_asr="ja-JP" if args.asr else None, dialogue="hint",
                   listen="127.0.0.1", port=args.port, cert=None, key=None,
                   model_url=args.model_url or None, model=args.model or None,
-                  learned_policy=None, solo_simulated=args.mode == "solo-simulated",
+                  learned_policy=getattr(args, "learned_policy", None),
+                  learner_id=getattr(args, "learner_id", None), event_driven=getattr(args, "event_driven", False),
+                  solo_simulated=args.mode == "solo-simulated",
                   solo_auto=args.mode == "solo-auto", scene_play=args.scene_play, scene_scope=getattr(args, "scene_scope", False)))
     if completed(args.log):
         results(args.log, False)
@@ -353,6 +355,9 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--scene-play", action="store_true")
     parser.add_argument("--scene-scope", action="store_true")
+    parser.add_argument("--event-driven", action="store_true")
+    parser.add_argument("--learner-id")
+    parser.add_argument("--learned-policy", type=Path)
     parser.add_argument("--asr", action="store_true")
     parser.add_argument("--model-url")
     parser.add_argument("--model")

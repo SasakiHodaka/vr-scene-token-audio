@@ -56,7 +56,7 @@ def offer(receiver, part, cache_stamp=None, proof="root"):
         if start is None:
             continue
         frames = [f for f in receiver.tokens if f["index"] >= start]
-        if [f["index"] for f in frames] != list(range(start, receiver.at + 1)):
+        if [f["index"] for f in frames] != list(range(start, receiver.tokens[-1]["index"] + 1)):
             continue
         message = {"method": method, "target": target, "coverage": [start, receiver.at],
                    "events": [e for f in frames for e in f["events"] if is_connection(e, part)]}

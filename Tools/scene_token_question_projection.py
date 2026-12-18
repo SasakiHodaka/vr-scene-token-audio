@@ -125,8 +125,13 @@ class QuestionState:
         named = {part for part, entry in parts.items() if any(alias in utterance for alias in entry["aliases"])}
         phase_links = [link for link in links if link["relation_kind"] == "refers_to"]
         part_links = [link for link in links if link["relation_kind"] == "refers_to_part"]
-        phase, phase_roots = linked_target(phase_links)
-        linked_part, link_roots = linked_target(part_links)
+        boundary = end["observed_at_s"]
+        phase, phase_roots = linked_target(phase_links, boundary)
+        linked_part, link_roots = linked_target(part_links, boundary)
+        # Expired phase-part observations cannot authorize shared-knowledge fallback.
+        expired = [link for link in relations if not relation_current(link, boundary)]
+        withdrawn = withdrawn | {(link["subject_id"], link.get("target_id")) for link in expired}
+        relations = [link for link in relations if relation_current(link, boundary)]
         if phase is not None:
             row["observed_phase_link"] = {"process_id": phase, "evidence_ids": phase_roots}
         part = None
@@ -222,8 +227,13 @@ class QuestionState:
         return row
 
 
-def linked_target(links):
-    active = [link for link in links if link["action"] != "retract"]
+def relation_current(link, boundary):
+    expiry = link.get("valid_until_s")
+    return link["action"] != "retract" and (expiry is None or boundary < expiry)
+
+
+def linked_target(links, boundary):
+    active = [link for link in links if relation_current(link, boundary)]
     values = {link.get("target_id") if link.get("known") is True else None for link in active}
     target = next(iter(values)) if len(values) == 1 and None not in values else None
     return target, [link["event_id"] for link in links]

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import math
 from pathlib import Path
-from time import perf_counter_ns, sleep
+from time import monotonic, perf_counter_ns, sleep
 from uuid import UUID, uuid4
 
 from relation_scene_token import select
@@ -41,9 +41,9 @@ def validate_config(config):
 
 def choose_compositions():
     for name, fields, selection in variants("progress", "W"):
-        if name == "C6":
+        if name in {"C5", "C6"}:
             space, _ = purpose_fields("position", "W")
-            fields = fields | space | {"relations"}
+            fields = fields | space | {"tracking", "relations"}
             selection = {**selection, "reason": "current-phase-and-connection+phase-part-relation+fresh-poses"}
         yield name, fields, selection
 
@@ -117,6 +117,25 @@ def decision(wire, config):
         ):
             return reply("hold", name + "-invalid")
         poses[name] = point
+    rotations = []
+    for entity in (part_id, target_id):
+        rotation = receiver.query({"kind": "state", "domain": "object", "entity": entity, "field": "rotation"})
+        ids.update(rotation["evidence_ids"])
+        if rotation["status"] != "known":
+            return reply("hold", "rotation-" + rotation["reason"])
+        cell = receiver.snapshot["state_end"].get(key("object", entity, "rotation"))
+        if cell is None or receiver.at - cell["observed_at_s"] > 1.5:
+            return reply("hold", "rotation-stale")
+        rotation_value = rotation["value"]
+        if not isinstance(rotation_value, dict) or set(rotation_value) != {"x", "y", "z", "w"} or not all(
+            type(coordinate) in (float, int) and math.isfinite(coordinate) for coordinate in rotation_value.values()
+        ):
+            return reply("hold", "rotation-invalid")
+        norm = math.sqrt(sum(float(component) ** 2 for component in rotation_value.values()))
+        if norm < 1e-6 or abs(norm - 1.0) > .02:
+            return reply("hold", "rotation-invalid")
+        rotations.append({axis: float(component) / norm for axis, component in rotation_value.items()})
+    poses["part_rotation"], poses["target_rotation"] = rotations
     return reply("guide", "qualified-attachment-guidance", target=target_id,
                  target_label=config["target_label"], has_positions=True, **poses)
 
@@ -162,20 +181,37 @@ def publish(path, message):
     temp = path.with_name(path.name + "." + uuid4().hex + ".tmp")
     try:
         temp.write_bytes(encode(message))
-        temp.replace(path)
+        for attempt in range(6):
+            try:
+                temp.replace(path)
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                sleep(.01)
     finally:
         temp.unlink(missing_ok=True)
 
 
 class LiveWindows:
-    """Close one-second windows from complete new log lines using the replay reducer."""
-    def __init__(self, config=None):
+    """Reduce complete log lines at periodic boundaries or immediately for work events."""
+    def __init__(self, config=None, *, event_driven=False):
         self.validation = ObservationValidation()
         self.config = config if config is not None else {}
         self.builder = None
         self.pending = []
         self.index = 0
         self.closed = False
+        self.event_driven = event_driven
+        self.update_sequence = 0
+
+    def event_frame(self):
+        self.update_sequence += 1
+        frame = self.builder.frame(self.index, self.pending)
+        frame["update_sequence"] = self.update_sequence
+        frame["at_s"] = self.pending[-1]["observed_at_s"]
+        self.pending = []
+        return frame
 
     def read(self, stream):
         frames = []
@@ -186,12 +222,26 @@ class LiveWindows:
                 stream.seek(offset)
                 break
             record = load_json(line.decode("utf-8-sig") if offset == 0 else line)
+            index = math.ceil(record["observed_at_s"])
             self.validation.add(record)
             if self.builder is None:
                 if record["kind"] != "session_start":
                     raise ValueError("Live capture must start with session_start")
                 self.builder = ObservationTokenBuilder(record, self.config)
-            index = math.ceil(record["observed_at_s"])
+            if self.event_driven:
+                self.pending.append(record)
+                self.closed = record["kind"] == "session_end"
+                if (self.closed or record["kind"] in
+                        {"session_start", "operation", "process", "speech", "gap", "relation"}
+                        or record.get("action") in {"speech_transcript", "speech_transcript_corrected",
+                                                    "speech_target_confirmed", "spatial_initialized", "part_moved", "part_rotated",
+                                                    "head_direction_changed", "head_moved", "part_approached_target",
+                                                    "part_left_target", "work_stalled", "work_resumed",
+                                                    "attachment_rejected", "attachment_unexpected", "support_generated", "support_approved",
+                                                    "support_presented", "unattached_snapshot", "attached_snapshot"}):
+                    self.index = index
+                    return [self.event_frame()]
+                continue
             while self.index < index:
                 frames.append(self.builder.frame(self.index, self.pending))
                 self.index += 1
@@ -204,7 +254,7 @@ class LiveWindows:
 
 
 def follow(log, config, name="C6", *, dialogue_style=None, model_command=None,
-           model_source="external-command-unverified", coach=False, worker_id=None, learned_policy=None, solo_simulated=False, solo_auto=False, dynamic_scope=False):
+           model_source="external-command-unverified", coach=False, worker_id=None, learned_policy=None, solo_simulated=False, solo_auto=False, dynamic_scope=False, event_driven=False, learner_id=None):
     if log.name != "observations.jsonl":
         raise ValueError("Use the current capture's observations.jsonl")
     records = read_observations(log)
@@ -212,6 +262,8 @@ def follow(log, config, name="C6", *, dialogue_style=None, model_command=None,
         raise ValueError("Use the matching active capture")
     if records[0].get("support_condition") in ("none", "baseline"):
         raise ValueError("The no-support and camera baseline conditions cannot run proposed support")
+    if learned_policy and learned_policy[0].get("learner_id") not in (None, learner_id):
+        raise ValueError("Personal policy belongs to another learner")
     if learned_policy and config["session_id"] in learned_policy[0]["training_sessions"]:
         raise ValueError("Use the learned policy with a capture outside its training sessions")
     if solo_simulated or solo_auto:
@@ -237,13 +289,13 @@ def follow(log, config, name="C6", *, dialogue_style=None, model_command=None,
         owner.write(worker_id)
     try:
         follow_session(log, config, profiles, name, worker_id, dialogue_style, model_command, model_source, coach,
-                       learned_policy, solo_simulated, solo_auto, dynamic_scope)
+                       learned_policy, solo_simulated, solo_auto, dynamic_scope, event_driven, learner_id)
     finally:
         marker.unlink()
 
 
 def follow_session(log, config, profiles, name, worker_id, dialogue_style, model_command, model_source, coach,
-                   learned_policy, solo_simulated=False, solo_auto=False, dynamic_scope=False):
+                   learned_policy, solo_simulated=False, solo_auto=False, dynamic_scope=False, event_driven=False, learner_id=None):
     from scene_token_question_projection import QuestionState
 
     folder = log.parent
@@ -260,27 +312,54 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
     pending = pending_key = reviewed = reviewed_key = None
     history = deque(maxlen=12)
     handled = None
-    windows = LiveWindows()
+    windows = LiveWindows(event_driven=event_driven)
     question_state = QuestionState()
     selected_scope = None
+    previous_frame = None
+    command_path = folder / "coach-command.json"
+    preview_path = folder / "coach-preview.json"
+    command_stamp = None
+    next_heartbeat = 0.0
     with journal.open("xb") as output, log.open("rb") as stream, ThreadPoolExecutor(max_workers=1) as models:
         while not windows.closed:
             if log.stat().st_size < stream.tell():
                 raise ValueError("Capture was truncated")
             frames = windows.read(stream)
             if not frames:
-                sleep(.2)
-                continue
+                if not event_driven or previous_frame is None:
+                    sleep(.05 if event_driven else .2)
+                    continue
+                command_changed = False
+                if coach:
+                    try:
+                        stamp = command_path.stat().st_mtime_ns
+                    except FileNotFoundError:
+                        stamp = None
+                    command_changed = stamp is not None and stamp != command_stamp
+                    command_stamp = stamp
+                if not command_changed and not (pending is not None and pending.done()):
+                    if coach and monotonic() >= next_heartbeat:
+                        next_heartbeat = monotonic() + 1
+                        try:
+                            view = load_json(preview_path.read_bytes())
+                        except (OSError, ValueError):
+                            view = None
+                        if view and view.get("worker_id") == worker_id:
+                            publish(preview_path, {**view, "created_utc": utc_now()})
+                    sleep(.05)
+                    continue
             for current in frames:
                 for event in current["events"]:
                     projection = question_state.update(event)
                     if projection is not None:
                         append_event(output, {"event_type": "question_projection", **projection})
-            frame = frames[-1]
-            at = frame["index"]
+            frame = frames[-1] if frames else previous_frame
+            previous_frame = frame
+            at = frame["at_s"]
+            index = frame["index"]
             meta = windows.builder.meta
             token = {"schema": TOKEN, "metadata": meta, "tokens": [frame],
-                     "delivery": {"contract": "W", "at_s": at, "indices": [at],
+                     "delivery": {"contract": "W", "at_s": index, "indices": [index],
                                   "lost": None, "retransmissions": 0}}
             if dynamic_scope:
                 try:
@@ -308,7 +387,7 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
                     entries = [e for current in frames for e in current["events"]
                                if e["kind"] in {"operation", "process", "speech"}
                                or e.get("action") in {"speech_transcript", "speech_target_confirmed"}]
-                    if active is not None:
+                    if active is not None and frames:
                         append_event(output, {"event": "after", "session_id": meta["session_id"],
                             "clock_id": meta["clock_id"], "support_id": active, "utc": utc_now(), "token": token,
                             "operations_and_phases": entries, "from_sequence_exclusive": last_sequence})
@@ -321,16 +400,18 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
                             "status": "hold", "reason": "no-unique-verified-task-part-target", "evidence_ids": []}
                     view = coach_snapshot({"token": token}, base, list(history), meta["session_id"],
                                           worker_id, at, last_sequence, handled)
-                    view.update(read_only=True, candidates=[], automatic={"active": None})
+                    view.update(read_only=True, candidates=[], automatic={"active": None}, event_driven=event_driven)
                     publish(folder / "coach-preview.json", view)
                     continue
             skill = config.get("skill_assessment") or {}
             learning_context = context_key(token, config["task"], skill.get("level", "unknown"))
+            personal_context = context_key(token, config["task"], skill.get("level", "unknown"),
+                                           part=config["part"], personal=True)
             row = evaluate(token, config, profiles[name])
             recommendation = {}
             if learned_policy:
                 policy, policy_sha = learned_policy
-                recommendation = policy["rules"].get(learning_context, {})
+                recommendation = policy["rules"].get(personal_context if policy.get("learner_id") else learning_context, {})
                 candidate = recommendation.get("composition")
                 if candidate and candidate != name:
                     alternative = evaluate(token, config, profiles[candidate])
@@ -339,9 +420,13 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
                         row = alternative
                 row["learned_policy"] = {"sha256": policy_sha, "recommendation": recommendation,
                                          "selected_composition": row["composition"]}
-            row.update(learning_context=learning_context, skill_assessment=skill or None)
+            row.update(learning_context=learning_context, skill_assessment=skill or None, learner_id=learner_id,
+                       personal_learning_context=personal_context if learner_id else None)
             answer = row["decision"]
             base = answer
+            if pending is not None and pending.done():
+                reviewed_key, reviewed = pending_key, pending.result()
+                pending = None
             if dialogue_style and answer["status"] != "complete":
                 dialogue = context(row["token"])
                 speech_text = dialogue.get("speech", {}).get("text", "")
@@ -352,9 +437,6 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
                     job_key = (dialogue["utterance_id"], dialogue["transcript_revision"], tuple(job["allowed_actions"]),
                                dialogue["part_id"], dialogue["process_id"], dialogue["process_state_at_token"],
                                dialogue["last_observed_operation"], dialogue.get("confirmation", {}).get("reply_id"))
-                    if pending is not None and pending.done():
-                        reviewed_key, reviewed = pending_key, pending.result()
-                        pending = None
                     if model_command and pending is None and reviewed_key != job_key:
                         pending_key, pending = job_key, models.submit(call_model, job, model_command)
                     if model_command:
@@ -392,7 +474,7 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
             observations = [e for f in frames for e in f["events"]
                             if e["kind"] in {"operation", "process", "speech"}
                             or e.get("action") in {"speech_transcript", "speech_transcript_corrected", "speech_target_confirmed"}]
-            if active is not None:
+            if active is not None and frames:
                 append_event(output, {"event": "after", "session_id": session, "clock_id": clock,
                                       "support_id": active, "utc": utc_now(), "token": row["token"],
                                       "operations_and_phases": observations,
@@ -406,10 +488,11 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
                                    if e.get("action") in ("speech_transcript", "speech_transcript_corrected") else {})}
                                for e in observations)
                 view = coach_snapshot(row, base, list(history), session, worker_id, at, last_sequence, handled)
+                view["event_driven"] = event_driven
                 if base["status"] == "complete":
                     view["candidates"] = []
                 try:
-                    command = load_json((folder / "coach-command.json").read_bytes())
+                    command = load_json(command_path.read_bytes())
                 except (OSError, ValueError):
                     command = None
                 if solo_simulated:
@@ -489,8 +572,14 @@ def follow_session(log, config, profiles, name, worker_id, dialogue_style, model
 
 def training_examples(events, presentations):
     """Join worker decisions to Unity acknowledgements and order outcomes by Unity time."""
+    def token_time(row):
+        token = row["token"]
+        return token["tokens"][-1].get("at_s", token["delivery"]["at_s"])
+
     by_id = {}
     for event in events:
+        if event.get("event") not in {"decision", "after"}:
+            continue
         identity = (event["session_id"], event["clock_id"], event["support_id"])
         if event["event"] == "decision":
             if identity in by_id:
@@ -510,19 +599,19 @@ def training_examples(events, presentations):
         token_before = episode["decision"]["token"]
         if first:
             source_frame = next((row["token"] for row in followups
-                                 if row["token"]["delivery"]["at_s"] == first["token_at_s"]
+                                 if token_time(row) == first["token_at_s"]
                                  and row["token"]["tokens"][-1]["snapshot"]["last_sequence"] == first["token_sequence"]), None)
             if source_frame:
                 token_before = source_frame
             start = first["unity_displayed_at_s"]
-            after_display = [row for row in followups if row["token"]["delivery"]["at_s"] > start]
+            after_display = [row for row in followups if token_time(row) > start]
             ended = [row["unity_displayed_at_s"] for row in episode["presentations"]
                      if row["event_type"] == "cleared" and row["unity_displayed_at_s"] >= start]
             end = min(ended, default=math.inf)
             operations = [op for row in after_display for op in row["operations_and_phases"]
                           if start < op["observed_at_s"] <= end]
             after = next((row["token"] for row in after_display
-                          if row["token"]["delivery"]["at_s"] >= end), None)
+                          if token_time(row) >= end), None)
             if after is None and after_display:
                 after = after_display[-1]["token"]
         else:
@@ -567,6 +656,8 @@ def main():
     modes.choices["follow"].add_argument("--coach", action="store_true",
                                       help="Show candidates on the expert PC; wait for explicit approval")
     modes.choices["follow"].add_argument("--learned-policy", type=Path)
+    modes.choices["follow"].add_argument("--learner-id", help="Stable pseudonym for personal policy and training records")
+    modes.choices["follow"].add_argument("--event-driven", action="store_true")
     modes.choices["follow"].add_argument("--worker-id", help=argparse.SUPPRESS)
     modes.choices["follow"].add_argument("--model-source", default="external-command-unverified",
                                       help="Recorded provider or mock provenance label")
@@ -599,7 +690,8 @@ def main():
         follow(args.log, config, args.composition, dialogue_style=args.dialogue, model_command=args.model_command,
                model_source=args.model_source, coach=args.coach, worker_id=args.worker_id,
                learned_policy=load_policy(args.learned_policy) if args.learned_policy else None,
-               solo_simulated=args.solo_simulated, solo_auto=args.solo_auto, dynamic_scope=args.dynamic_scope)
+               solo_simulated=args.solo_simulated, solo_auto=args.solo_auto, dynamic_scope=args.dynamic_scope,
+               event_driven=args.event_driven, learner_id=args.learner_id)
     else:
         labels = load_json(args.cases.read_bytes())
         if not present(labels.get("provenance")):

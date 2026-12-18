@@ -16,6 +16,68 @@ KNOWLEDGE = load_json((Path(__file__).resolve().parents[2] / "docs/fixtures/work
 
 
 class SemanticEvaluationTest(unittest.TestCase):
+    def test_reference_expiry_is_evaluated_at_speech_end_across_engines(self):
+        fixture = Path(__file__).resolve().parents[2] / "docs/fixtures/semantic-grounding-v2"
+        original = read_observations(fixture / "observations.jsonl")
+        label = next(row for row in load_json((fixture / "design.json").read_bytes())["labels"]
+                     if row["utterance_id"] == "reference")
+        end = next(row for row in original if row.get("utterance_id") == "reference" and row.get("action") == "end")
+        reference = next(row for row in original if row.get("subject_id") == "reference"
+                         and row.get("relation_kind") == "refers_to_part")
+        rows = [{**row, "valid_until_s": end["observed_at_s"]} if row is reference else row for row in original]
+        question = next(row for row in project_questions(rows) if row["utterance_id"] == "reference")
+        self.assertIsNone(question["target"])
+
+        def model(job):
+            return {"intent": label["intent"], "part_id": reference["target_id"],
+                    "evidence_ids": [job["transcript_evidence_id"], reference["event_id"]]}
+
+        condition = {"id": "expiry", "kinds": sorted({row["kind"] for row in rows}),
+                     "direct_context": True, "token_fields": "all"}
+        score, = evaluate(rows, [label], condition, model)["scores"]
+        self.assertEqual(score["model_reason"], "invalid_model_target_evidence")
+        self.assertIsNone(score["target"])
+
+    def test_compact_history_scores_roots_from_the_actual_model_input(self):
+        fixture = Path(__file__).resolve().parents[2] / "docs/fixtures/semantic-grounding-v2"
+        records = read_observations(fixture / "observations.jsonl")
+        design = load_json((fixture / "design.json").read_bytes())
+        labels = [label for label in design["labels"] if label["utterance_id"] == "orientation"]
+        condition = {"id": "window", "kinds": sorted({row["kind"] for row in records}),
+                     "direct_context": True, "token_fields": "all", "compact_context": True,
+                     "recent_per_kind": 2, "history_seconds": 1}
+
+        def model(job):
+            available = {row["event_id"] for row in job["scene_token"]["observations"]}
+            available.add(job["transcript_evidence_id"])
+            self.assertEqual(sum(bool(set(group) & available) for group in labels[0]["required_root_groups"]), 1)
+            return {"intent": "ask_orientation", "part_id": None, "evidence_ids": [job["transcript_evidence_id"]]}
+
+        report = evaluate(records, labels, condition, model)
+        self.assertEqual(len(report["measured_model_calls"]), 1)
+        self.assertEqual(report["summary"]["available_root_groups"], 1)
+        self.assertEqual(report["summary"]["annotated_root_groups"], 2)
+
+    def test_transcript_id_is_required_in_both_token_presentations(self):
+        fixture = Path(__file__).resolve().parents[2] / "docs/fixtures/semantic-grounding-groq-pilot"
+        records = read_observations(fixture / "observations.jsonl")
+        labels = load_json((fixture / "design.json").read_bytes())["labels"]
+        for compact in (False, True):
+            condition = {"id": "direct", "kinds": ["operation"], "direct_context": True,
+                         "token_fields": "all", "compact_context": compact}
+            for transcript_roots in ([], ["fit/11"]):
+                with self.subTest(compact=compact, transcript_roots=transcript_roots):
+                    def model(job):
+                        self.assertIn("must include transcript_evidence_id", job["instruction"])
+                        self.assertEqual(job["transcript_evidence_id"], "fit/11")
+                        return {"intent": "ask_mount_location", "part_id": "bracket",
+                                "evidence_ids": ["fit/8", *transcript_roots]}
+
+                    score, = evaluate(records, labels, condition, model)["scores"]
+                    self.assertEqual(score["available_annotated_root_groups"], 2)
+                    self.assertEqual(score["target_outcome"], "correct" if transcript_roots else "information_hold")
+                    self.assertEqual(score["model_reason"], None if transcript_roots else "invalid_model_target_evidence")
+
     def test_direct_context_uses_speech_end_and_rejects_unobserved_target(self):
         fixture = Path(__file__).resolve().parents[2] / "docs/fixtures/semantic-grounding-v2"
         records = read_observations(fixture / "observations.jsonl")

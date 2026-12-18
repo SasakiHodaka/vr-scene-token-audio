@@ -1,4 +1,6 @@
 import copy
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +17,7 @@ from scene_token_work_forecast import forecast
 from scene_token_window_delta import MissingBase, export_delta, restore_delta
 from compare_dynamic_scene_queries import IndexedObservations
 from scene_token_projection_increment import apply_increment, fingerprint, projection_response
+from incremental_observation_packet import IncrementalObservationPacket
 from unity_observation_pipeline import (read_observations,import_archive,status_mapping,
     produce,deliver,Receiver,audio_view,run,SCHEMA)
 
@@ -27,6 +30,83 @@ def records(items):
 
 
 class DetailedPoseTests(unittest.TestCase):
+    def test_operation_target_sentinels_are_normalized_at_producer_boundary(self):
+        source = records([
+            (0, {"kind":"operation", "object_id":"part-A", "action":"grab", "target_id":""}),
+            (0, {"kind":"operation", "object_id":"part-A", "action":"release", "target_id":"unknown"}),
+            (0, {"kind":"operation", "object_id":"part-A", "action":"attach", "target_id":"not_applicable"}),
+            (0, {"kind":"native", "object_id":"part-A", "action":"attachment_rejected",
+                 "target_id":""}),
+        ])
+        packet = produce(source, {})
+        targets = [event.get("target_id") for event in packet["tokens"][0]["events"]]
+        self.assertEqual(targets, [None, None, None, None])
+        self.assertEqual([event["target_id"] for event in source],
+                         ["", "unknown", "not_applicable", ""])
+
+    def test_bounded_incremental_packet_preserves_latest_scene_token(self):
+        rows=records([
+            (0,{"kind":"session_start"}),
+            (12,{"kind":"native","action":"interval_elapsed"}),
+            (12,{"kind":"pose","action":"hand_pose","object_id":"hand",
+                 "has_position":True,"position":{"x":1,"y":2,"z":3}}),
+            (24,{"kind":"native","action":"interval_elapsed"}),
+        ])
+        bounded=IncrementalObservationPacket(history_limit=5)
+        reference=IncrementalObservationPacket()
+        for row in rows:
+            actual=bounded.append([row])
+            expected=reference.append([row])
+            self.assertEqual(actual["tokens"][-1],expected["tokens"][-1])
+            self.assertLessEqual(len(actual["tokens"]),5)
+        self.assertEqual(bounded.tokens[0]["index"],20)
+        self.assertEqual(bounded.tokens[-1]["index"],24)
+        self.assertEqual(bounded._events_by_frame,[frame["events"] for frame in bounded.tokens])
+
+    def test_incremental_packet_history_limit_must_be_positive(self):
+        for value in (0,-1,True,1.5):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                IncrementalObservationPacket(history_limit=value)
+
+    def test_captured_foreground_session_fixture_replays_deterministically(self):
+        path=Path(__file__).resolve().parents[2]/"docs/fixtures/foreground-browser-poll-20261218-observations.jsonl"
+        metadata=json.loads(path.with_suffix(".meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["sha256"],__import__("hashlib").sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(metadata["origin"],"synthetic_python_persona_simulation")
+        rows=read_observations(path)
+        self.assertEqual(len(rows),90)
+        self.assertEqual(rows[0]["execution_mode"],"python_persona_simulation")
+        self.assertEqual(rows[-1]["sequence"],90)
+        packet=produce(rows,{})
+        replay=produce(read_observations(path),{})
+        self.assertEqual(replay,packet)
+        self.assertEqual(packet["metadata"]["physical_event_times_available"],False)
+        delivery=deliver(packet,"W",len(packet["tokens"])-1)
+        receiver=Receiver(encode(delivery))
+        self.assertTrue(receiver.ready)
+        self.assertEqual(receiver.meta["execution_mode"],"python_persona_simulation")
+
+    def test_fixture_export_cli_preserves_bytes_provenance_and_refuses_overwrite(self):
+        source=Path(__file__).resolve().parents[2]/"docs/fixtures/foreground-browser-poll-20261218-observations.jsonl"
+        original=source.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/"scenario.jsonl"
+            command=[sys.executable,str(Path(__file__).resolve().parents[1]/"export_observation_fixture.py"),
+                     str(source),"--output",str(output)]
+            result=subprocess.run(command,capture_output=True,text=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr)
+            metadata=json.loads(result.stdout)
+            sidecar=json.loads(output.with_suffix(".meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(output.read_bytes(),original)
+            self.assertEqual(metadata,sidecar)
+            self.assertEqual(sidecar["execution_mode"],"python_persona_simulation")
+            self.assertEqual(sidecar["human_operation_verified"],False)
+            self.assertEqual(sidecar["physical_event_timing"],"not asserted by this exporter")
+            before=output.read_bytes()
+            repeated=subprocess.run(command,capture_output=True,text=True,timeout=10)
+            self.assertEqual(repeated.returncode,2)
+            self.assertEqual(output.read_bytes(),before)
+
     def test_rotations_and_tracking_space_are_recovered_with_capture_evidence(self):
         orientation = '{"x":0,"y":0,"z":0,"w":1}'
         hand = '{"frame":"xr_tracking_origin","position":{"x":0,"y":1,"z":2},"rotation":' + orientation + '}'
@@ -47,6 +127,40 @@ class DetailedPoseTests(unittest.TestCase):
         receiver = Receiver(encode(deliver(produce([*rows, missing], {}), "W", 3)))
         result = receiver.query(dict(kind="state", domain="xr_hand", entity="right", field="pose"))
         self.assertNotEqual(result["status"], "known")
+
+
+class IncrementalPacketTests(unittest.TestCase):
+    def test_incremental_packet_matches_full_replay_at_each_observation(self):
+        rows=records([(0,dict(kind="session_start"))])
+        for i in range(1,121):
+            at=i*.13
+            if i%5==0:
+                row=dict(kind="operation",action="grab" if i%10==0 else "release",object_id="part")
+            elif i%3==0:
+                row=dict(kind="native",action="object_orientation",object_id="part",
+                         evidence_note='{"x":0,"y":0,"z":0,"w":1}')
+            else:
+                row=dict(kind="pose",object_id="part",has_position=True,
+                         position={"x":i*.001,"y":0,"z":0})
+            rows.append(records([(at,row)])[0] | {"event_id":f"unit/{i+1}","sequence":i+1})
+        incremental=IncrementalObservationPacket()
+        packet=None
+        for row in rows:
+            packet=incremental.append([row])
+            self.assertEqual(packet,produce(rows[:row["sequence"]],{}),msg=f"sequence {row['sequence']}")
+
+    def test_incremental_packet_rejects_sequence_and_time_rewrites(self):
+        initial=records([(0,dict(kind="session_start"))])
+        producer=IncrementalObservationPacket()
+        producer.append(initial)
+        later=records([(.5,dict(kind="operation",action="grab",object_id="part"))])[0]
+        with self.assertRaises(ValueError):
+            producer.append([{**later,"sequence":3}])
+        valid={**later,"sequence":2,"event_id":"unit/2"}
+        producer.append([valid])
+        earlier=records([(.25,dict(kind="operation",action="release",object_id="part"))])[0]
+        with self.assertRaises(ValueError):
+            producer.append([{**earlier,"sequence":3,"event_id":"unit/3"}])
 
 
 class IncrementalPublicationTests(unittest.TestCase):
@@ -78,6 +192,56 @@ class IncrementalPublicationTests(unittest.TestCase):
             restore_delta(delta, None)
         with self.assertRaises(ValueError):
             restore_delta({**delta, "sha256": "incorrect"}, first)
+
+    def test_event_updates_share_a_window_without_conflicting(self):
+        rows = records([(0, dict(kind="session_start")),
+                        (.1, dict(kind="process", process_id="fit", process_state="started")),
+                        (.2, dict(kind="operation", action="grab", object_id="part")),
+                        (.3, dict(kind="operation", action="attach", object_id="part", target_id="mount")),
+                        (1.4, dict(kind="pose", object_id="part", has_position=True,
+                                  position={"x": 0, "y": 0, "z": 0})),
+                        (2.1, dict(kind="session_end"))])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "observations.jsonl"
+            path.write_bytes(b"".join(encode(row) + b"\n" for row in rows))
+            tokens = [export_frame(packet, frame) for packet, frame in
+                      publication_frames(path, {}, True, True, event_driven=True)]
+            self.assertEqual([token["metadata"]["index"] for token in tokens], [0, 1, 1, 1, 3])
+            self.assertEqual([token["metadata"]["update_sequence"] for token in tokens], list(range(1, 6)))
+            self.assertEqual(len({token["metadata"]["token_id"] for token in tokens}), 5)
+            archive = Path(directory) / "receiver.jsonl"
+            with archive.open("wb") as stream:
+                latest = Latest(stream)
+                self.assertTrue(all(latest.receive(token) for token in tokens[:4]))
+                self.assertFalse(latest.receive(tokens[2]))
+                self.assertFalse(latest.receive(tokens[3]))
+                conflict = copy.deepcopy(tokens[3])
+                conflict["metadata"]["catalog_basis"] = "different"
+                with self.assertRaises(ValueError):
+                    latest.receive(conflict)
+                self.assertEqual(latest.receiver.tokens[-1]["events"], rows[1:4])
+                self.assertEqual(latest.receiver.at, .3)
+                self.assertTrue(latest.receive(tokens[-1]))
+                self.assertEqual(latest.receiver.tokens[-1]["events"], rows[4:])
+                self.assertEqual(latest.receiver.at, 2.1)
+            replay = archived_delivery(archive)
+            self.assertEqual(replay, deliver(produce(rows, {}), "F", 3))
+            delta = export_delta(tokens[3], tokens[2])
+            self.assertEqual(restore_delta(delta, tokens[2]), tokens[3])
+            self.assertEqual(restore_delta(delta, tokens[3]), tokens[3])
+            with self.assertRaises(MissingBase):
+                restore_delta(delta, tokens[1])
+            with self.assertRaises(MissingBase):
+                restore_delta(delta, None)
+            with archive.open("wb") as stream:
+                reconnect = Latest(stream)
+                self.assertTrue(reconnect.receive(tokens[0]))
+                self.assertTrue(reconnect.receive(tokens[3]))
+                self.assertEqual(reconnect.skipped_updates, ((2, 3),))
+                self.assertFalse(reconnect.receive(tokens[2]))
+                self.assertEqual(reconnect.receiver.snapshot["last_sequence"], 4)
+            with self.assertRaises(ValueError):
+                archived_delivery(archive)
 
     def test_sqlite_temporal_state_keeps_cutoff_and_root(self):
         rows = records([(0, dict(kind="session_start")),
@@ -126,6 +290,8 @@ class WorkForecastTests(unittest.TestCase):
             (.1, dict(kind="process", process_id="next", process_state="not_started")),
             (.2, dict(kind="relation", action="add", relation_kind="requires",
                       relation_id="dependency", subject_id="next", target_id="first")),
+            (.3, dict(kind="relation", action="add", relation_kind="uses_part",
+                      relation_id="required-part", subject_id="next", target_id="panel")),
             (1.1, dict(kind="process", process_id="first", process_state="completed")),
         ])
         packet = produce(rows, {"catalog_complete": True, "catalog_basis": "test declared complete"})
@@ -134,6 +300,19 @@ class WorkForecastTests(unittest.TestCase):
         self.assertEqual(before["phases"][0]["status"], "blocked")
         self.assertEqual(after["phases"][0]["status"], "eligible_candidate")
         self.assertIn("unit/3", after["phases"][0]["evidence_ids"])
+        candidate = after["phases"][0]
+        self.assertEqual(candidate["required_part_ids"], ["panel"])
+        self.assertIn("unit/4", candidate["evidence_ids"])
+        self.assertEqual(candidate["part_readiness"], {"panel": "unknown"})
+        self.assertEqual(candidate["missing_part_ids"], [])
+        self.assertEqual(candidate["prediction_type"], "definition_derived_eligibility")
+        self.assertFalse(candidate["is_observed_fact"])
+        self.assertEqual(candidate["as_of_sequence"], after["as_of_sequence"])
+        self.assertEqual(candidate["valid_through_sequence"], after["as_of_sequence"])
+        self.assertIn("workflow_definition_change", candidate["invalidated_by"])
+        self.assertIsNone(candidate["valid_until_s"])
+        self.assertEqual(after["behavioral_prediction"], False)
+        self.assertIn("conditional_on_complete_observations", candidate["uncertainty"])
         packet = produce(rows, {})
         self.assertEqual(forecast(Receiver(encode(deliver(packet, "W", 2))))["status"], "unavailable")
 

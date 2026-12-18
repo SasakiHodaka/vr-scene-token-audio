@@ -20,7 +20,11 @@ from unity_observation_pipeline import Receiver, deliver, encode, load_json, pro
 MODES = ("sqlite", "raw", "full", "replacement", "increment")
 
 
-def evaluate(records, config, workload, compression=False):
+class SimulatedOutage(Exception):
+    """No server request is allowed during a disconnected workload step."""
+
+
+def evaluate(records, config, workload, compression=False, *, local_index=False):
     def wire(value):
         data = encode(value)
         return gzip.compress(data, compresslevel=6, mtime=0) if compression else data
@@ -85,8 +89,11 @@ def evaluate(records, config, workload, compression=False):
         thread.start()
         url = f"http://127.0.0.1:{server.server_port}/evaluation"
 
-        def request(mode, at, **fields):
-            payload = wire({"mode": mode, "at": at, **fields})
+        def request(mode, at, *, connected, **fields):
+            if not connected:
+                raise SimulatedOutage
+            server_mode = "raw" if mode == "local_sqlite" else mode
+            payload = wire({"mode": server_mode, "at": at, **fields})
             started = perf_counter_ns()
             with urlopen(Request(url, data=payload), timeout=10) as response:
                 data = response.read()
@@ -98,8 +105,9 @@ def evaluate(records, config, workload, compression=False):
 
         results = {}
         final = len(packet["tokens"]) - 1
+        local_indexes = {}
         try:
-            for mode in MODES:
+            for mode in (*MODES, "local_sqlite") if local_index else MODES:
                 started = perf_counter_ns()
                 cached, horizons, buffers, answers, receiver_ns = {}, {}, {}, [], 0
                 call_start = len(calls)
@@ -108,53 +116,69 @@ def evaluate(records, config, workload, compression=False):
                     at = final if item["at_s"] == "final" else item["at_s"]
                     query = item["query"]
                     key = (who, at)
-                    if mode == "sqlite":
-                        query_key = (key, encode(query))
-                        if query_key not in cached:
-                            cached[query_key] = request(mode, at, query=query)
-                        actual = cached[query_key]
-                    elif mode in ("raw", "full"):
-                        horizon, local = horizons.get(who, (-1, None))
-                        if at > horizon:
-                            response = request(mode, at, first=horizon + 1)
-                            received = buffers.setdefault(who, {"frames": [], "records": []})
-                            for name, value in response.items():
-                                if name in ("frames", "records"):
-                                    received[name].extend(value)
+                    connected = item.get("connected", True)
+                    if type(connected) is not bool:
+                        raise ValueError("connected must be Boolean")
+                    start_exchanges = len(calls)
+                    try:
+                        if mode == "sqlite":
+                            query_key = (key, encode(query))
+                            if query_key not in cached:
+                                cached[query_key] = request(mode, at, connected=connected, query=query)
+                            actual = cached[query_key]
+                        elif mode in ("raw", "full", "local_sqlite"):
+                            horizon, local = horizons.get(who, (-1, None))
+                            if at > horizon:
+                                response = request(mode, at, connected=connected, first=horizon + 1)
+                                received = buffers.setdefault(who, {"frames": [], "records": []})
+                                for name, value in response.items():
+                                    if name in ("frames", "records"):
+                                        received[name].extend(value)
+                                    else:
+                                        received[name] = value
+                                start_restore = perf_counter_ns()
+                                if mode == "raw":
+                                    local = produce(received["records"], received["config"])
+                                elif mode == "local_sqlite":
+                                    updated = IndexedObservations(received["records"], received["config"])
+                                    if who in local_indexes:
+                                        local_indexes[who].db.close()
+                                    local_indexes[who] = local = updated
                                 else:
-                                    received[name] = value
-                            start_restore = perf_counter_ns()
-                            if mode == "raw":
-                                local = produce(received["records"], received["config"])
-                            else:
-                                local = {"schema": received["schema"], "metadata": received["metadata"],
-                                         "tokens": received["frames"]}
-                            horizons[who] = at, local
-                            receiver_ns += perf_counter_ns() - start_restore
-                        begin = perf_counter_ns()
-                        if key not in cached:
-                            cached[key] = Receiver.from_packet(deliver(local, "F", at))
-                        actual = verified_answer(cached[key], query)
-                        receiver_ns += perf_counter_ns() - begin
-                    else:
-                        fields, local = cached.get(key, (set(), None))
-                        if local is None:
-                            response = request(mode, at, held=[], fields=sorted(COMMON))
-                            fields, local = set(COMMON), response["projection"]
-                        needed = purpose_fields(query) - fields
-                        if needed:
-                            response = request(mode, at, held=sorted(fields), fields=sorted(needed),
-                                               base=fingerprint(local))
+                                    local = {"schema": received["schema"], "metadata": received["metadata"],
+                                             "tokens": received["frames"]}
+                                horizons[who] = at, local
+                                receiver_ns += perf_counter_ns() - start_restore
                             begin = perf_counter_ns()
-                            local = apply_increment(local, response["increment"]) if mode == "increment" else response["projection"]
+                            if mode == "local_sqlite":
+                                actual = local.query(query, at)
+                            else:
+                                if key not in cached:
+                                    cached[key] = Receiver.from_packet(deliver(local, "F", at))
+                                actual = verified_answer(cached[key], query)
                             receiver_ns += perf_counter_ns() - begin
-                            fields |= needed
-                        cached[key] = fields, local
-                        begin = perf_counter_ns()
-                        actual = verified_answer(Receiver.from_packet(local), query)
-                        receiver_ns += perf_counter_ns() - begin
+                        else:
+                            fields, local = cached.get(key, (set(), None))
+                            if local is None:
+                                response = request(mode, at, connected=connected, held=[], fields=sorted(COMMON))
+                                fields, local = set(COMMON), response["projection"]
+                            needed = purpose_fields(query) - fields
+                            if needed:
+                                response = request(mode, at, connected=connected, held=sorted(fields), fields=sorted(needed),
+                                                   base=fingerprint(local))
+                                begin = perf_counter_ns()
+                                local = apply_increment(local, response["increment"]) if mode == "increment" else response["projection"]
+                                receiver_ns += perf_counter_ns() - begin
+                                fields |= needed
+                            cached[key] = fields, local
+                            begin = perf_counter_ns()
+                            actual = verified_answer(Receiver.from_packet(local), query)
+                            receiver_ns += perf_counter_ns() - begin
+                    except SimulatedOutage:
+                        actual = {"status": "hold", "value": None, "reason": "network-unavailable"}
                     expected = workload["expected"][item["id"]]
-                    answers.append({"id": item["id"], "actual": actual,
+                    answers.append({"id": item["id"], "actual": actual, "connected": connected,
+                                    "exchanges": len(calls) - start_exchanges,
                                     "correct": all(actual[field] == expected[field] for field in ("status", "value"))})
                 exchanges = calls[call_start:]
                 results[mode] = {"answers": answers, "exchanges": len(exchanges),
@@ -165,6 +189,8 @@ def evaluate(records, config, workload, compression=False):
                                  "receiver_query_merge_ns": receiver_ns,
                                  "elapsed_ns": perf_counter_ns() - started}
         finally:
+            for local in local_indexes.values():
+                local.db.close()
             server.shutdown()
             thread.join()
             index.db.close()
@@ -178,9 +204,10 @@ def main():
     for name in ("observations", "config", "workload", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--gzip", action="store_true")
+    parser.add_argument("--local-index", action="store_true", help="Include a receiver-side SQLite index over downloaded raw observations")
     args = parser.parse_args()
     report = evaluate(read_observations(args.observations), load_json(args.config.read_bytes()),
-                      load_json(args.workload.read_bytes()), compression=args.gzip)
+                      load_json(args.workload.read_bytes()), compression=args.gzip, local_index=args.local_index)
     report["inputs"] = {str(path): sha256(path.read_bytes()).hexdigest()
                         for path in (args.observations, args.config, args.workload)}
     with args.output.open("xb") as stream:

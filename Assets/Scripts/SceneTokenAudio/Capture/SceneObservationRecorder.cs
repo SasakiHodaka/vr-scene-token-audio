@@ -29,6 +29,7 @@ namespace SceneTokenAudio.Capture
     // Observation only. No inferred installer, ASR, process completion or semantic targets.
     public sealed class SceneObservationRecorder : MonoBehaviour
     {
+        public event Action<string> ObservationWritten;
         public string OutputPath { get; private set; }
         public string LastError { get; private set; }
         public string SessionId { get; private set; }
@@ -109,9 +110,12 @@ namespace SceneTokenAudio.Capture
             record.observed_at_s = ElapsedSeconds;
             try
             {
-                writer.WriteLine(JsonUtility.ToJson(record));
+                var json = JsonUtility.ToJson(record);
+                writer.WriteLine(json);
                 if (!buffer) writer.Flush();
                 Count++;
+                try { ObservationWritten?.Invoke(json); }
+                catch (Exception e) { Debug.LogError("Observation transport enqueue failed: " + e.Message); }
             }
             catch (Exception e) { LastError = e.Message; writer.Dispose(); writer = null; throw; }
         }

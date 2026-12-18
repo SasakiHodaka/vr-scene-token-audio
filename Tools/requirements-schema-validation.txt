@@ -1,0 +1,2 @@
+# Optional development-time validator for the integrated Scene Token Draft 2020-12 schema.
+jsonschema>=4.18,<5

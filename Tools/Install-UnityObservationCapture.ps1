@@ -1,5 +1,5 @@
 param(
-    [string]$CaptureProject = 'C:\Users\acd-pc67\Downloads\fusion-vr-training-2.0.6'
+    [string]$CaptureProject = (Join-Path $env:USERPROFILE 'Downloads\fusion-vr-training-2.0.6')
 )
 $ErrorActionPreference = 'Stop'
 $observationRoot = Split-Path -Parent $PSScriptRoot

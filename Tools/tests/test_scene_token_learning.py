@@ -28,6 +28,20 @@ class LearningTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "two reviewed sessions"):
             train(samples[:1] * 5)
 
+    def test_personal_policy_uses_only_matching_learner_and_task(self):
+        samples = [episode("one", action="hint"), episode("two", action="hint"),
+                   episode("other", action="direct"), episode("held-out", action="hint")]
+        for row in samples:
+            row["learner_id"] = "B" if row["session_id"] == "other" else "A"
+            row["personal_learning_context"] = context_key(row["token"], "task", personal=True)
+        policy = train(samples[:3], "A")
+        self.assertEqual(policy["training_sessions"], ["one", "two"])
+        self.assertEqual(evaluate(policy, samples[3:])["counts"]["action"]["correct"], 1)
+        samples[3]["personal_learning_context"] = context_key(samples[3]["token"], "other", personal=True)
+        self.assertEqual(evaluate(policy, samples[3:])["counts"]["action"]["abstained"], 1)
+        with self.assertRaisesRegex(ValueError, "another learner"):
+            evaluate(policy, samples[2:3])
+
     def test_older_exports_cannot_substitute_later_token_for_decision_context(self):
         rows = [episode("one", composition="C3"), episode("two", composition="C3")]
         for row in rows:

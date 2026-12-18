@@ -1,4 +1,5 @@
 {
   "name": "SceneTokenAudio",
-  "rootNamespace": "SceneTokenAudio"
+  "rootNamespace": "SceneTokenAudio",
+  "references": ["Unity.InputSystem"]
 }

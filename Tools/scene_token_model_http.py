@@ -3,6 +3,7 @@ import argparse
 import math
 import os
 import sys
+from time import perf_counter_ns
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -38,8 +39,11 @@ def provider_options(url, model, token, *, groq_free_ledger=None, groq_wait=Fals
     if groq_free_ledger is not None:
         if url != GROQ_URL or model != GROQ_MODEL:
             raise ValueError("The Groq Free ledger is only for the configured Groq GPT-OSS-120B endpoint")
+        token = token.strip() if token is not None else None
         if not token:
             raise ValueError("SCENE_TOKEN_MODEL_API_KEY is required for Groq")
+        if not token.isascii() or any(not 33 <= ord(character) <= 126 for character in token):
+            raise ValueError("The Groq API key contains characters invalid in an Authorization header")
         return {"token": token, "quota": GroqQuota(groq_free_ledger, wait=groq_wait)}
     if endpoint.hostname == "api.groq.com":
         raise ValueError("Groq requires --groq-free-ledger after confirming the Free plan")
@@ -71,6 +75,8 @@ def request_json(job, url, model, token=None, *, temperature=None, reasoning_eff
         if reasoning_effort is not None:
             raise ValueError("Omit reasoning_effort for this Ollama profile")
     headers = {"Content-Type": "application/json"}
+    if hostname == "api.groq.com":
+        headers["User-Agent"] = "scene-token-research/1.0"
     if token:
         headers["Authorization"] = f"Bearer {token}"
     body = {"model": model, "messages": [
@@ -91,21 +97,28 @@ def request_json(job, url, model, token=None, *, temperature=None, reasoning_eff
         body["max_tokens" if ollama else "max_completion_tokens"] = max_completion_tokens
     wire = encode(body)
     reserved = None
+    quota_started = perf_counter_ns()
     if quota is not None:
         # Budget a conservative byte-based input estimate plus output and chat framing.
         reserved = quota.reserve(len(wire) + max_completion_tokens + 128)
+    request_started = perf_counter_ns()
     try:
         with build_opener(NoRedirect()).open(Request(url, data=wire, headers=headers), timeout=12) as response:
             quota_headers = response.headers
             if quota is not None:
                 quota.observe(quota_headers, response.status)
-            payload = load_json(response.read(65537))
+            response_wire = response.read(65537)
+            response_received = perf_counter_ns()
+            payload = load_json(response_wire)
             request_id = quota_headers.get("x-request-id")
     except HTTPError as error:
         if quota is not None:
             quota.observe(error.headers, error.code)
         if record_response is not None:
             record_response({"http_status": error.code, "retry_after": error.headers.get("Retry-After"),
+                             "http_request_body_bytes": len(wire),
+                             "quota_wait_ns": request_started - quota_started,
+                             "request_elapsed_ns": perf_counter_ns() - request_started,
                              "rate_limits": rate_headers(error.headers)})
         raise
     if reserved is not None:
@@ -113,6 +126,9 @@ def request_json(job, url, model, token=None, *, temperature=None, reasoning_eff
     choice = payload["choices"][0]
     if record_response is not None:
         record_response({"response_model": payload.get("model"), "request_id": request_id,
+                         "http_request_body_bytes": len(wire), "http_response_body_bytes": len(response_wire),
+                         "quota_wait_ns": request_started - quota_started,
+                         "request_elapsed_ns": response_received - request_started,
                          "system_fingerprint": payload.get("system_fingerprint"),
                          "rate_limits": rate_headers(quota_headers),
                          "finish_reason": choice.get("finish_reason"), "usage": payload.get("usage"),

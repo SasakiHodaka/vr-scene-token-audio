@@ -43,7 +43,11 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
     int Condition => SessionState.GetInt(Prefix + "Condition", 0);
     string RecognitionPreference => SceneTokenCaptureAdapter.RecognitionPreference(TrialConditions[Condition]);
     bool LiveRecognition => EditorPrefs.GetBool(RecognitionPreference, Condition != 0);
-    string WorkerMode => Condition == 2 ? "solo-auto" : "solo-manual";
+    bool EventDriven => EditorPrefs.GetBool(Prefix + "EventDriven", false);
+    string WorkerMode => Condition == 2
+        ? (EditorPrefs.GetBool(Prefix + "ExpertApproval", false) ? "pair" : "solo-auto")
+        : "solo-manual";
+    string CoachUrl => "http://127.0.0.1:8765/" + (Condition == 1 ? "baseline" : "coach");
     bool ScenePlay => SessionState.GetBool(Prefix + "ScenePlay", false);
     bool Pending => SessionState.GetBool(Prefix + "Pending", false);
     SceneTokenCaptureAdapter Adapter => EditorApplication.isPlaying
@@ -125,7 +129,7 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
         if (openedCoach && session != null)
         {
             if (GUILayout.Button("熟練者画面を開く"))
-                Application.OpenURL("http://127.0.0.1:8765/baseline");
+                Application.OpenURL(CoachUrl);
             if (!string.IsNullOrEmpty(secret) && GUILayout.Button("パスワードをコピー（利用者名 viewer）"))
                 EditorGUIUtility.systemCopyBuffer = secret;
         }
@@ -139,6 +143,13 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
             EditorPrefs.SetString(Prefix + "Python", EditorGUILayout.TextField("Python", EditorPrefs.GetString(Prefix + "Python", "python")));
             EditorPrefs.SetBool(RecognitionPreference, EditorGUILayout.Toggle("収録中のWindows速報", LiveRecognition));
             EditorPrefs.SetBool(Prefix + "Whisper", EditorGUILayout.Toggle("収録後のWhisper", EditorPrefs.GetBool(Prefix + "Whisper", true)));
+            EditorPrefs.SetBool(Prefix + "EventDriven", EditorGUILayout.Toggle("????????????", EventDriven));
+            EditorPrefs.SetBool(Prefix + "ExpertApproval", EditorGUILayout.Toggle("?????????",
+                EditorPrefs.GetBool(Prefix + "ExpertApproval", false)));
+            EditorPrefs.SetString(Prefix + "LearnerId", EditorGUILayout.TextField("???ID????",
+                EditorPrefs.GetString(Prefix + "LearnerId")));
+            EditorPrefs.SetString(Prefix + "LearnedPolicy", EditorGUILayout.TextField("??????JSON",
+                EditorPrefs.GetString(Prefix + "LearnedPolicy")));
             EditorPrefs.SetString(Prefix + "ModelUrl", EditorGUILayout.TextField("モデルURL", EditorPrefs.GetString(Prefix + "ModelUrl")));
             EditorPrefs.SetString(Prefix + "Model", EditorGUILayout.TextField("モデル名", EditorPrefs.GetString(Prefix + "Model")));
             if (GUILayout.Button("日本語認識器を確認") && job == null) LaunchJob("check-asr");
@@ -281,7 +292,7 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
                 session = Run("start", Log, $" --mode {WorkerMode}" +
                     (ScenePlay ? " --scene-play" : Condition == 2 ? " --scene-scope" : "") +
                     (Adapter.RecognitionEnabled ? " --asr" : "") +
-                    ModelArguments(), true);
+                    SupportArguments(), true);
                 message = "収録中。登録した終端工程で自動保存します。途中で終える場合は右手グリップ＋Bを2秒。";
             }
             catch (Exception error) { failing = true; message = error.Message; UnityEngine.Debug.LogException(error); }
@@ -306,11 +317,11 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
                 else if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
             }
         }
-        if (!openedCoach && session != null && Condition == 1 &&
+        if (!openedCoach && session != null && (Condition == 1 || WorkerMode == "pair") &&
             !string.IsNullOrEmpty(Log) && Directory.GetDirectories(Path.GetDirectoryName(Log), "session-run-*").Length > 0)
         {
             openedCoach = true;
-            Application.OpenURL("http://127.0.0.1:8765/baseline");
+            Application.OpenURL(CoachUrl);
         }
         if (job != null && job.HasExited)
         {
@@ -346,14 +357,24 @@ public sealed class SceneTokenExperimentWindow : EditorWindow
         Repaint();
     }
 
-    string ModelArguments()
+    string SupportArguments()
     {
         if (Condition != 2) return "";
+        var arguments = Adapter && Adapter.eventFocusedCapture ? " --event-driven" : "";
+        var learnerId = EditorPrefs.GetString(Prefix + "LearnerId").Trim();
+        var policy = EditorPrefs.GetString(Prefix + "LearnedPolicy").Trim();
+        if (!string.IsNullOrEmpty(learnerId)) arguments += " --learner-id " + Quote(learnerId);
+        if (!string.IsNullOrEmpty(policy))
+        {
+            if (string.IsNullOrEmpty(learnerId) || !File.Exists(policy))
+                throw new InvalidOperationException("???ID??????????JSON??????????");
+            arguments += " --learned-policy " + Quote(policy);
+        }
         var model = EditorPrefs.GetString(Prefix + "Model");
         var url = EditorPrefs.GetString(Prefix + "ModelUrl");
-        if (string.IsNullOrEmpty(model) && string.IsNullOrEmpty(url)) return "";
+        if (string.IsNullOrEmpty(model) && string.IsNullOrEmpty(url)) return arguments;
         if (string.IsNullOrEmpty(model) || string.IsNullOrEmpty(url)) throw new InvalidOperationException("モデルURLとモデル名を設定してください。");
-        return " --model " + Quote(model) + " --model-url " + Quote(url);
+        return arguments + " --model " + Quote(model) + " --model-url " + Quote(url);
     }
 
     void LaunchJob(string action)

@@ -1,0 +1,456 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene Token | PC組立</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#142e41;font:16px system-ui}
+main{max-width:1150px;margin:auto;padding:24px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}article{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+section{background:white;border:1px solid #d8e1ea;border-radius:14px;padding:18px;min-width:0}
+canvas{width:100%;background:#102639;border-radius:10px;touch-action:none}
+button,a,textarea{font:inherit;border-radius:7px;padding:9px 12px}button,a{border:0;background:#e1eef3;color:#124e68;cursor:pointer}
+button.primary{background:#08675e;color:white}button:disabled{opacity:.4;cursor:default}
+textarea{width:100%;margin:12px 0;border:1px solid #afc2d1}b{color:#08675e}
+h1{font-size:23px}h2{font-size:17px}p{overflow-wrap:anywhere;white-space:pre-wrap}
+small{color:#466578}#forecast{white-space:pre-line}#hint{color:#884408;font-weight:bold}#error{color:#a13122}
+@media(max-width:790px){article{grid-template-columns:1fr}}
+</style>
+<main><header><h1 id="title">Scene Token　熟練者</h1><a id="other" href="/learner" target="_blank">作業者画面 ↗</a></header>
+<article><section><nav><button id="free">自由視点</button><button id="front">作業者側（固定）</button><button id="first" disabled>頭部追従</button><button id="drone">完成形を参照</button><small id="clock"></small></nav>
+<p><canvas width="800" height="540" id="scene"></canvas></p>
+<small><span id="geometry">簡略形状</span>｜ドラッグで回転・ホイールで拡大　破線枠は取付先の模式図</small>
+<p id="view"></p><p id="position"></p><b id="hint"></b><button id="speakSupport" disabled>承認済み支援を音声で再生</button></section>
+<section><h2>受信した観測</h2><p id="observed"></p><small id="changes"></small>
+<div id="coach"><nav><button id="leg">脚の把持履歴</button><button id="board">上板の把持履歴</button></nav>
+<p id="history"></p><h2>支援候補</h2><p id="suggest"></p><small id="candidate-meta"></small><div id="coexisting-failures" hidden><b>Concurrent observations</b><div id="failure-list"></div></div>
+<div id="precedent" hidden><small>Similar earlier support examples. Outcomes are observations, not proof of causal effect.</small><div id="precedent-items"></div></div>
+<textarea id="text" rows="3" maxlength="240" placeholder="直接指示または修正文"></textarea>
+<nav><button class="primary" id="direct">直接送信</button><button id="approve">承認</button><button id="edit">修正送信</button><button id="reject">却下</button></nav>
+<small>逐次予測は参考表示のみ。<span id="forecast"></span></small></div>
+<div id="learner" hidden><h2>組立操作</h2><nav id="commands"></nav><input id="question" maxlength="240" placeholder="作業に関する質問"><button id="ask">発話を模擬</button>
+<p id="checkTarget" hidden>字幕の対象を確認し、質問欄に入力してください。<button id="useCandidate" hidden></button></p></div>
+<h2>音声</h2><nav><button id="listen">受信開始</button><button id="talk">マイク開始</button>
+<select id="target"><option value="">中央・対象なし</option><option value="magnetic-leg">脚</option><option value="upper-board">上板</option></select>
+<label id="voiceKindWrap">送信種別 <select id="voiceKind"><option value="conversation">通常会話</option><option value="support">状態依存の支援音声</option></select></label></nav>
+<label><input type="checkbox" id="asr">端末内で日本語認識</label>
+<p id="caption"></p><small id="audio"></small><p id="error" role="alert"></p></section></article></main>
+<script>
+const el=id=>document.getElementById(id), learner=location.pathname==='/learner';
+function renderObservedFailures(assessment){
+ const failures=assessment?.observed?.coexisting_failures||[];
+ const issuePanel=el('coexisting-failures'), issueList=el('failure-list');
+ issueList.replaceChildren();
+ for(const failure of failures){
+  const item=document.createElement('p');
+  item.textContent=(failure.priority==='current_trigger'?'Current trigger':'Coexisting issue')+' | '+
+   (failure.part||'Unknown part')+' -> '+(failure.target_id||'Unknown target')+
+   ' | rank '+(failure.priority_rank??'?')+' | '+(failure.work_impact||'impact unknown')+
+   ' | '+(failure.priority_reason||'reason unavailable')+
+   (failure.missing_prerequisite_ids?.length?' | missing prerequisites: '+failure.missing_prerequisite_ids.join(', '):'')+
+   ' | '+(failure.freshness||'freshness unknown')+' | '+(failure.event_id||'No evidence ID');
+  if(!learner&&failure.event_id){
+   const choose=document.createElement('button');
+   const selectedId=assessment?.observed?.selected_issue_event_id;
+   choose.textContent=selectedId===failure.event_id?'Selected issue':'Select issue';
+   choose.disabled=failure.freshness!=='fresh'||selectedId===failure.event_id;
+   choose.title=failure.freshness==='fresh'?'Use this observed issue for expert support':'Refresh observations before selecting this stale issue';
+   choose.onclick=()=>act('focus-issue',{event_id:failure.event_id});
+   item.append(' ',choose);
+  }
+  issueList.append(item);
+ }
+ issuePanel.hidden=failures.length===0;
+}
+function forecastPresentation(forecast, token, futureTag, stale=false){
+ const currentForecast=!stale&&forecast?.as_of_sequence===token?.sequence?forecast:null;
+ const futureValue=!stale&&futureTag?.status==='observed'?futureTag.value:null;
+ const behavioralTag=futureValue?.behavioral_prediction;
+ const behavioral=behavioralTag?.status==='observed'?behavioralTag.value:null;
+ const workflowTag=futureValue?.definition_derived_work;
+ const workflow=workflowTag?.status==='observed'?workflowTag.value:null;
+ const workAsOf=workflow?.as_of;
+ const workIsCurrent=!!workAsOf&&workAsOf.sequence===token?.sequence&&
+  workAsOf.token_version===token?.version;
+ const preview=workIsCurrent?workflow.value:null;
+ const lines=[];
+ if(currentForecast?.status==='available'){
+  lines.push('行動予測（sequence '+currentForecast.as_of_sequence+'、期限 '+
+   (currentForecast.valid_until_s??'未設定')+' s） '+(currentForecast.predictions||[]).map(p=>
+    p.kind+': '+JSON.stringify(p.value)+' (過去件数 '+p.support_count+'、不確実性 '+
+    p.uncertainty+'、根拠 '+(p.evidence_ids||[]).join(', ')+')').join(' / '));
+ }else if(behavioral?.status==='insufficient_history'){
+  lines.push('行動予測保留：履歴不足（元sequence '+behavioral.source_as_of_sequence+
+   '、現在sequence '+behavioral.current_sequence+'）。予測内容は支援判断に使用しません。');
+ }else{
+  lines.push('現在sequenceに一致する行動予測なし（古い予測は表示・支援に使用しません）。');
+ }
+ if(workflowTag?.status==='observed'&&!workIsCurrent)
+  lines.push('工程候補は古いため保留。現在のTokenで再計算が必要です。');
+ const freshness=workflow?.freshness;
+ if(preview&&workAsOf){
+  const expiry=[];
+  if(freshness?.expires_on_version_change)expiry.push('version変更');
+  if(freshness?.expires_on_sequence_change)expiry.push('sequence変更');
+  const invalidatedBy=(freshness?.invalidated_by||[]).join(', ')||'未定義';
+  lines.push('工程候補（作業定義由来・行動予測ではない） as-of version '+
+   workAsOf.token_version+' / sequence '+workAsOf.sequence+' / t='+workAsOf.at_s+
+   ' s。有効期限: '+(expiry.join(' / ')||'未定義')+'。無効化条件: '+invalidatedBy+'。');
+ }
+ return {text:lines.join('\n'),next:preview,currentForecast};
+}
+const accessKey=new URLSearchParams(location.search).get('key')||'';
+function clientUrl(path){const url=new URL(path,location.href);if(accessKey)url.searchParams.set('key',accessKey);return url.pathname+url.search}
+function assetUrl(path){return clientUrl(path)}
+el('other').href=clientUrl(learner?'/':'/learner');
+let follow=false,reference=false,assetMap={},droneMesh,focus="";
+let current=null,angle=-.55,pitch=.58,scale=200,free=true,drag=false,revision=0,models={},expertViewResync=false;
+const UI_REFRESH_INTERVAL_MS=33;
+const DRAW_DIAGNOSTICS_SAMPLE_EVERY=5;
+const spokenSupportIds=new Set();
+const canvas=el('scene'),ctx=canvas.getContext('2d');
+function draw(){
+ ctx.clearRect(0,0,800,540);
+ const t=learner?current?.token:current?.integrated_expert_view;if(!t)return;
+ const head=t.tracking?.head;
+ el('first').disabled=!head;
+ if(!head&&follow){follow=false;free=true}
+ el('view').textContent=reference?'完成形の参照モデル（作業状態とは別）':follow?'頭部追従':free?'自由視点':'作業者側（固定）';
+ const c=Math.cos(angle),s=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function proj([x,y,z]){
+  if(follow&&head){
+   const q=head.rotation,a=x-head.xyz[0],b=y-head.xyz[1],d=z-head.xyz[2];
+   const tx=2*(q.z*b-q.y*d),ty=2*(q.x*d-q.z*a),tz=2*(q.y*a-q.x*b);
+   const depth=d+q.w*tz-q.x*ty+q.y*tx;
+   const k=350/Math.max(.025,depth);
+   return [400+k*(a+q.w*tx-q.y*tz+q.z*ty),270-k*(b+q.w*ty-q.z*tx+q.x*tz),depth]
+  }
+  if(!reference){x-=.5;z-=.45;}const d=z*c+x*s;
+  return [400+scale*(x*c-z*s),300-scale*(y*cp+d*sp),d*cp-y*sp]
+ }
+ function path(points,color,fill){
+  if(follow&&points.some(p=>p[2]<.025))return;ctx.beginPath();for(const p of points)ctx.lineTo(p[0],p[1]);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=color;ctx.stroke()
+ }
+ for(let i=-3;i<6;i++){
+  path([proj([i/2,0,-1]),proj([i/2,0,2])],'#284658');
+  path([proj([-1,0,i/2]),proj([2,0,i/2])],'#284658')
+ }
+ const faces=[],labels=[];
+ if(!reference&&t.coordinate_frame==='simulated_workbench'){
+  ctx.setLineDash([6,5]);for(let x of [0,1])path([[-.22,-.22],[.22,-.22],[.22,.22],[-.22,.22]].map(([a,b])=>proj([x+a,0,b])),'#ffc773');ctx.setLineDash([])
+ }
+ const points=reference?[{name:'drone',xyz:[0,0,0]}]:[...t.scene.points];
+ if(!reference)for(const [name,x] of Object.entries(t.tracking||{})){
+  if(name!=='head'||!follow)points.push({name,xyz:x.xyz,rot:x.rotation})
+ }
+ for(const p of points){
+  const q=p.rot||t.rotation[p.name]?.[0]||{x:0,y:0,z:0,w:1},u=[q.x,q.y,q.z];
+  const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+  function transform(v){const a=cross(u,v),b=cross(u,a);return proj(v.map((n,i)=>p.xyz[i]+n+2*(q.w*a[i]+b[i])))}
+  function box(center,size){
+   const v=Array.from({length:8},(_,n)=>transform(center.map((k,i)=>k+((n>>i)&1?.5:-.5)*size[i])));
+   for(const f of [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]]){
+    const pts=f.map(i=>v[i]);faces.push([pts.reduce((a,b)=>a+b[2],0)/4,pts,p.name==='magnetic-leg'?'#24b9a7':'#589bee'])
+   }
+  }
+  const mesh=reference?droneMesh:p.name==='magnetic-leg'?models.leg:p.name==='upper-board'?models.board:null;
+  if(mesh){
+   const center=reference?mesh.center:{x:0,y:0,z:0};
+   const v=mesh.points.map(k=>transform([k.x-center.x,k.y-center.y,k.z-center.z]));
+   for(let i=0;i<mesh.indices.length;i+=3){
+    const [a,b,c]=mesh.indices.slice(i,i+3).map(j=>v[j]);
+    const normal=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+    const light=38+Math.min(27,Math.sqrt(normal));
+    faces.push([(a[2]+b[2]+c[2])/3,[a,b,c],'hsl('+(focus===p.name?40:p.name==='magnetic-leg'?172:210)+' 62% '+light+'%)',true])
+   }
+  }else if(p.rot){box([0,0,0],[.08,.06,.13])}else if(p.name==='magnetic-leg'){box([0,.16,0],[.08,.32,.1]);box([0,0,0],[.12,.07,.46])}
+  else box([0,0,0],[.56,.06,.36]);
+  labels.push([proj(p.xyz),p.name])
+ }
+ faces.sort((a,b)=>b[0]-a[0]).forEach(([,pts,col,mesh])=>path(pts,mesh?col:'#083248',col));
+ ctx.fillStyle='white';ctx.font='20px system-ui';for(const [p,name] of labels)if(!follow||p[2]>.025)ctx.fillText(name,p[0]-55,p[1]+48)
+ const hint=learner&&!current?.stale&&current?.hint?.version===t.version?current.hint:null;
+ const plan=hint?.support_plan,pose=plan?.pose_correction,correction=plan?.correction;
+ const vec=value=>Array.isArray(value)&&value.length===3&&value.every(Number.isFinite)?value:
+  value&&['x','y','z'].every(k=>Number.isFinite(value[k]))?[value.x,value.y,value.z]:null;
+ const partName=plan?.target_part,partPoint=points.find(p=>p.name===partName);
+ const observed=vec(plan?.part_position)||partPoint?.xyz;
+ const correctionDelta=Array.isArray(correction?.delta_cm)&&correction.delta_cm.length===3&&correction.delta_cm.every(Number.isFinite)
+  ?correction.delta_cm:null;
+ const goal=pose?.status==='available'&&Array.isArray(pose.part_origin_target_m)
+  ?pose.part_origin_target_m:correctionDelta&&observed?observed.map((v,i)=>v+correctionDelta[i]/100):vec(plan?.target_position);
+ const mount=pose?.status==='available'&&Array.isArray(pose.target_socket_position_m)
+  ?pose.target_socket_position_m:vec(plan?.target_position);
+ if(hint&&plan?.has_positions&&partName&&Array.isArray(observed)&&goal&&
+    (!pose||pose.status!=='available'||pose.frame===t.coordinate_frame)&&
+    (!correction?.frame||correction.frame===t.coordinate_frame)){
+  const a=proj(observed),b=proj(goal),m=mount&&proj(mount);
+  if((!follow||a[2]>.025)&&(!follow||b[2]>.025)){
+   ctx.save();ctx.lineWidth=3;ctx.strokeStyle='#ffe06b';ctx.setLineDash([7,5]);
+   ctx.beginPath();ctx.arc(a[0],a[1],27,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+   ctx.strokeStyle='#55e3d1';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+   const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.beginPath();ctx.moveTo(b[0],b[1]);
+   ctx.lineTo(b[0]-12*Math.cos(angle-.55),b[1]-12*Math.sin(angle-.55));
+   ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]-12*Math.cos(angle+.55),b[1]-12*Math.sin(angle+.55));ctx.stroke();
+   if(m&&(!follow||m[2]>.025)){ctx.strokeStyle='#ffbd58';ctx.lineWidth=4;ctx.beginPath();ctx.arc(m[0],m[1],17,0,Math.PI*2);ctx.stroke()}
+   if(pose?.status==='available'||correctionDelta){
+    let q=pose?.part_rotation_target_xyzw;
+    if(!q){
+     const raw=partPoint?.rot||t.rotation?.[partName]?.[0]||{x:0,y:0,z:0,w:1};
+     const base=Array.isArray(raw)?raw:[raw.x,raw.y,raw.z,raw.w],rad=(correction?.yaw_deg||0)*Math.PI/360;
+     const yaw=[0,Math.sin(rad),0,Math.cos(rad)],[x,y,z,w]=base,[u,v,s,r]=yaw;
+     q=[w*u+x*r+y*s-z*v,w*v-x*s+y*r+z*u,w*s+x*v-y*u+z*r,w*r-x*u-y*v-z*s];
+    }
+    const u=q.slice(0,3),w=q[3];
+    const cross=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+    const size=partName==='magnetic-leg'?[.12,.32,.46]:[.56,.06,.36];
+    const vertices=Array.from({length:8},(_,n)=>{const v=size.map((s,i)=>((n>>i)&1?.5:-.5)*s);
+     const c=cross(u,v),d=cross(u,c);return proj(goal.map((x,i)=>x+v[i]+2*(w*c[i]+d[i]))) });
+    ctx.strokeStyle='rgba(255,190,76,.95)';ctx.fillStyle='rgba(255,190,76,.18)';ctx.setLineDash([5,4]);
+    for(const face of [[0,1,3,2],[4,5,7,6]]){ctx.beginPath();face.forEach((id,i)=>i?ctx.lineTo(vertices[id][0],vertices[id][1]):ctx.moveTo(vertices[id][0],vertices[id][1]));ctx.closePath();ctx.fill();ctx.stroke()}
+    ctx.setLineDash([]);for(const [i,j] of [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]]){
+     ctx.beginPath();ctx.moveTo(vertices[i][0],vertices[i][1]);ctx.lineTo(vertices[j][0],vertices[j][1]);ctx.stroke()}
+   }
+   ctx.fillStyle='#fff1bc';ctx.font='bold 15px system-ui';
+   const delta=pose?.translation_delta_m?.map(v=>(v*100).toFixed(1)+'cm').join(' / ')
+    ||correctionDelta?.map(v=>v.toFixed(1)+'cm').join(' / ');
+   const turn=Number.isFinite(pose?.rotation_angle_deg)?'  回転 '+pose.rotation_angle_deg.toFixed(1)+'°'
+    :Number.isFinite(correction?.yaw_deg)?'  回転 '+correction.yaw_deg.toFixed(1)+'°':'';
+   ctx.fillText('承認済み案内: '+partName+(delta?'  移動 '+delta:'  取付先へ移動')+turn,18,28);
+   ctx.restore();
+  }
+ }
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=true};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=false;
+canvas.onpointermove=e=>{if(free&&drag){angle+=e.movementX*.012;pitch=Math.max(-1.4,Math.min(1.4,pitch+e.movementY*.012));draw()}};
+canvas.onwheel=e=>{e.preventDefault();scale=Math.max(40,Math.min(460,scale*(e.deltaY>0?.9:1.1)));draw()};
+el('target').onchange=()=>{focus=el('target').value;draw()};
+el('drone').onclick=async()=>{
+ if(!assetMap.drone)return;
+ droneMesh??=await (await fetch(assetUrl(assetMap.drone))).json();
+ reference=!reference;follow=false;free=true;draw()
+};
+el('first').onclick=()=>{follow=true;reference=false;free=false;draw()};
+el('front').onclick=()=>{reference=false;follow=false;free=false;angle=0;pitch=.38;draw()};
+el('free').onclick=()=>{reference=false;follow=false;free=true;angle=-.55;pitch=.58;draw()};
+async function post(route,body={}){
+ const headers={'Content-Type':'application/json'};if(accessKey)headers['X-Scene-Token-Key']=accessKey;
+ const reply=await fetch('/'+route,{method:'POST',headers,body:JSON.stringify(body)});
+ if(!reply.ok)throw Error((await reply.json()).error||'通信失敗');return reply.json()
+}
+async function act(route,data){
+ try{el('error').textContent='';await post(route,{version:current.token.version,...data})}
+ catch(e){el('error').textContent=e.message}
+}
+if(learner){
+ el('ask').onclick=()=>act('move',{command:'ask '+el('question').value});
+ el('coach').hidden=true;el('learner').hidden=false;el('title').textContent='Scene Token　作業者';el('other').href=clientUrl('/');el('other').textContent='熟練者画面 ↗';
+ for(const [label,command] of [['脚をつかむ','grab magnetic-leg'],['上板をつかむ','grab upper-board'],['移動','move 0.5 0.5 0.5'],['90°回転','rotate 90'],['位置・向きのずれを模擬','misalign'],['脚に取付','mount leg-socket'],['上板に取付','mount board-slot'],['手放す','release'],['次工程へ','next'],['12秒停止を模擬','wait'],['終了','end']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>act('move',{command});el('commands').append(b)}
+}
+ for(const action of ['direct','approve','edit','reject'])el(action).onclick=()=>act('decision',{action,text:el('text').value});
+for(const part of ['magnetic-leg','upper-board'])el(part==='magnetic-leg'?'leg':'board').onclick=()=>act('fetch',{part});
+function applyExpertViewDelta(base,delta){
+ if(!base||base.version!==delta.base_version||base.session_id!==delta.session_id)throw Error('stale expert view delta');
+ const apply=(prior,change)=>{
+  if(change.kind==='replace')return change.value;
+  if(change.kind==='keyed_list'){
+   const rows=new Map(prior.map(row=>[row[change.key],row]));
+   for(const key of change.remove)rows.delete(key);
+   for(const row of change.upsert)rows.set(row[change.key],row);
+   if(!Array.isArray(change.order)||change.order.length!==rows.size)throw Error('invalid keyed list');
+   return change.order.map(key=>{if(!rows.has(key))throw Error('missing keyed row');return rows.get(key)});
+  }
+  if(change.kind==='object'){
+   const result={...prior};
+   for(const key of change.remove)delete result[key];
+   Object.assign(result,change.set);
+   for(const [key,nested] of Object.entries(change.merge))result[key]=apply(result[key],nested);
+   return result;
+  }
+  throw Error('invalid expert view patch');
+ };
+ const result=apply(base,delta.changes);
+ if(result.version!==delta.version||result.sequence!==delta.sequence)throw Error('expert view delta metadata mismatch');
+ return result;
+}
+async function update(){
+ const headers={'Content-Type':'application/json'};if(accessKey)headers['X-Scene-Token-Key']=accessKey;
+ const response=await fetch('/state',{method:'POST',headers,body:JSON.stringify({rev:current?.rev,display_only:!learner,forecast_id:current?.forecast_id,version:current?.token.version,since:current?.token.sequence,expert_view_version:learner?undefined:(expertViewResync?null:(current?.integrated_expert_view?.version??null))})});
+ if(!response.ok)throw Error('状態取得エラー');
+ const received=performance.now(),raw=await response.text(),decoded=performance.now(),r=JSON.parse(raw),parsed=performance.now();
+ if(!r.rev)return;
+ if(!learner&&!r.forecast_id){r.forecast=current?.forecast;r.forecast_id=current?.forecast_id}
+ const t=r.token||current?.token;if(!t)return;
+ r.token=t;
+ let view=learner?t:r.integrated_expert_view;
+ if(!learner&&!view&&r.integrated_expert_delta){
+  try{view=applyExpertViewDelta(current?.integrated_expert_view,r.integrated_expert_delta)}
+  catch{expertViewResync=true;return}
+ }
+ if(!learner&&!view&&r.expert_view_unchanged)view=current?.integrated_expert_view;
+ if(!learner&&!view)view=current?.integrated_expert_view;
+ if(!learner)expertViewResync=false;
+ if(!view)return;
+ if(!learner){
+  const prior=current?.integrated_expert_view;
+  r.integrated_expert_view={...view,receivedAtMs:prior?.version===view.version?prior.receivedAtMs:performance.now()};
+ }
+ const changed=learner?current?.token.version!==t.version:
+  current?.integrated_expert_view?.version!==view.version;
+ const guidanceChanged=current?.hint?.id!==r.hint?.id||current?.stale!==r.stale;
+ if(changed&&typeof invalidateSupportAudio==='function')
+  invalidateSupportAudio(t.version,[...(r.backlog||[]),...(t.changes||[])]);
+ if(changed)el('text').value='';
+ current=r;
+ if(changed||guidanceChanged){
+  el('changes').textContent=(r.history_incomplete?'一部履歴なし ':'')+[...r.backlog,...t.changes].map(x=>x[2]).join(' → ');
+  const start=performance.now();draw();const drawn=performance.now();
+  if(changed&&!learner&&t.sequence%DRAW_DIAGNOSTICS_SAMPLE_EVERY===0)requestAnimationFrame(()=>post('drawn',{version:t.version,sample_every_updates:DRAW_DIAGNOSTICS_SAMPLE_EVERY,stages:{
+   read:decoded-received,parse:parsed-decoded,draw:drawn-start,frame:performance.now()-drawn}}).then(()=>{
+    if(current.token.version===t.version)canvas.dataset.ack=String(t.sequence)
+  }).catch(()=>{}))
+ }
+ const shown=learner?t:view;
+ el('clock').textContent=shown.coordinate_frame+'  #'+shown.sequence+'  '+shown.at_s.toFixed(2)+' s'+
+  (!learner?'  '+(shown.scene.gap===false?'観測欠損なし':shown.scene.gap===true?'観測欠損あり':'観測欠損状態不明')+
+   '  Token受信 '+Math.max(0,(performance.now()-(shown.receivedAtMs||performance.now()))/1000).toFixed(1)+'秒前':'');
+ el('position').textContent=shown.scene.points.map(p=>{
+  const attachment=learner?shown.attachments[p.name]?.[0]:shown.attachments[p.name];
+  const held=!learner&&shown.held_parts?.includes(p.name);
+  return p.name+'  ['+p.xyz.join(', ')+']  '+(attachment?.target_id||'')+(held?'  把持中':'')
+ }).join('\n');
+ el('observed').textContent=r.stale?'同期待ち':(shown.event.action||shown.event.kind||'イベント未取得')+'\n'+
+  (r.fact?.evidence||[shown.event.event_id].filter(Boolean)).join('\n')+'\n'+shown.scene.processes.map(p=>p.name+' '+p.value).join(' / ');
+ el('history').textContent=r.detail?r.detail.part+'  '+(r.detail.ids?.join(', ')|| (r.detail.ids?'0回':'不明')):'';
+ if(learner){
+  const c=r.caption?.role==='learner'&&r.caption.version===t.version&&!r.stale?r.caption:null;
+  const q=el('question'), use=el('useCandidate');
+  if(q.dataset.auto&&q.dataset.auto!==JSON.stringify(c)){q.value='';delete q.dataset.auto}
+  el('checkTarget').hidden=!c?.needs_check;
+  use.hidden=!c?.candidate;
+  use.textContent=c?.candidate?'「'+c.candidate+'」を入力':'';
+  use.onclick=()=>{if(c?.candidate){q.value=c.candidate;q.dataset.auto=JSON.stringify(c);q.focus()}};
+  q.oninput=()=>{delete q.dataset.auto};
+  if(c&&!c.needs_check&&!q.value){q.value=c.text;q.dataset.auto=JSON.stringify(c)}
+ }
+ el('caption').textContent=r.caption?.text||r.fact?.text||'';
+ const futureTag=r.stale?null:r.integrated_expert_view?.future_work;
+  const forecast=r.stale?null:r.forecast;
+  const forecastView=forecastPresentation(forecast,t,futureTag,r.stale);
+  el('forecast').textContent=forecastView.text;
+  const currentForecast=forecastView.currentForecast;
+  const next=forecastView.next;
+  if(next)el('forecast').textContent+=' ｜ 工程からの条件付き案内（行動確率ではない） '+
+   (next.phase||'工程未確定')+' → '+(next.action||'操作未確定')+' '+
+   (next.part||'部品未確定')+' / '+(next.mount||'取付先未確定')+
+   ' ｜ 取付確認後 '+(Array.isArray(next.after_verified_attachment)?
+    (next.after_verified_attachment.join(', ')||'候補なし'):'未算出')+
+   ' ｜ '+((next.risks||[]).join('、')||'追加リスクなし')+
+   ' ｜ 根拠 '+((next.evidence_ids||[]).join(', ')||'根拠IDなし');
+ if(next?.required_tools?.length){
+  const readiness=next.tool_readiness?.status||'unknown';
+  el('forecast').textContent+=' | required tools: '+next.required_tools.join(', ')+' ('+readiness+')';
+ }
+ const toolBlocks=!learner&&!r.stale?(r.workflow_readiness?.tool_blocked_steps||[]):[];
+ if(toolBlocks.length){
+  el('forecast').textContent+=' ｜ 工程別の工具状態（観測事実） '+toolBlocks.map(row=>{
+   const missing=(row.missing_tools||[]).map(id=>id+' 不足（観測済）');
+   const unknown=(row.unknown_tools||[]).map(id=>id+' 未観測');
+   const tools=[...missing,...unknown].join('、')||'状態不明';
+   const evidence=(row.evidence_ids||[]).join(', ');
+   return row.phase+' / '+row.part+'：'+tools+(evidence?'［根拠 '+evidence+'］':'');
+  }).join(' ｜ ');
+ }
+ if(next?.future_work?.candidates?.length){
+  const candidates=next.future_work.candidates.map(candidate=>{
+   const prerequisites=(candidate.prerequisite_ids||[]).join(', ')||'none';
+   const tools=(candidate.required_tool_ids||[]).join(', ')||'none declared';
+   return candidate.phase+': '+candidate.part+' → '+candidate.mount+
+    ' (prerequisites: '+prerequisites+'; tools: '+tools+'; tool state not assessed yet)';
+  });
+  el('forecast').textContent+='\n現工程の完了確認後に実行可能となる候補:\n• '+
+   candidates.join('\n• ')+'\n(定義上の条件付き候補。部品・工具の現在状態を示すものではありません)';
+ }
+ const readySteps=!learner&&!r.stale?(r.workflow_readiness?.ready_steps||[]):[];
+ if(readySteps.length){
+  el('forecast').textContent+=' ｜ 現在実行可能な工程（定義・工具条件を充足） '+readySteps.map(row=>
+   row.phase+'：'+row.part+' → '+row.mount+
+   (row.tool_evidence_ids?.length?'［工具根拠 '+row.tool_evidence_ids.join(', ')+'］':''))
+   .join(' ｜ ');
+ }
+ const prerequisiteBlocks=!learner&&!r.stale?(r.workflow_readiness?.blocked_steps||[])
+  .filter(row=>row.missing_prerequisites?.length):[];
+ if(prerequisiteBlocks.length){
+  el('forecast').textContent+=' ｜ 前提工程待ち '+prerequisiteBlocks.map(row=>
+   row.phase+'：不足 '+row.missing_prerequisites.join(', ')).join(' ｜ ');
+ }
+ el('hint').textContent=r.hint?.text||'';
+ const activeHint=learner&&r.hint&&r.hint.version===t.version&&!r.stale?r.hint:null;
+ const speakSupport=el('speakSupport');
+ speakSupport.disabled=!activeHint||!('speechSynthesis' in window)||spokenSupportIds.has(activeHint?.id);
+ speakSupport.onclick=()=>{
+  const hint=current?.hint;
+  if(!learner||!hint||hint.version!==current.token.version||spokenSupportIds.has(hint.id)||!('speechSynthesis' in window))return;
+  spokenSupportIds.add(hint.id);
+  const utterance=new SpeechSynthesisUtterance(hint.text);utterance.lang='ja-JP';
+  window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+  speakSupport.disabled=true;
+ };
+ el('suggest').textContent=r.candidate?.text||({pending:'分析中・直接指示可能',unavailable:'AI利用不可',decided:'判断済み',idle:'候補なし',abstain:'保留'}[r.ai]||'');
+ el('candidate-meta').textContent=r.candidate?(r.candidate.origin+
+  (r.candidate.analysis?'｜AI判定: '+JSON.stringify(r.candidate.analysis):'')+
+  '｜根拠: '+r.candidate.evidence.join(', ')):'';
+ const assessment=r.situation_assessment||r.candidate?.situation_assessment;
+ if(assessment)el('candidate-meta').textContent+=' | observed: '+assessment.observed.kind+
+  ' | assistance assessment: '+assessment.inference.assistance_need+
+  (assessment.inference.missing_information.length?' | missing: '+assessment.inference.missing_information.join(', '):'');
+ renderObservedFailures(assessment);
+ if(assessment?.observed?.selected_issue_event_id){
+  const basis=assessment.observed.selection_basis||{};
+  el('candidate-meta').textContent+=' | selected observed issue '+assessment.observed.selected_issue_event_id+
+   ' (rank '+(basis.priority_rank??'?')+', '+(basis.work_impact||'impact unknown')+
+   ', '+(basis.priority_reason||'reason unavailable')+')';
+ }
+  const examples=r.candidate?.history_examples||r.support_history||[];
+ const precedent=el('precedent-items');precedent.replaceChildren();
+ el('precedent').hidden=examples.length===0;
+ for(const example of examples){
+  const row=document.createElement('p');
+  row.textContent=(example.similarity==='exact_conditions'?'Exact match':'Similar reference')+
+   ' (heuristic similarity '+Math.round((example.similarity_score??0)*100)+'%, not a probability; '+
+   (example.similarity_basis||[]).join(', ')+') '+
+   (example.applies_to?.phase||'工程不明')+' / '+(example.applies_to?.condition||example.applies_to?.problem)+
+   ' ｜ '+example.text+'\n'+example.decision+' / '+example.result+' / causal effect: '+example.causal_effect+
+   (example.differences?.length?'\nDifferent fields: '+example.differences.join(', '):'')+
+   (example.reuse_policy==='reference_only'?'\nReference only; do not reuse as a support instruction.':'');
+  if(example.issue_selection?.basis){
+   const basis=example.issue_selection.basis;
+   row.textContent+=' | selected issue rank '+(basis.priority_rank??'?')+' '+
+    (basis.work_impact||'impact unknown')+' ('+(basis.priority_reason||'reason unavailable')+')';
+  }
+  if(example.reuse_policy==='editable_reference'){
+   const use=document.createElement('button');use.textContent='Use as editable draft';
+   use.onclick=()=>{el('text').value=example.text;el('text').focus()};
+   row.append(' ',use);
+  }
+  precedent.append(row);
+ }
+ for(const action of ['approve','edit','reject'])el(action).disabled=!r.candidate||r.stale;
+ el('direct').disabled=!!r.hint||r.stale;
+ el('commands').hidden=r.unity
+}
+async function tick(){
+ const started=performance.now();
+ try{
+  await update();
+  setTimeout(tick,Math.max(0,UI_REFRESH_INTERVAL_MS-(performance.now()-started)));
+ }catch(e){el('error').textContent=e.message;setTimeout(tick,500)}
+}
+post('assets').then(async assets=>{
+ assetMap=assets;el('drone').disabled=!assets.drone;
+ if(!assets.parts)return;
+ const data=await (await fetch(assetUrl(assets.parts))).json();
+ models=data;if(data.leg&&data.board)el('geometry').textContent='Fusion 脚・上板（教材座標）'
+}).then(draw).catch(()=>{});tick()
+</script><script src="/pc_audio.js"></script></html>
